@@ -1,0 +1,14 @@
+---
+// Fixed action bar on phones and tablets: call + booking always one tap away.
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import { bookUrl, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div data-sticky data-for="visitor customer" class="on-samt fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+  <a href={`tel:${site.phoneHref}`} class="btn btn-outline-light !px-3 whitespace-nowrap"><Icon name="phone" size={18} />{ui[lang].call}</a>
+  <a href={bookUrl(lang)} class="btn btn-gold book !px-3 whitespace-nowrap">{ui[lang].bookShort}</a>
+</div>

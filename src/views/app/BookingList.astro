@@ -1,0 +1,72 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import BookingRow from '../../components/app/BookingRow.astro';
+import Calendar from '../../components/app/Calendar.astro';
+import Choices from '../../components/app/Choices.astro';
+import DayStrip from '../../components/app/DayStrip.astro';
+import Modal from '../../components/app/Modal.astro';
+import StaffDialogs from '../../components/app/StaffDialogs.astro';
+import Icon from '../../components/Icon.astro';
+import { appointments, customers } from '../../data/demo';
+const long: Record<string, string> = { 'Mi, 16.12.2026': 'Mittwoch, 16. Dezember', 'Do, 17.12.2026': 'Donnerstag, 17. Dezember', 'Fr, 18.12.2026': 'Freitag, 18. Dezember' };
+const days = Object.keys(long).map((d) => {
+  const list = appointments.filter((a) => a.day === d);
+  const active = list.filter((a) => a.status !== 'Storniert');
+  return { d, label: long[d], list, active, info: `${active.length} ${active.length === 1 ? 'Termin' : 'Termine'} · ${active.reduce((s, a) => s + a.min, 0)} Min` };
+});
+---
+<AppPage title="Buchungsliste">
+  <a slot="actions" href="/bookoptions" class="btn btn-secondary btn-sm"><Icon name="plus" size={18} />Neue Buchung</a>
+
+  <div data-tabs>
+    <div class="mb-3 flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-1">
+        <button type="button" class="icon-btn" aria-label="Frühere Tage" data-demo="Entwurf: frühere Tage."><Icon name="chevron" size={18} class="rotate-180" /></button>
+        <span class="num px-1">16.12. – 19.12.</span>
+        <button type="button" class="icon-btn" aria-label="Spätere Tage" data-demo="Entwurf: spätere Tage."><Icon name="chevron" size={18} /></button>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" data-demo="Entwurf: springt zu heute.">Heute</button>
+      <div class="seg" role="group" aria-label="Darstellung">
+        <button type="button" data-tab="list" aria-pressed="true">Liste</button>
+        <button type="button" data-tab="plan" aria-pressed="false">Plan</button>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" data-open="filter">Filter (1)</button>
+    </div>
+    <div class="mb-5 flex flex-wrap gap-2">
+      {['Albina'].map((f) => <button type="button" class="choice !min-h-9 text-sm" data-demo={`Entwurf: Filter «${f}» entfernt.`}>{f}<Icon name="close" size={14} /><span class="sr-only">entfernen</span></button>)}
+    </div>
+
+    <div data-panel="list" class="space-y-6">
+      {days.map((day) => (
+        <section>
+          <h2 class="h-app mb-2 flex flex-wrap items-baseline gap-x-3">{day.label}<span class="font-sans text-sm text-muted">{day.info}</span></h2>
+          <ul class="rows panel !p-0">{day.list.map((a) => <BookingRow a={a} />)}</ul>
+        </section>
+      ))}
+    </div>
+
+    <div data-panel="plan" hidden class="panel space-y-4">
+      {days.map((day) => (
+        <div class="grid gap-x-4 gap-y-1 md:grid-cols-[9rem_1fr] md:items-center">
+          <p class="font-semibold">{day.label.split(',')[0]} <span class="text-sm text-muted">{day.d.slice(4, 10)}</span></p>
+          <div>
+            <DayStrip bookings={day.active.map((a) => ({ from: a.from, to: a.to, name: a.who.split(' ').map((w) => w[0]).join('') }))} names hours />
+            <p class="sr-only">{day.active.map((a) => `${a.from} bis ${a.to} ${a.who}`).join(', ')}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <Modal id="filter" title="Filter" drawer>
+    <div class="space-y-5">
+      <Choices label="Therapeutin" active={2} items={['Alle', 'Generell', 'Albina', 'Therapeutin 2']} />
+      <Choices label="Kunde" items={['Alle Kunden', ...customers.map((c) => c.name)]} />
+      <Choices label="Buchungen mit" multi active={-1} items={['Pausen', 'Feiertag', 'Ferien', 'Andere Abwesenheiten']} />
+      <Choices label="Stornierung" items={['Alle', 'Nicht storniert', 'Storniert']} />
+      <Calendar marked={[16, 17, 18]} />
+      <button type="button" class="btn btn-primary w-full" data-close>Anwenden</button>
+    </div>
+  </Modal>
+  <StaffDialogs />
+</AppPage>

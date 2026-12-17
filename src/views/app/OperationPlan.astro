@@ -1,0 +1,70 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import DayStrip from '../../components/app/DayStrip.astro';
+import Modal from '../../components/app/Modal.astro';
+import RowMenu from '../../components/app/RowMenu.astro';
+import Status from '../../components/app/Status.astro';
+import Icon from '../../components/Icon.astro';
+type Day = [string, [string, string] | null, { from: string; to: string }[]];
+const pause = [{ from: '12:00', to: '12:30' }];
+// Working slats: the shift, split around the pause.
+const work = (hours: [string, string] | null, breaks: { from: string; to: string }[]) =>
+  !hours ? [] : breaks.length ? [{ from: hours[0], to: breaks[0].from }, { from: breaks[0].to, to: hours[1] }] : [{ from: hours[0], to: hours[1] }];
+const plans: [string, string, Day[]][] = [
+  ['Woche A', '49', [['Mo', ['09:30', '19:30'], pause], ['Di', ['09:30', '19:30'], pause], ['Mi', ['09:30', '16:00'], pause], ['Do', ['12:00', '19:30'], []], ['Fr', ['09:30', '19:30'], pause], ['Sa', ['09:30', '14:00'], []], ['So', null, []]]],
+  ['Woche B', '34', [['Mo', null, []], ['Di', ['09:30', '19:30'], pause], ['Mi', ['09:30', '16:00'], []], ['Do', ['12:00', '19:30'], []], ['Fr', ['09:30', '16:00'], []], ['Sa', ['09:30', '14:00'], []], ['So', null, []]]],
+];
+---
+<AppPage title="Einsatzplan">
+  <button slot="actions" type="button" class="btn btn-primary btn-sm" data-demo="Entwurf: alle Pläne würden freigegeben.">Alle freigeben</button>
+
+  <h2 class="h-app mb-2">Therapeutinnen</h2>
+  <ul class="rows panel mb-8 !p-0">
+    {[['Albina', true], ['Therapeutin 2', false]].map(([name, ok]) => (
+      <li class="row">
+        <p class="w-32 font-semibold">{name}</p>
+        <p class="w-40">{ok ? <Status kind="good">Freigegeben</Status> : <Status kind="open">Nicht freigegeben</Status>}</p>
+        <label class="field"><span class="sr-only">Wochenplan für {name}</span><select class="!mt-0"><option>Woche A</option><option>Woche B</option></select></label>
+        <label class="field flex items-center gap-2"><span>ab Montag</span><input type="date" value="2026-12-21" class="!mt-0 !w-44" /></label>
+        {!ok && <button type="button" class="btn btn-secondary btn-sm ml-auto" data-demo="Entwurf: Plan würde freigegeben.">Freigeben</button>}
+      </li>
+    ))}
+  </ul>
+
+  <div class="grid gap-4 2xl:grid-cols-2">
+    {plans.map(([name, total, days]) => (
+      <section class="panel">
+        <div class="mb-3 flex items-center gap-2">
+          <h2 class="h-app flex-1">{name}</h2>
+          <button type="button" class="icon-btn" aria-label={`${name} umbenennen`} data-demo="Entwurf: umbenennen."><Icon name="pen" size={18} /></button>
+          <RowMenu><button type="button" class="menu-item" data-demo>Klonen</button><button type="button" class="menu-item text-error" data-demo>Löschen</button></RowMenu>
+        </div>
+        <ul class="divide-y divide-border">
+          {days.map(([d, hours, breaks]) => (
+            <li>
+              <button type="button" class="grid min-h-11 w-full cursor-pointer grid-cols-[2rem_1fr] items-center gap-x-3 py-1 text-left hover:bg-surface sm:grid-cols-[2rem_1fr_7rem]" data-open="hours" aria-label={`${d}: ${hours ? hours.join(' bis ') : 'geschlossen'}, bearbeiten`}>
+                <span class="font-semibold">{d}</span>
+                <DayStrip open={hours ?? ['09:30', '09:30']} bookings={work(hours, breaks)} size="sm" />
+                <span class="col-start-2 text-sm text-muted sm:col-start-3 sm:text-right">{hours ? hours.join('–') : 'geschlossen'}{breaks.length > 0 && ' · Pause 12:00'}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-2 flex justify-between font-semibold"><span>Total</span><span class="num">{total} h</span></p>
+      </section>
+    ))}
+  </div>
+  <p class="mt-3 flex flex-wrap gap-4 text-sm text-muted"><span class="flex items-center gap-2"><span class="h-4 w-3 border border-input bg-bg"></span>Arbeitszeit</span><span class="flex items-center gap-2"><span class="h-4 w-3 border border-border bg-surface"></span>Nicht im Dienst</span></p>
+
+  <Modal id="hours" title="Arbeitszeit bearbeiten">
+    <form class="space-y-4" data-say="Entwurf: Arbeitszeit würde gespeichert.">
+      <div class="grid grid-cols-2 gap-3">
+        <label class="field">Von<input type="time" value="09:30" step="1800" /></label>
+        <label class="field">Bis<input type="time" value="19:30" step="1800" /></label>
+        <label class="field">Flex-Pause Start<input type="time" value="12:00" step="1800" /></label>
+        <label class="field">Dauer (Min)<input type="number" value="30" step="30" /></label>
+      </div>
+      <button class="btn btn-primary w-full">Speichern</button>
+    </form>
+  </Modal>
+</AppPage>

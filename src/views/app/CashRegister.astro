@@ -1,0 +1,81 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Choices from '../../components/app/Choices.astro';
+import Modal from '../../components/app/Modal.astro';
+import RowMenu from '../../components/app/RowMenu.astro';
+import Table from '../../components/app/Table.astro';
+import Icon from '../../components/Icon.astro';
+const rows = [['15.12.2026', 'Bargeldeinzahlung', 'Termin Anna Muster', '140.00', "1'240.00"], ['14.12.2026', 'Barauslagen (Einkauf)', 'Massageöl', '−48.50', "1'100.00"], ['11.12.2026', 'Kassenprüfung', 'stimmt', '0.00', "1'148.50"], ['09.12.2026', 'Bargeldbezug', 'Bank', '−500.00', "1'148.50"]];
+const money = [['Noten', ['1000', '200', '100', '50', '20', '10']], ['Münzen', ['5', '2', '1', '0.50', '0.20', '0.10', '0.05']]] as const;
+const counted: Record<string, number> = { '200': 4, '100': 3, '50': 2, '20': 2 };
+const total = money.flatMap(([, v]) => v).reduce((s, v) => s + Number(v) * (counted[v] ?? 0), 0);
+const chf = (n: number) => `CHF ${n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, "'")}`;
+---
+<AppPage title="Bargeldkasse">
+  <div class="panel mb-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+    <p><span class="block text-sm text-muted">Kassenstand</span><span class="num text-[2rem] leading-tight">CHF 1'240.00</span></p>
+    <p class="text-sm">Letzte Prüfung 11.12.2026: stimmt</p>
+    <div class="ml-auto flex flex-wrap gap-2">
+      <button type="button" class="btn btn-primary btn-sm" data-open="count">Kasse zählen</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-demo="Entwurf: PDF.">Buchführung PDF</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-demo="Entwurf: CSV.">CSV</button>
+    </div>
+  </div>
+
+  <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
+    <section>
+      <h2 class="h-app mb-2 flex items-center gap-2">
+        <button type="button" class="icon-btn" aria-label="Vorheriger Monat" data-demo="Entwurf: November."><Icon name="chevron" size={18} class="rotate-180" /></button>
+        Dezember 2026
+        <button type="button" class="icon-btn" aria-label="Nächster Monat" data-demo="Entwurf: Januar."><Icon name="chevron" size={18} /></button>
+      </h2>
+      <Table head={['Datum', 'Betreff', 'Kontext', 'Betrag [CHF]', 'Saldo [CHF]', '']} label="Kassenbuch">
+        {rows.map((r) => (
+          <tr>
+            {r.map((c, i) => <td class:list={[i > 2 && 'num text-right']}>{c}</td>)}
+            <td class="text-right"><button type="button" class="btn btn-secondary btn-sm" data-demo="Entwurf: Quittung.">Quittung</button></td>
+          </tr>
+        ))}
+      </Table>
+    </section>
+    <form class="panel space-y-3" data-say="Entwurf: Transaktion würde erfasst.">
+      <h2 class="h-app">Transaktion erfassen</h2>
+      <Choices label="Typ" vertical items={['Barauslagen (Einkauf)', 'Bargeldeinzahlung', 'Bargeldbezug', 'Diverse Ausgaben', 'Diverse Einnahmen']} />
+      <label class="field">Betrag [CHF]<input type="number" step="0.05" /></label>
+      <label class="field">Datum<input type="datetime-local" value="2026-12-16T12:00" /></label>
+      <label class="field">Anmerkung<input /></label>
+      <button class="btn btn-primary w-full">Erfassen</button>
+    </form>
+  </div>
+
+  <Modal id="count" title="Kasse zählen" drawer>
+    <form data-say="Entwurf: Prüfung würde gespeichert.">
+      {money.map(([group, values]) => (
+        <fieldset class="mb-4">
+          <legend class="mb-1 font-semibold">{group}</legend>
+          <ul class="divide-y divide-border">
+            {values.map((v) => (
+              <li class="flex items-center gap-3 py-1.5" data-value={v}>
+                <span class="num w-20">CHF {v}</span>
+                <span class="flex items-center gap-1">
+                  <button type="button" class="icon-btn" data-step="-1" aria-label={`CHF ${v}: eins weniger`}><Icon name="minus" size={16} /></button>
+                  <input type="number" min="0" inputmode="numeric" value={counted[v] ?? 0} aria-label={`Anzahl CHF ${v}`} class="h-11 w-16 rounded-sm border border-input text-center" />
+                  <button type="button" class="icon-btn" data-step="1" aria-label={`CHF ${v}: eins mehr`}><Icon name="plus" size={16} /></button>
+                </span>
+                <span class="num ml-auto text-muted" data-sum>{(Number(v) * (counted[v] ?? 0)).toFixed(2)}</span>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      ))}
+      <div class="sticky -bottom-6 -mx-6 -mb-6 border-t border-border bg-surface px-6 py-4">
+        <dl class="mb-3 grid grid-cols-3 gap-2 text-sm">
+          <div><dt class="text-muted">Gezählt</dt><dd class="num text-base" data-total>{chf(total)}</dd></div>
+          <div><dt class="text-muted">Soll</dt><dd class="num text-base">CHF 1'240.00</dd></div>
+          <div><dt class="text-muted">Differenz</dt><dd class="num text-base" data-diff="1240">{chf(total - 1240)}</dd></div>
+        </dl>
+        <button class="btn btn-primary w-full">Prüfung speichern</button>
+      </div>
+    </form>
+  </Modal>
+</AppPage>

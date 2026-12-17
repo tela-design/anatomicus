@@ -1,0 +1,61 @@
+---
+// Accept and decline are equally prominent. Nothing loads before a choice.
+// Same cookie as the booking app ('cookie-consent'), so visitors are asked once.
+import { ui } from '../i18n/ui';
+import { path, type Lang } from '../i18n';
+
+interface Props { gaId: string; lang: Lang }
+const { gaId, lang } = Astro.props;
+const t = ui[lang];
+---
+<div
+  data-consent data-ga-id={gaId} hidden role="dialog" aria-labelledby="consent-title"
+  class="fixed inset-x-4 bottom-20 z-50 mx-auto max-w-lg rounded-md border border-border bg-bg p-5 shadow-lg lg:bottom-6"
+>
+  <h2 id="consent-title" class="text-lg">{t.cookieTitle}</h2>
+  <p class="mt-2 text-sm text-muted">{t.cookieText} <a href={path(lang, 'privacy')} class="underline">{t.privacy}</a></p>
+  <div class="mt-4 grid grid-cols-2 gap-2">
+    <button type="button" class="btn btn-secondary" data-consent-choice="rejected">{t.decline}</button>
+    <button type="button" class="btn btn-secondary" data-consent-choice="accepted">{t.accept}</button>
+  </div>
+</div>
+
+<script>
+  const banner = document.querySelector<HTMLElement>('[data-consent]')!;
+  const read = () => document.cookie.match(/(?:^|; )cookie-consent=(\w+)/)?.[1];
+  const write = (v: string) => {
+    document.cookie = `cookie-consent=${v}; max-age=31536000; path=/; SameSite=Lax`;
+  };
+  let loaded = false;
+
+  function loadTag(id: string) {
+    if (loaded) return;
+    loaded = true;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.append(s);
+    const w = window as any;
+    w.dataLayer = w.dataLayer || [];
+    // gtag.js expects the arguments object itself, not an array.
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date());
+    w.gtag('config', id);
+  }
+
+  const choice = read();
+  if (choice === 'accepted') loadTag(banner.dataset.gaId!);
+  if (!choice) banner.hidden = false;
+
+  banner.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.consentChoice!;
+      const withdrawn = v === 'rejected' && loaded;
+      write(v);
+      banner.hidden = true;
+      if (v === 'accepted') loadTag(banner.dataset.gaId!);
+      if (withdrawn) location.reload(); // drop the already loaded tag
+    }),
+  );
+  document.querySelector('[data-consent-open]')?.addEventListener('click', () => (banner.hidden = false));
+</script>

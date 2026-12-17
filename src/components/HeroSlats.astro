@@ -1,0 +1,8 @@
+---
+// The reception counter over a photo: the slats cover it, then settle into the step.
+interface Props { count?: 12 | 18; low?: boolean }
+const { count = 18, low = false } = Astro.props;
+---
+<div class:list={['hero-slats', count === 12 && 'hero-slats-12', low && 'hero-slats-low']} aria-hidden="true">
+  {Array.from({ length: count }, () => <span class="slat"><i></i></span>)}
+</div>

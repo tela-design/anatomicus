@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import AppPage from '../../components/app/AppPage.astro';
+import BookingSummary from '../../components/app/BookingSummary.astro';
+import Calendar from '../../components/app/Calendar.astro';
+import Choices from '../../components/app/Choices.astro';
+import DayStrip from '../../components/app/DayStrip.astro';
+import Modal from '../../components/app/Modal.astro';
+import Icon from '../../components/Icon.astro';
+import { content, painTherapies, prices, shy } from '../../i18n';
+import { therapyImage } from '../../i18n/images';
+import { appointments, slots } from '../../data/demo';
+
+const pains = [['neckpain', 'Nacken'], ['backpain', 'Rücken'], ['headache', 'Kopf'], ['shoulderpain', 'Schulter'], ['abdominalpain', 'Bauch'], ['kneepain', 'Knie'], ['calfpain', 'Wade'], ['footpain', 'Fuss']] as const;
+const tags = (id: number) => pains.filter(([k]) => (painTherapies[k] as readonly number[]).includes(id)).map(([k]) => k).join(' ');
+const heights = ['h-6', 'h-13', 'h-20'];
+const groups = [['Vormittag', (t: string) => t < '12:00'], ['Nachmittag', (t: string) => t >= '12:00' && t < '17:00'], ['Abend', (t: string) => t >= '17:00']] as const;
+const days = slots.map((s) => {
+  const [weekday, date] = s.day.split(' ');
+  return { ...s, weekday, date: date.replace(/\.12\.$/, '.') };
+});
+const step = 'mb-4 flex items-center gap-3 text-xl';
+const num = 'grid h-7 w-7 place-items-center rounded-full bg-samt text-sm text-accent-fg';
+---
+<AppPage title="Termin online buchen" kind="patient" width="md" onBehalf>
+  <div data-booking class="grid items-start gap-12 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem] lg:pb-0">
+    <div class="space-y-10">
+      <section aria-labelledby="s1">
+        <h2 id="s1" class={step}><span class={num}>1</span>Therapie</h2>
+        <div id="therapy-chosen" class="pick !border-samt flex items-center gap-3 p-2" hidden>
+          <img src={therapyImage[1].src} alt="" width="72" height="54" class="h-[54px] w-[72px] shrink-0 rounded-sm object-cover" />
+          <p class="min-w-0 flex-1 font-semibold" data-out="therapy">{content.de.therapies[0].title}</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-reopen>Ändern</button>
+        </div>
+        <div id="therapy-list">
+        <div class="-mx-1 mb-4 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none]" data-choices role="group" aria-label="Wo tut es weh?">
+          <button type="button" class="choice shrink-0" data-choice data-filter="" aria-pressed="true">Alle</button>
+          {pains.map(([k, l]) => <button type="button" class="choice shrink-0" data-choice data-filter={k} aria-pressed="false">{l}</button>)}
+        </div>
+        <ul class="grid gap-3 md:grid-cols-2" data-choices>
+          {content.de.therapies.map((t, i) => (
+            <li data-tags={tags(t.id)}>
+              <button type="button" class="pick flex w-full items-center gap-3 p-2" data-choice data-therapy={t.id} data-fill={`therapy:${t.title}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <Image src={therapyImage[t.id]} alt="" width={144} height={108} class="h-[54px] w-[72px] shrink-0 rounded-sm object-cover" />
+                <span class="min-w-0 flex-1"><span class="block font-semibold leading-tight [overflow-wrap:anywhere]">{shy(t.title)}</span><span class="block truncate text-sm text-muted">{t.summary}</span></span>
+                <Icon name="check" class="pick-check shrink-0 text-samt" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="s2" class="border-t border-border pt-8">
+        <h2 id="s2" class={step}><span class={num}>2</span>Dauer</h2>
+        <div class="grid grid-cols-3 items-end gap-2 sm:gap-4" data-choices role="group" aria-label="Dauer">
+          {prices.map((p, i) => (
+            <div class="text-center">
+              {i === 1 && <p class="mb-1 text-sm text-muted">Empfohlen</p>}
+              <button type="button" class="price-slat block w-full px-2 pt-3 pb-2" data-choice data-fill={`minutes:${p.minutes} Min|price:CHF ${p.chf}`} aria-pressed={i === 1 ? 'true' : 'false'}>
+                <span class="num block whitespace-nowrap text-xl sm:text-2xl">CHF {p.chf}</span>
+                <span class="block text-sm">{p.minutes} Min</span>
+                <span class:list={['slat-bar-samt mx-auto mt-2 block w-full', heights[i]]} aria-hidden="true"></span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="s3" class="border-t border-border pt-8">
+        <h2 id="s3" class={step}><span class={num}>3</span>Termin</h2>
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          <details class="relative" data-menu-pop>
+            <summary class="choice list-none">Therapeutin: <span data-out="therapist">Beliebig</span><Icon name="chevron" size={14} class="rotate-90" /></summary>
+            <div class="menu-pop !right-auto left-0" data-choices>
+              {['Beliebig', 'Albina', 'Therapeutin 2'].map((n) => <button type="button" class="menu-item aria-pressed:font-semibold" data-choice data-fill={`therapist:${n}`} aria-pressed={n === 'Beliebig' ? 'true' : 'false'}>{n}</button>)}
+              <p class="border-t border-border px-4 py-2 text-xs text-muted">Alle Therapeutinnen und Therapeuten sind EMR anerkannt.</p>
+            </div>
+          </details>
+          <div class="seg" role="group" aria-label="Tageszeit" data-choices>
+            {[['', 'Alle'], ['Vormittag', 'Vormittag'], ['Nachmittag', 'Nachmittag'], ['Abend', 'Abend']].map(([v, l]) => <button type="button" data-choice data-daytime={v} aria-pressed={v === '' ? 'true' : 'false'}>{l}</button>)}
+          </div>
+          <button type="button" class="choice" data-open="calendar"><Icon name="calendar" size={18} />Kalender</button>
+        </div>
+
+        <div data-tabs>
+          <div class="mb-5 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none]">
+            {days.map((d, i) => (
+              <button type="button" class="day" data-tab={d.day} data-date={d.date} aria-pressed={i === 1 ? 'true' : 'false'}>
+                <span class="block text-[0.8125rem]">{d.weekday}</span><span class="num block text-[1.375rem] leading-tight">{d.date}</span><span class="block text-xs">{d.times.length} frei</span>
+              </button>
+            ))}
+          </div>
+          {days.map((d, i) => (
+            <div data-panel={d.day} hidden={i !== 1} class="space-y-4" data-choices>
+              {groups.map(([label, match]) => d.times.some(match) && (
+                <div data-part={label}>
+                  <p class="mb-2 text-[0.8125rem] text-muted">{label}</p>
+                  <div class="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
+                    {d.times.filter(match).map((t) => <button type="button" class="choice num !min-h-12 text-[1.0625rem]" data-choice data-fill={`time:${t}|date:${d.weekday} ${d.date}12.`} aria-pressed="false">{t}</button>)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div data-for="admin" class="panel mt-5">
+          {days.map((d, i) => {
+            const list = appointments.filter((a) => a.day.includes(`${d.date}12.`) && a.status !== 'Storniert');
+            return (
+              <div data-admin-day={d.date} hidden={i !== 1}>
+                <p class="mb-2 text-sm font-semibold">Bereits belegt, {d.weekday} {d.date}12. (nur für das Team)</p>
+                <DayStrip bookings={list.map((a) => ({ from: a.from, to: a.to, name: a.who.split(' ').map((w) => w[0]).join('') }))} size="sm" names hours />
+                <p class="sr-only">{list.map((a) => `${a.from} bis ${a.to} ${a.who}`).join(', ') || 'keine Buchungen'}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        <p class="mt-5 text-sm text-muted">Keine passende Zeit? <a href="tel:+41445937337" class="underline">044 593 73 37</a> oder <a href="https://wa.me/41766254555" class="underline" rel="noopener">WhatsApp 076 625 45 55</a></p>
+      </section>
+    </div>
+
+    <aside class="hidden lg:sticky lg:top-24 lg:block">
+      <BookingSummary>
+        <dl class="divide-y divide-white/20" aria-live="polite">
+          <div class="py-2"><dt class="text-sm text-gold">Therapie</dt><dd class="font-semibold" data-out="therapy">{content.de.therapies[0].title}</dd></div>
+          <div class="py-2"><dt class="text-sm text-gold">Dauer und Preis</dt><dd class="font-semibold"><span data-out="minutes">55 Min</span> · <span data-out="price">CHF 140</span></dd></div>
+          <div class="py-2"><dt class="text-sm text-gold">Termin</dt><dd class="font-semibold"><span data-out="date">Noch keine Zeit gewählt</span> <span data-out="time"></span></dd></div>
+          <div class="py-2"><dt class="text-sm text-gold">Therapeutin</dt><dd class="font-semibold" data-out="therapist">Beliebig</dd></div>
+        </dl>
+        <button type="button" class="btn btn-gold mt-4 w-full" data-needs-time data-go="/book" disabled><span data-wait>Zeit wählen</span></button>
+      </BookingSummary>
+    </aside>
+  </div>
+
+  <div class="on-samt fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden [html[data-view=admin]_&]:bottom-16">
+    <p class="min-w-0 text-sm"><span class="block truncate text-[0.9375rem] font-semibold"><span data-out="therapy">{content.de.therapies[0].title}</span></span><span data-out="minutes">55 Min</span> · <span data-out="price">CHF 140</span> <span data-out="time"></span></p>
+    <button type="button" class="btn btn-gold shrink-0" data-needs-time data-go="/book" disabled><span data-wait>Zeit wählen</span></button>
+  </div>
+
+  <Modal id="calendar" title="Datum wählen"><Calendar marked={[17]} pick /></Modal>
+</AppPage>

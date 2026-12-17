@@ -1,0 +1,10 @@
+---
+// A full-width photo that stays put while the sections above and below slide over it.
+// Uses the file's own size (no forced crop or upscaling).
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata; alt: string; eager?: boolean; short?: boolean }
+const { src, alt, eager = false, short = false } = Astro.props;
+---
+<div class:list={['photo-band', short && 'photo-band-short']} role="img" aria-label={alt}>
+  <Image src={src} alt="" widths={[800, 1280, 1920, 2400]} sizes="100vw" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+</div>

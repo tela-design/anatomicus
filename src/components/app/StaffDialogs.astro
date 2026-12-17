@@ -1,0 +1,54 @@
+---
+// Popups opened from booking rows, the day view and client rows.
+import Modal from './Modal.astro';
+import Choices from './Choices.astro';
+import { content, prices } from '../../i18n';
+---
+<Modal id="pay" title="Bezahlung">
+  <p class="mb-4 font-semibold" data-ctx-out="who">Anna Muster</p>
+  <form class="space-y-4" data-say="Entwurf: Zahlung würde erfasst.">
+    <Choices label="Typ" items={['Karten', 'Bar', 'Twint', 'Gutscheineinlösung', 'Rechnungsstellung']} />
+    <div class="grid grid-cols-2 gap-3">
+      <label class="field">Betrag [CHF]<input type="number" value="140" data-ctx-out="chf" /></label>
+      <label class="field">Rabatt in %<input type="number" min="0" max="100" value="0" /></label>
+    </div>
+    <label class="field">Transaktions-Anmerkung<input /></label>
+    <button class="btn btn-primary w-full">Zahlung erfassen</button>
+  </form>
+</Modal>
+
+<Modal id="cancel" title="Stornierung">
+  <p class="mb-4 rounded-sm bg-surface px-4 py-3"><strong data-ctx-out="who">Anna Muster</strong> · <span data-ctx-out="when">16.12.2026, 10:00</span></p>
+  <form class="space-y-4" data-say="Entwurf: Termin würde storniert.">
+    <Choices label="Stornieren" vertical items={['Durch Therapeutin (keine Verrechnung)', 'Kundenwunsch, ohne Verrechnung', 'Kundenwunsch, kostenpflichtig']} />
+    <Choices label="Begründung" items={['Generell', 'Krankheit', 'Kundenwunsch']} />
+    <Choices label="Kostenerlass" items={['Vollständig', 'Teilweise', 'Keinen Erlass']} />
+    <label class="field">E-Mail Sprache<select><option>Deutsch</option><option>English</option><option>Русский</option><option>Français</option><option>Italiano</option><option>Español</option></select></label>
+    <label class="field">E-Mail Betreff<input value="Ihr Termin wurde storniert" /></label>
+    <label class="field">E-Mail Text<textarea rows="4">Guten Tag. Ihr Termin wurde storniert. Gerne können Sie online einen neuen Termin buchen.</textarea></label>
+    <div class="flex flex-wrap gap-2"><button class="btn btn-danger">Stornieren</button><button type="button" class="btn btn-secondary" data-demo="Entwurf: E-Mail würde verschickt.">E-Mail senden</button></div>
+  </form>
+</Modal>
+
+<Modal id="move" title="Verschieben">
+  <p class="mb-4 rounded-sm bg-surface px-4 py-3"><span data-ctx-out="who">Anna Muster</span>, aktuell: <strong data-ctx-out="when">16.12.2026, 10:00</strong> · <span data-ctx-out="what">55 Min · Klassische Massage</span></p>
+  <form class="space-y-4" data-say="Entwurf: Buchung würde geändert.">
+    <Choices label="Dauer" active={1} items={prices.map((p) => `${p.minutes} Min`)} />
+    <label class="field">Therapie<select>{content.de.therapies.map((t) => <option>{t.title}</option>)}</select></label>
+    <label class="field">Neuer Termin<input type="datetime-local" value="2026-12-17T13:30" /></label>
+    <label class="check"><input type="checkbox" checked />Mit E-Mail-Benachrichtigung</label>
+    <button class="btn btn-primary w-full">Buchung jetzt ändern</button>
+  </form>
+</Modal>
+
+<Modal id="files" title="Dateien">
+  <div class="rounded-md border-2 border-dashed border-input p-6 text-center text-muted">Datei hierher ziehen</div>
+  <ul class="mt-4 divide-y divide-border">
+    {[['Arztzeugnis.pdf', '120 KB'], ['Foto-Haltung.jpg', '840 KB']].map(([n, s]) => (
+      <li class="flex flex-wrap items-center justify-between gap-2 py-2">
+        <span>{n} <span class="text-sm text-muted">{s} · 16.12.2026</span></span>
+        <span class="flex gap-2"><button type="button" class="btn btn-secondary btn-sm" data-demo="Entwurf: Download.">Laden</button><button type="button" class="btn btn-danger btn-sm" data-demo="Entwurf: Datei würde gelöscht.">Löschen</button></span>
+      </li>
+    ))}
+  </ul>
+</Modal>

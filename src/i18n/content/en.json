@@ -1,0 +1,293 @@
+{
+  "therapies": [
+    {
+      "id": 1,
+      "title": "Classic Massage",
+      "summary": "Massage for relaxation and muscle treatment.",
+      "body": "Classic massage involves the manipulation of skin, tissues, and muscles to improve circulation, reduce tension, and treat musculoskeletal problems. It is used for preventing and relieving back pain, muscle spasms, and general relaxation."
+    },
+    {
+      "id": 2,
+      "title": "Sports Massage",
+      "summary": "Recovery for athletes.",
+      "body": "Sports massage is designed to promote recovery after physical activity. It improves blood flow, relieves muscle tension, and helps prevent injuries. Recommended for active people and athletes after training sessions."
+    },
+    {
+      "id": 3,
+      "title": "Manual Lymph Drainage",
+      "summary": "Stimulates lymph flow and reduces swelling.",
+      "body": "Manual lymph drainage improves lymph flow, reduces swelling, and boosts the immune system. It is effective for lymphatic issues, post-surgical swelling, and enhancing detoxification."
+    },
+    {
+      "id": 4,
+      "title": "Foot Reflexology Massage",
+      "summary": "Therapy through foot reflex points.",
+      "body": "Foot reflexology stimulates specific points on the feet to address physical and emotional imbalances throughout the body. It activates self-healing processes and promotes overall health."
+    },
+    {
+      "id": 5,
+      "title": "Headache Therapy",
+      "summary": "Relief from headaches and migraines.",
+      "body": "Headache therapy focuses on relieving tension in the head and neck areas. It uses massage techniques, relaxation exercises, and acupressure to improve blood circulation and reduce stress. Recommended for chronic headaches and migraines."
+    },
+    {
+      "id": 6,
+      "title": "Connective Tissue Massage",
+      "summary": "Regulates the nervous system through tissue.",
+      "body": "Connective tissue massage improves nerve regulation and influences internal organs by affecting skin and deep tissue. It helps release tissue adhesions and enhances mobility, suitable for patients with neurological, orthopedic, and internal disorders."
+    },
+    {
+      "id": 7,
+      "title": "Anti-Stress Therapy",
+      "summary": "Stress relief and relaxation.",
+      "body": "Anti-stress therapy combines relaxation techniques, breathing exercises, and massage to reduce stress, improve mental well-being, and strengthen the immune system. It is recommended for stress prevention and burnout recovery."
+    },
+    {
+      "id": 8,
+      "title": "Pregnancy Massage",
+      "summary": "Relief for expectant mothers.",
+      "body": "Pregnancy massage alleviates back pain, leg swelling, and muscle tension in pregnant women. It promotes relaxation, improves blood circulation, and prepares the body for childbirth. Recommended throughout pregnancy."
+    },
+    {
+      "id": 9,
+      "title": "Electrotherapy",
+      "summary": "Pain relief using electrical impulses.",
+      "body": "Electrotherapy with TENS devices sends electrical impulses to nerve endings, blocking pain signals. It helps reduce acute and chronic pain, relaxes muscles, and improves overall well-being."
+    },
+    {
+      "id": 10,
+      "title": "Fascia Therapy",
+      "summary": "Fascia treatment for improved mobility.",
+      "body": "Fascia therapy focuses on releasing tension and adhesions in connective tissue. It improves elasticity, reduces pain, and supports mobility in the musculoskeletal system."
+    },
+    {
+      "id": 11,
+      "title": "Cupping Therapy",
+      "summary": "Detox and improved circulation.",
+      "body": "Cupping therapy enhances microcirculation, relieves muscle tension, stimulates lymph flow, and promotes detoxification. It helps reduce pain and accelerates tissue regeneration while supporting the immune system."
+    },
+    {
+      "id": 12,
+      "title": "Kinesio Therapy",
+      "summary": "Support for muscles and joints with kinesio tape.",
+      "body": "Kinesio taping supports muscles and joints without restricting movement. It improves microcirculation, reduces swelling, and aids in recovery from injuries and muscle strains."
+    },
+    {
+      "id": 13,
+      "title": "Trigger Point Therapy",
+      "summary": "Pain relief through trigger points.",
+      "body": "Trigger point therapy deactivates pain points in muscles and connective tissues. It restores normal muscle and joint function, improves blood circulation, and reduces chronic pain."
+    }
+  ],
+  "pains": {
+    "neckpain": "Neck Pain",
+    "backpain": "Back Pain",
+    "headache": "Headache",
+    "shoulderpain": "Shoulder Pain",
+    "abdominalpain": "Abdominal Pain",
+    "kneepain": "Knee Pain",
+    "calfpain": "Calf Pain",
+    "footpain": "Foot Pain"
+  },
+  "slogans": [
+    "Recommended therapy duration",
+    "Most frequently booked"
+  ],
+  "parkingTransit": "Public transport: We are right next to Glattbrugg train station, 1-minute walk. From Opfikon station, 10 minutes.",
+  "parkingCar": "Car: Our customers have a parking space right next to the entrance, which you may use during the treatment.",
+  "about": {
+    "title": "Hey, I'm Albina!",
+    "subtitle": "Professional and certified medical masseuse",
+    "text": "Over more than 12 years of intensive practical and theoretical training in Switzerland, I have gained extensive knowledge and experience in many areas of medical and wellness massage. My fascination with the specific processes in the human body that massage can set in motion has motivated me to keep expanding my expertise. Since spring 2024 I have been running my own practice, where I offer professional medical massages. I find this new challenge especially exciting and rewarding.",
+    "languagesTitle": "Languages",
+    "languages": "I speak fluent German, Russian and understand Swiss German well.",
+    "careerTitle": "My career path",
+    "career": [
+      {
+        "title": "Professional Career",
+        "date": "03.2024 - present",
+        "items": [
+          "Founder and Managing Director of own practice (GmbH)",
+          "Responsible for customer care, organization, and management",
+          "Performing medical and therapeutic massages"
+        ]
+      },
+      {
+        "title": "Professional Career",
+        "date": "01.2021 - 03.2024",
+        "items": [
+          "Clinic Manager in a massage center",
+          "Responsible for introductory massages, organizing team meetings and training sessions",
+          "Ensuring order and workflows in the clinic and performing medical and therapeutic massages"
+        ]
+      },
+      {
+        "title": "Professional Career",
+        "date": "07.2020 - 01.2021",
+        "items": [
+          "RehaClinic Bad Zurzach",
+          "Intern as Medical Masseur"
+        ]
+      },
+      {
+        "title": "Education / Vocational Training",
+        "date": "05.2017 - 07.2020",
+        "items": [
+          "SPA Swiss Prävensana Academy",
+          "Training as a Medical Masseur",
+          "Physiology, Pathology, and Anatomy",
+          "Classic Massage, Foot Reflexology, Hydrotherapy, Connective Tissue Massage, Lymphatic Drainage"
+        ]
+      },
+      {
+        "title": "Professional Career",
+        "date": "12.2016 - 09.2019",
+        "items": [
+          "Panorama Resort & Spa Feusisberg",
+          "Certified Masseur with EMR",
+          "Conducting internal massage courses",
+          "Introduction and training of new employees"
+        ]
+      },
+      {
+        "title": "Professional Career",
+        "date": "11.2014 - 07.2016",
+        "items": [
+          "Asia-Spa, Zurich",
+          "Wellness Masseur"
+        ]
+      },
+      {
+        "title": "Professional Career",
+        "date": "04.2012 - 07.2013",
+        "items": [
+          "Haus-Bächli Retirement and Nursing Home, Teufen AR",
+          "Nursing Assistant, Night Shift, Kitchen Help"
+        ]
+      },
+      {
+        "title": "Education / Vocational Training",
+        "date": "09.2013 - 05.2014",
+        "items": [
+          "Bodycontact Massage School, Bad Zurzach",
+          "Wellness Masseur",
+          "Health Masseur"
+        ]
+      },
+      {
+        "title": "Education / Vocational Training",
+        "date": "10.2011 - 03.2012",
+        "items": [
+          "SRK Nursing Assistant",
+          "Theory Blocks",
+          "Internship at Haus-Bächli Retirement and Nursing Home"
+        ]
+      }
+    ]
+  },
+  "agb": {
+    "title": "Terms and Conditions - General Business Conditions",
+    "points": [
+      "Cancellation of your appointment must be made at least 24 hours before the start. Otherwise, we will charge you the full amount, regardless of your presence.",
+      "Therapy time includes massage, greeting, and farewell.",
+      "Payment is made directly after the therapy. If we make an exception and issue an invoice, we will charge processing fees from the 3rd reminder. In the case of legal proceedings, we will additionally charge you for the entire administrative effort.",
+      "If possible, we will issue the reimbursement receipt so that you can settle with your health insurance supplementary. If there are any issues with the reimbursement, feel free to contact us. However, we do NOT guarantee the reimbursement and are not liable for any part of it.",
+      "You confirm that the signing person is attending the therapy and that your health condition has been represented at the time of therapy. In case of therapy-relevant changes in your health condition, please inform verbally.",
+      "By signing, you confirm that the information you have provided is correct and complete to the best of your knowledge and belief.",
+      "In case of translation errors or varying interpretations, the German-language terms and conditions (AGB) shall prevail."
+    ]
+  },
+  "refund": {
+    "title": "Reimbursement of treatment costs",
+    "text": "As a medical massage therapist with a federal diploma, I am certified by EMR (Swiss Register of Empirical Medicine) and meet all applicable EMR quality criteria. This means I can provide you with a reimbursement receipt, which you can submit to your supplementary health insurance for partial or full cost reimbursement. If necessary, please inquire in advance about complementary medicine coverage with your supplementary health insurer."
+  },
+  "impressum": {
+    "responsible": "Responsible Entity",
+    "company": "The Company",
+    "legalForm": "Legal Form: GmbH",
+    "register": "Commercial Register No.:",
+    "signatory": "Authorized to sign:",
+    "disclaimerTitle": "Disclaimer",
+    "disclaimer": [
+      "The author assumes no responsibility for the correctness, accuracy, timeliness, reliability, or completeness of the information. Liability claims against the author for material or immaterial damages resulting from access to, use, or non-use of the published information, misuse of the connection, or technical disruptions are excluded.",
+      "All offers are non-binding. The author expressly reserves the right to change, supplement, delete parts of the pages or the entire offer without prior notice or to temporarily or permanently discontinue publication."
+    ],
+    "linksTitle": "Disclaimer for Content and Links",
+    "links": "References and links to third-party websites are outside our area of responsibility. Any responsibility for such websites is rejected. Access to and use of such websites are at the user's own risk.",
+    "copyrightTitle": "Copyright Declaration",
+    "copyright": "The copyright and all other rights to content, images, photos, or other files on this website belong exclusively to Anatomicus Medizinische Massage GmbH or the specifically named rights holders. The reproduction of any elements requires prior written consent from the copyright holder."
+  },
+  "partners": {
+    "title": "Partner",
+    "helsana": [
+      "We are a partner of Helsana Insurance. I, Albina, am personally insured with Helsana for both basic and supplementary coverage – and especially convinced by their benefits for medical massages.",
+      "Don’t have supplementary insurance yet or want to switch your basic coverage? Helsana offers flexible solutions with attractive coverage."
+    ],
+    "refer": "I’d be happy to refer you:",
+    "here": "Here",
+    "referEnd": "you can easily schedule a free and non-binding consultation.",
+    "teladesign": "For the latest redesign of our website, we collaborated with Teladesign. Especially in the areas of visual design and branding, we benefited from their creativity and sense for modern web aesthetics. The visual concept and numerous design elements of the current site originated from this collaboration. We thank Teladesign for their valuable input and the pleasant cooperation."
+  },
+  "jobs": {
+    "title": "Medical Massage Therapist EFA (40–60%)",
+    "location": "Work location: Glattbrugg",
+    "start": "Start: by agreement",
+    "intro": [
+      "Are you a medical massage therapist with a Swiss Federal Diploma and looking to work in a modern, well-equipped practice where you can provide personal and individual care to your patients?",
+      "Anatomicus is a modern medical massage practice in Glattbrugg. The individual needs of our patients are at the heart of what we do. We value professional treatment, a personal atmosphere and high quality – both in our therapy and in our infrastructure and working processes.",
+      "To expand our practice, we are looking for a dedicated and reliable person who enjoys working independently and would like to contribute to the continued development of Anatomicus."
+    ],
+    "lists": [
+      {
+        "title": "What you bring",
+        "items": [
+          "Swiss Federal Diploma as a Medical Massage Therapist EFA – this qualification is a requirement for us",
+          "EMR recognition or willingness to obtain it before starting treatment activities and to maintain it",
+          "Good German language skills; additional languages are welcome but not required",
+          "Enjoyment of working with people and a high level of empathy",
+          "A professional, reliable and independent way of working",
+          "A strong sense of responsibility and a commitment to providing individual care to patients"
+        ]
+      },
+      {
+        "title": "Your responsibilities",
+        "items": [
+          "Independent provision of medical massages and therapeutic treatments",
+          "Adapting treatments individually to each patient's medical situation, needs and preferences",
+          "Personal care of patients before, during and after treatment",
+          "Documentation of treatments and completion of the related administrative tasks",
+          "Preparation and submission of reimbursement documents for health insurance providers",
+          "Processing payments and carrying out other tasks related to the day-to-day operation of the practice",
+          "Appointment scheduling and handling appointment enquiries",
+          "Answering telephone enquiries when required"
+        ]
+      },
+      {
+        "title": "What we offer",
+        "items": [
+          "A modern, newly renovated and well-equipped practice in Glattbrugg",
+          "A central location directly next to Glattbrugg railway station with excellent public transport connections",
+          "High-quality equipment and modern digital infrastructure",
+          "A personal and appreciative working environment with short decision-making processes",
+          "A high level of personal responsibility and independent work with direct patient contact",
+          "A workload of 40–60%, which we will agree together to suit both sides",
+          "The opportunity to help determine your regular working days and hours in consultation with us",
+          "Coverage of applicable EMR/ASCA fees",
+          "Coverage of course fees for up to 20 hours of relevant professional continuing education per year",
+          "5 weeks of holiday as well as the possibility of an additional bonus",
+          "Opportunities for professional exchange and personal development"
+        ]
+      }
+    ],
+    "valuesTitle": "What matters to us",
+    "values": [
+      "We are not simply looking for someone to perform treatments. It is important to us that you identify with your work, enjoy working with people and fit with our personal approach to patient care.",
+      "As we are a small practice, you will take on responsibility and work very independently. At the same time, you will have the opportunity to contribute your ideas and actively help shape the continued development of Anatomicus."
+    ],
+    "applyTitle": "Interested?",
+    "apply": [
+      "We look forward to getting to know you.",
+      "Please send your application documents or any initial questions by email to:"
+    ]
+  }
+}

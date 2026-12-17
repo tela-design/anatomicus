@@ -1,0 +1,50 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Modal from '../../components/app/Modal.astro';
+const colors = [['error', 'Rot', 'bg-error'], ['success', 'Grün', 'bg-success'], ['gold', 'Gelb', 'bg-gold'], ['fg', 'Schwarz', 'bg-fg']];
+const sizes = [['3', 'Klein', 'h-1.5 w-1.5'], ['6', 'Mittel', 'h-2.5 w-2.5'], ['12', 'Gross', 'h-4 w-4']];
+---
+<AppPage title="Medizinische Zeichnung" intro="Anna Muster · direkt auf die Figur zeichnen">
+  <a slot="actions" href="/journal" class="btn btn-secondary btn-sm">Zum Journal</a>
+  <div class="grid items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div class="panel space-y-4 lg:space-y-5">
+      {[['Ansicht', ['Vorne', 'Hinten', 'Links', 'Rechts', 'Wirbelsäule', 'Leer'], 0], ['Position', ['Links', 'Mitte', 'Rechts'], 1]].map(([label, items, on]) => (
+        <div role="group" aria-label={label as string} class="shrink-0">
+          <p class="mb-1.5 text-sm font-semibold">{label}</p>
+          <div class="seg" data-choices>
+            {(items as string[]).map((x, i) => <button type="button" data-choice aria-pressed={i === on ? 'true' : 'false'}>{x}</button>)}
+          </div>
+        </div>
+      ))}
+      <div role="group" aria-label="Farbe" class="shrink-0">
+        <p class="mb-1.5 text-sm font-semibold">Farbe</p>
+        <div class="flex gap-2" data-choices>
+          {colors.map(([id, name, bg], i) => <button type="button" class="choice !w-11 !px-0" data-choice data-color={id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={name}><span class:list={['block h-5 w-5 rounded-full border border-bg', bg]}></span></button>)}
+        </div>
+      </div>
+      <div role="group" aria-label="Grösse" class="shrink-0">
+        <p class="mb-1.5 text-sm font-semibold">Grösse</p>
+        <div class="flex gap-2" data-choices>
+          {sizes.map(([w, name, dot], i) => <button type="button" class="choice !w-11 !px-0" data-choice data-width={w} aria-pressed={i === 1 ? 'true' : 'false'} aria-label={name}><span class:list={['block rounded-full bg-current', dot]}></span></button>)}
+        </div>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm shrink-0 self-end" data-open="clear">Leeren</button>
+    </div>
+
+    <div class="panel flex justify-center">
+      <div class="relative aspect-[1/2] h-[70dvh] max-h-[44rem]">
+        <svg viewBox="0 0 200 400" class="absolute inset-0 h-full w-full text-input" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="100" cy="36" rx="21" ry="26" />
+          <path d="M91 61c0 8-1 13-6 16-10 5-24 6-32 14-7 8-7 22-9 36l-9 44-13 38c-2 7-4 16 1 18 3 1 6-4 7-9 0 7 1 13 4 13s3-7 3-13l12-41 14-39 6-26c1 14 5 27 5 42 0 14-10 27-10 45 0 26 8 52 10 75 2 14-4 30-1 46l8 51c0 8-11 16-7 19s18 2 20-3-1-13 0-20l5-52c1-15 3-25 1-38l1-46 1 46c-2 13 0 23 1 38l5 52c1 7-2 15 0 20s16 6 20 3-7-11-7-19l8-51c3-16-3-32-1-46 2-23 10-49 10-75 0-18-10-31-10-45 0-15 4-28 5-42l6 26 14 39 12 41c0 6 0 13 3 13s4-6 4-13c1 5 4 10 7 9 5-2 3-11 1-18l-13-38-9-44c-2-14-2-28-9-36-8-8-22-9-32-14-5-3-6-8-6-16" />
+          <path d="M70 108c10 7 20 8 30 3M130 108c-10 7-20 8-30 3M86 178h28" />
+        </svg>
+        <canvas data-draw width="600" height="1200" class="absolute inset-0 h-full w-full cursor-crosshair touch-none" aria-label="Zeichenfläche"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <Modal id="clear" title="Zeichnung leeren?">
+    <p class="mb-4">Alle Linien dieser Zeichnung werden entfernt.</p>
+    <div class="flex gap-2"><button type="button" class="btn btn-danger" data-clear data-close>Leeren</button><button type="button" class="btn btn-secondary" data-close>Behalten</button></div>
+  </Modal>
+</AppPage>

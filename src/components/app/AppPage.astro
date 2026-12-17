@@ -1,0 +1,43 @@
+---
+// Frame of every logged-in screen: title, short intro, actions, content.
+// `patient` screens are white like the public site; `staff` screens are tool surfaces.
+interface Props {
+  title: string;
+  intro?: string;
+  kind?: 'patient' | 'staff';
+  width?: 'sm' | 'md' | 'lg';
+  konto?: 'bookings' | 'account'; // account tabs under the title
+  onBehalf?: boolean; // staff see whose data they edit
+  hideTitle?: boolean;
+}
+const { title, intro, kind = 'staff', width = 'lg', konto, onBehalf, hideTitle } = Astro.props;
+const max = { sm: 'max-w-3xl', md: 'max-w-6xl', lg: '' }[width];
+---
+<div class:list={['app-page flex-1 py-6 lg:py-8', kind === 'staff' ? 'bg-surface' : 'bg-bg']}>
+  <div class:list={['container-wide', max]}>
+    {onBehalf && (
+      <p data-for="admin" class="mb-5 flex flex-wrap items-center gap-x-3 rounded-sm border border-border bg-bg px-4 py-2 text-sm">
+        Ansicht für Kundin: <strong>Anna Muster</strong> <a href="/clientList" class="text-accent underline">Wechseln</a>
+      </p>
+    )}
+    <div class:list={['flex flex-wrap items-end justify-between gap-4', hideTitle ? 'sr-only' : 'mb-6']}>
+      <div>
+        <h1 class:list={[kind === 'patient' ? 'text-[clamp(2rem,1.5rem+2vw,2.75rem)]' : 'text-2xl sm:text-[1.75rem]']}>{title}</h1>
+        {intro && <p class="mt-1 text-[0.9375rem] text-muted">{intro}</p>}
+      </div>
+      <div class="flex flex-wrap items-center gap-2"><slot name="actions" /></div>
+    </div>
+    {konto && (
+      <nav aria-label="Konto" data-for="customer" class="tabs mb-8">
+        <a href="/bookings" class="tab" aria-current={konto === 'bookings' ? 'page' : undefined}>Meine Termine</a>
+        <a href="/account" class="tab" aria-current={konto === 'account' ? 'page' : undefined}>Mein Konto</a>
+      </nav>
+    )}
+    <slot />
+  </div>
+  <p data-toast role="status" class="fixed bottom-24 left-1/2 z-50 w-max max-w-[90vw] -translate-x-1/2 rounded-full bg-fg px-5 py-2 text-sm text-accent-fg shadow-lg lg:bottom-6" hidden></p>
+</div>
+
+<script>
+  import '../../scripts/proto';
+</script>

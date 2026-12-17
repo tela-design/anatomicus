@@ -1,0 +1,293 @@
+{
+  "therapies": [
+    {
+      "id": 1,
+      "title": "Klassische Massage",
+      "summary": "Massage zur Entspannung und Muskelbehandlung.",
+      "body": "Die klassische Massage beeinflusst Haut, Gewebe und Muskeln, fördert die Durchblutung, löst Verspannungen und hilft bei Problemen des Bewegungsapparats. Sie wird zur Vorbeugung und Behandlung von Rückenschmerzen, Muskelkrämpfen sowie zur allgemeinen Entspannung eingesetzt."
+    },
+    {
+      "id": 2,
+      "title": "Sportmassage",
+      "summary": "Regeneration für Sportler.",
+      "body": "Die Sportmassage ist speziell auf die Bedürfnisse von Sportlern abgestimmt. Sie fördert die Regeneration nach körperlicher Aktivität, verbessert die Durchblutung, löst Muskelverspannungen und hilft, Verletzungen vorzubeugen. Empfohlen für aktive Personen und Sportler nach dem Training."
+    },
+    {
+      "id": 3,
+      "title": "Manuelle Lymphdrainage",
+      "summary": "Fördert den Lymphfluss und reduziert Schwellungen.",
+      "body": "Die manuelle Lymphdrainage verbessert den Lymphfluss, reduziert Schwellungen und stärkt das Immunsystem. Sie ist besonders wirksam bei Lymphstauungen, postoperativen Schwellungen und unterstützt die Entgiftung."
+    },
+    {
+      "id": 4,
+      "title": "Fussreflexzonenmassage",
+      "summary": "Behandlung durch Reflexzonen an den Füssen.",
+      "body": "Die Fussreflexzonentherapie aktiviert über gezielte Druckpunkte an den Füssen die Selbstheilungskräfte des Körpers. Sie hilft, körperliche und emotionale Beschwerden zu lindern und fördert das allgemeine Wohlbefinden."
+    },
+    {
+      "id": 5,
+      "title": "Kopfschmerztherapie",
+      "summary": "Linderung bei Kopfschmerzen und Migräne.",
+      "body": "Die Kopfschmerztherapie zielt darauf ab, Verspannungen im Kopf- und Nackenbereich zu lösen. Mit Massage- und Akupressurtechniken sowie Entspannungsübungen wird die Durchblutung verbessert und Stress reduziert. Empfohlen bei chronischen Kopfschmerzen und Migräne."
+    },
+    {
+      "id": 6,
+      "title": "Bindegewebsmassage",
+      "summary": "Regulierung des Nervensystems durch Gewebe.",
+      "body": "Die Bindegewebsmassage verbessert die Nervenregulation und beeinflusst die inneren Organe durch die Behandlung der Haut und tieferliegenden Gewebe. Sie löst Verklebungen im Gewebe und verbessert die Beweglichkeit, geeignet für Patienten mit neurologischen, orthopädischen und inneren Erkrankungen."
+    },
+    {
+      "id": 7,
+      "title": "Anti-Stress-Therapie",
+      "summary": "Stressabbau und Entspannung.",
+      "body": "Die Anti-Stress-Therapie kombiniert verschiedene Entspannungstechniken, Atemübungen und Massagetechniken zur Reduktion von Stress. Sie verbessert das seelische Wohlbefinden und stärkt das Immunsystem. Empfohlen zur Stressprävention und bei Burnout."
+    },
+    {
+      "id": 8,
+      "title": "Schwangerschaftsmassage",
+      "summary": "Linderung für werdende Mütter.",
+      "body": "Die Schwangerschaftsmassage lindert Rückenschmerzen, Beinschwellungen und Muskelverspannungen bei Schwangeren. Sie fördert die Entspannung, verbessert die Durchblutung und bereitet den Körper auf die Geburt vor. Empfohlen während der gesamten Schwangerschaft."
+    },
+    {
+      "id": 9,
+      "title": "Elektrotherapie",
+      "summary": "Schmerzlinderung durch elektrische Impulse.",
+      "body": "Die Elektrotherapie mit TENS-Geräten sendet elektrische Impulse an die Nervenenden und blockiert Schmerzsignale. Sie hilft, akute und chronische Schmerzen zu lindern, entspannt die Muskeln und verbessert das allgemeine Wohlbefinden."
+    },
+    {
+      "id": 10,
+      "title": "Faszientherapie",
+      "summary": "Faszienbehandlung zur Verbesserung der Beweglichkeit.",
+      "body": "Die Faszientherapie zielt darauf ab, Verklebungen und Spannungen im Bindegewebe zu lösen. Sie verbessert die Elastizität, lindert Schmerzen und fördert die Beweglichkeit des gesamten Bewegungsapparates."
+    },
+    {
+      "id": 11,
+      "title": "Schröpftherapie",
+      "summary": "Detox und Verbesserung der Durchblutung.",
+      "body": "Die Schröpftherapie verbessert die Mikrozirkulation, löst Muskelverspannungen, regt den Lymphfluss an und fördert die Entgiftung. Sie hilft, Schmerzen zu lindern und beschleunigt die Geweberegeneration, unterstützt das Immunsystem."
+    },
+    {
+      "id": 12,
+      "title": "Kinesiotherapie",
+      "summary": "Unterstützung von Muskeln und Gelenken mit Kinesio-Tapes.",
+      "body": "Kinesiotherapie unterstützt Muskeln und Gelenke, ohne die Bewegungsfreiheit einzuschränken. Sie verbessert die Mikrozirkulation, reduziert Schwellungen und unterstützt die Heilung nach Verletzungen und Muskelverspannungen."
+    },
+    {
+      "id": 13,
+      "title": "Triggerpunkttherapie",
+      "summary": "Schmerzlinderung durch Triggerpunkte.",
+      "body": "Die Triggerpunkttherapie deaktiviert Schmerzpunkte in den Muskeln und Bindegeweben. Sie stellt die normale Funktion von Muskeln und Gelenken wieder her, verbessert die Durchblutung und reduziert chronische Schmerzen."
+    }
+  ],
+  "pains": {
+    "neckpain": "Nackenschmerzen",
+    "backpain": "Rückenschmerzen",
+    "headache": "Kopfschmerzen",
+    "shoulderpain": "Schulterschmerzen",
+    "abdominalpain": "Bauchschmerzen",
+    "kneepain": "Knieschmerzen",
+    "calfpain": "Wadenschmerzen",
+    "footpain": "Fussschmerzen"
+  },
+  "slogans": [
+    "Empfohlene Therapiedauer",
+    "Am häufigsten gebucht"
+  ],
+  "parkingTransit": "ÖV: Wir sind direkt neben dem Bahnhof Glattbrugg, 1 Gehminute. Von BH Opfikon 10 Minuten.",
+  "parkingCar": "PKW: Für unsere Kunden gibt es einen Parkplatz direkt neben dem Eingang, den Sie während der Dauer der Behandlung benutzen dürfen.",
+  "about": {
+    "title": "Hey, ich bin Albina!",
+    "subtitle": "Professionelle und diplomierte medizinische Masseurin",
+    "text": "Während mehr als 12 Jahren intensiver praktischer und theoretischer Ausbildung in der Schweiz habe ich auf zahlreichen Gebieten der medizinischen und Wellnessmassagen umfassende Kenntnisse und Erfahrungen erworben. Meine Faszination für die spezifischen Prozesse im menschlichen Körper, die durch Massage angeregt werden können, hat mich dazu motiviert, mein Fachwissen kontinuierlich zu erweitern. Seit dem Frühjahr 2024 leite ich meine eigene Praxis, in der ich professionelle medizinische Massagen anbiete. Diese neue Herausforderung ist für mich besonders spannend und bereichernd.",
+    "languagesTitle": "Sprachen",
+    "languages": "Ich spreche fliessend Deutsch, Russisch und verstehe Schweizerdeutsch gut.",
+    "careerTitle": "Mein Werdegang",
+    "career": [
+      {
+        "title": "Berufliche Laufbahn",
+        "date": "03.2024 - heute",
+        "items": [
+          "Gründerin und Geschäftsführerin eigener Praxis (GmbH)",
+          "Verantwortlich für Kundenbetreuung, Organisation und Management",
+          "Durchführung medizinischer und therapeutischer Massagen"
+        ]
+      },
+      {
+        "title": "Berufliche Laufbahn",
+        "date": "01.2021 - 03.2024",
+        "items": [
+          "Praxisleiterin in einem Massagezentrum",
+          "Verantwortlich für Einführungsmassagen, Organisation von Teamsitzungen und Weiterbildungen",
+          "Sicherstellung der Ordnung und Abläufe in der Praxis und Durchführung medizinischer und therapeutischer Massagen"
+        ]
+      },
+      {
+        "title": "Berufliche Laufbahn",
+        "date": "07.2020 - 01.2021",
+        "items": [
+          "RehaClinic Bad Zurzach",
+          "Praktikantin Medizinische Masseurin"
+        ]
+      },
+      {
+        "title": "Ausbildung / Berufsbildung",
+        "date": "05.2017 - 07.2020",
+        "items": [
+          "SPA Swiss Prävensana Akademie",
+          "Ausbildung zur Medizinischen Masseurin",
+          "Physiologie, Pathologie und Anatomie",
+          "Klassische Massage, Fussreflexzonenmassage, Hydrotherapie, Bindegewebemassage, Lymphdrainage"
+        ]
+      },
+      {
+        "title": "Berufliche Laufbahn",
+        "date": "12.2016 - 09.2019",
+        "items": [
+          "Panorama Resort & Spa Feusisberg",
+          "Berufsmasseurin mit EMR",
+          "Durchführung interner Massage-Kurse",
+          "Einführung und Schulung neuer Mitarbeiter"
+        ]
+      },
+      {
+        "title": "Berufliche Laufbahn",
+        "date": "11.2014 - 07.2016",
+        "items": [
+          "Asia-Spa, Zürich",
+          "Wellness-Masseurin"
+        ]
+      },
+      {
+        "title": "Berufliche Laufbahn",
+        "date": "04.2012 - 07.2013",
+        "items": [
+          "Alters- und Pflegeheim Haus-Bächli, Teufen AR",
+          "Pflegehelferin, Nachtwache, Küchenhilfe"
+        ]
+      },
+      {
+        "title": "Ausbildung / Berufsbildung",
+        "date": "09.2013 - 05.2014",
+        "items": [
+          "Massageschule Bodycontact, Bad Zurzach",
+          "Wellness-Masseurin",
+          "Gesundheitsmasseurin"
+        ]
+      },
+      {
+        "title": "Ausbildung / Berufsbildung",
+        "date": "10.2011 - 03.2012",
+        "items": [
+          "Pflegehelferin SRK",
+          "Theorieblöcke",
+          "Praktikum im Alters- und Pflegeheim Haus-Bächli"
+        ]
+      }
+    ]
+  },
+  "agb": {
+    "title": "Allgemeine Geschäftsbedingungen",
+    "points": [
+      "Eine Stornierung Ihres Termins muss mindestens 24 Stunden vor Beginn erfolgen. Ansonsten müssen wir Ihnen den gesamten Betrag belasten, unabhängig von Ihrer Anwesenheit.",
+      "Zur Therapie-Zeit gehören Massage, Begrüssung und Verabschiedung.",
+      "Die Bezahlung erfolgt direkt nach der Therapie. Sollten wir eine Ausnahme machen und eine Rechnung stellen, dann verrechnen wir ab der 3. Mahnung Bearbeitungsgebühren. Bei einer Betreibung werden wir Ihnen den gesamten administrativen Aufwand zusätzlich verrechnen.",
+      "Sofern möglich stellen wir den Rückforderungsbeleg aus, so dass sie mit Ihrer Krankenkassenzusatzversicherung abrechnen können. Sollte es Probleme mit der Rückerstattung geben, können Sie sich gerne an uns wenden. Darüber hinaus garantieren wir jedoch NICHT für die Rückerstattung und sind zu keinen Teilen dafür haftbar.",
+      "Sie bestätigen dass die unterzeichnende Person der Therapie beiwohnt und zum Zeitpunkt der Therapie Ihr Gesundheitszustand wiedergegeben wurde. Bei Therapie-Relevanten Änderungen Ihres Gesundheitszustandes machen Sie mündlich darauf aufmerksam.",
+      "Mit Ihrer Unterschrift bestätigen Sie, dass Ihre Angaben nach bestem Wissen und Gewissen korrekt und vollständig sind.",
+      "Bei Übersetzungsfehlern oder varierender Interpretation ist die Deutschsprachige AGB gültig."
+    ]
+  },
+  "refund": {
+    "title": "Rückvergütung Behandlungskosten",
+    "text": "Als Medizinische Masseurin mit eidgenössischem Fachausweis bin ich EMR (ErfahrungsMedizinische Register) zertifiziert und erfülle alle geltenden EMR-Qualitätskriterien. Für Sie bedeutet dies, dass ich Ihnen ein Rückforderungsbeleg ausstelle, womit Sie bei der Krankenkassezusatzversicherung teilweise oder vollständig eine Kostenrückerstattung beantragen können. Wenn nötig erkundigen Sie sich im Voraus über Komplementärmedizinische Leistungen Ihres Krankenzusatzversicherers."
+  },
+  "impressum": {
+    "responsible": "Verantwortliche Instanz",
+    "company": "Das Unternehmen",
+    "legalForm": "Rechtsform: GmbH",
+    "register": "Handelsregister-Nr:",
+    "signatory": "Unterschriftsberechtigt:",
+    "disclaimerTitle": "Haftungsausschluss",
+    "disclaimer": [
+      "Der Autor übernimmt keine Gewähr für die Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen. Haftungsansprüche gegen den Autor wegen Schäden materieller oder immaterieller Art, die aus dem Zugriff oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen.",
+      "Alle Angebote sind freibleibend. Der Autor behält es sich ausdrücklich vor, Teile der Seiten oder das gesamte Angebot ohne gesonderte Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung zeitweise oder endgültig einzustellen."
+    ],
+    "linksTitle": "Haftungsausschluss für Inhalte und Links",
+    "links": "Verweise und Links auf Webseiten Dritter liegen ausserhalb unseres Verantwortungsbereichs. Es wird jegliche Verantwortung für solche Webseiten abgelehnt. Der Zugriff und die Nutzung solcher Webseiten erfolgen auf eigene Gefahr des jeweiligen Nutzers.",
+    "copyrightTitle": "Urheberrechtserklärung",
+    "copyright": "Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos oder anderen Dateien auf dieser Website, gehören ausschliesslich Anatomicus Medizinische Massage GmbH oder den speziell genannten Rechteinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung des Urheberrechtsträgers im Voraus einzuholen."
+  },
+  "partners": {
+    "title": "Partner",
+    "helsana": [
+      "Wir sind Partner der Helsana-Versicherung. Ich, Albina, bin selbst bei Helsana grund- und zusatzversichert – und besonders von den Leistungen bei medizinischen Massagen überzeugt.",
+      "Sie haben noch keine Zusatzversicherung oder möchten Ihre Grundversicherung wechseln? Helsana bietet flexible Lösungen mit attraktiver Abdeckung."
+    ],
+    "refer": "Gerne empfehle ich Sie weiter:",
+    "here": "Hier",
+    "referEnd": "können Sie ganz einfach ein kostenloses und unverbindliches Beratungsgespräch vereinbaren.",
+    "teladesign": "Für das letzte Redesign unserer Webseite haben wir mit Teladesign zusammengearbeitet. Besonders im Bereich Gestaltung und Markenauftritt konnten wir von ihrer Kreativität und ihrem Gespür für moderne Webästhetik profitieren. Das visuelle Konzept sowie zahlreiche Designelemente der aktuellen Seite stammen aus dieser Zusammenarbeit. Wir danken Teladesign für die wertvollen Impulse und die angenehme Kooperation."
+  },
+  "jobs": {
+    "title": "Medizinische Masseurin / Medizinischer Masseur EFA (40–60%)",
+    "location": "Arbeitsort: Glattbrugg",
+    "start": "Eintritt: nach Vereinbarung",
+    "intro": [
+      "Du bist Medizinische Masseurin oder Medizinischer Masseur mit eidgenössischem Fachausweis und möchtest in einer modernen, hochwertig ausgestatteten Praxis arbeiten, in der du deine Patientinnen und Patienten persönlich und individuell betreuen kannst?",
+      "Anatomicus ist eine moderne Praxis für medizinische Massage in Glattbrugg. Bei uns stehen die individuellen Bedürfnisse unserer Patientinnen und Patienten im Mittelpunkt. Wir legen Wert auf eine professionelle Behandlung, eine persönliche Atmosphäre und eine hohe Qualität – sowohl bei der Therapie als auch bei unserer Infrastruktur und unseren Arbeitsabläufen.",
+      "Zur Erweiterung unserer Praxis suchen wir eine engagierte und zuverlässige Persönlichkeit, die Freude daran hat, selbstständig zu arbeiten und Anatomicus gemeinsam mit uns weiterzuentwickeln."
+    ],
+    "lists": [
+      {
+        "title": "Das bringst du mit",
+        "items": [
+          "Eidgenössischer Fachausweis als Medizinische Masseurin / Medizinischer Masseur EFA – diese Qualifikation ist für uns Voraussetzung",
+          "EMR-Anerkennung oder die Bereitschaft, diese vor Aufnahme der Behandlungstätigkeit zu erlangen und aufrechtzuerhalten",
+          "Gute Deutschkenntnisse; weitere Sprachkenntnisse sind willkommen, aber keine Voraussetzung",
+          "Freude am Umgang mit Menschen und ein ausgeprägtes Einfühlungsvermögen",
+          "Eine professionelle, zuverlässige und selbstständige Arbeitsweise",
+          "Verantwortungsbewusstsein und Freude daran, die Patientinnen und Patienten individuell zu betreuen"
+        ]
+      },
+      {
+        "title": "Deine Aufgaben",
+        "items": [
+          "Selbstständige Durchführung medizinischer Massagen und therapeutischer Behandlungen",
+          "Individuelle Abstimmung der Behandlung auf die medizinische Situation, die Bedürfnisse und die Wünsche der Patientinnen und Patienten",
+          "Persönliche Betreuung der Patientinnen und Patienten vor, während und nach der Behandlung",
+          "Dokumentation der Behandlungen und Erledigung der damit verbundenen administrativen Aufgaben",
+          "Erstellung und Versand von Rückforderungsbelegen für die Krankenversicherungen",
+          "Abwicklung von Zahlungen und weiteren Aufgaben rund um den Praxisbetrieb",
+          "Terminplanung und Betreuung von Terminanfragen",
+          "Bei Bedarf Entgegennahme telefonischer Anfragen"
+        ]
+      },
+      {
+        "title": "Das bieten wir dir",
+        "items": [
+          "Eine moderne, neu ausgebaute und hochwertig ausgestattete Praxis in Glattbrugg",
+          "Zentrale Lage direkt beim Bahnhof Glattbrugg mit sehr guter Anbindung an den öffentlichen Verkehr",
+          "Hochwertige Arbeitsmittel und eine moderne digitale Infrastruktur",
+          "Ein persönliches und wertschätzendes Arbeitsumfeld mit kurzen Entscheidungswegen",
+          "Viel Eigenverantwortung und selbstständiges Arbeiten mit direktem Patientenkontakt",
+          "Ein Arbeitspensum von 40 bis 60%, das wir gemeinsam passend festlegen",
+          "Die Möglichkeit, deine regulären Arbeitstage und Arbeitszeiten in Absprache mit uns mitzugestalten",
+          "Übernahme der anfallenden EMR-/ASCA-Gebühren",
+          "Übernahme der Kurskosten für bis zu 20 Stunden berufsrelevante Fort- und Weiterbildung pro Jahr",
+          "5 Wochen Ferien sowie die Möglichkeit eines zusätzlichen Bonus",
+          "Raum für fachlichen Austausch und persönliche Weiterentwicklung"
+        ]
+      }
+    ],
+    "valuesTitle": "Das ist uns wichtig",
+    "values": [
+      "Wir suchen nicht einfach jemanden, der Behandlungen durchführt. Uns ist wichtig, dass du dich mit deiner Arbeit identifizierst, gerne mit Menschen arbeitest und zu unserer persönlichen Art der Patientenbetreuung passt.",
+      "Da wir eine kleine Praxis sind, übernimmst du bei uns Verantwortung und arbeitest sehr selbstständig. Gleichzeitig hast du die Möglichkeit, dich einzubringen und die weitere Entwicklung von Anatomicus aktiv mitzugestalten."
+    ],
+    "applyTitle": "Interessiert?",
+    "apply": [
+      "Dann freuen wir uns darauf, dich kennenzulernen.",
+      "Sende deine Bewerbungsunterlagen oder deine ersten Fragen gerne per E-Mail an:"
+    ]
+  }
+}

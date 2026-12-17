@@ -1,0 +1,11 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import LoginBlock from '../../components/app/LoginBlock.astro';
+import logo from '../../assets/logo-mark.svg';
+---
+<AppPage title="Login-Link abgelaufen" kind="patient" width="sm" hideTitle>
+  <div class="mx-auto max-w-[26rem] py-8">
+    <img src={logo.src} alt="" width="48" height="48" class="mb-4 h-12 w-12 object-contain" />
+    <LoginBlock heading="Login-Link abgelaufen" text="Dieser Link ist nicht mehr gültig. Wir senden Ihnen gern einen neuen." />
+  </div>
+</AppPage>

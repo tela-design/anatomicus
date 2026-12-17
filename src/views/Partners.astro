@@ -1,0 +1,15 @@
+---
+import { content, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const p = content[Astro.props.lang].partners;
+const helsana = 'https://www.helsana.ch/de/meta/cmp/adr/anatomicus-medizinische-massage-gmbh.html';
+---
+<section class="section container-page prose-page !pt-6 lg:!pt-8">
+  <h1 class="h1 mb-4">{p.title}</h1>
+  <h2>Helsana</h2>
+  {p.helsana.map((x) => <p>{x}</p>)}
+  <p>{p.refer} <a href={helsana} rel="noopener">{p.here}</a> {p.referEnd}</p>
+  <h2><a href="https://teladesign.ch" rel="noopener">Teladesign</a></h2>
+  <p>{p.teladesign}</p>
+</section>

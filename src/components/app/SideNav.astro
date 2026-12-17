@@ -1,0 +1,37 @@
+---
+// Menu of the staff shell, used in the sidebar and in the drawer.
+import Icon from '../Icon.astro';
+import logo from '../../assets/logo-mark.svg';
+import { adminGroups } from '../../data/appNav';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<div class="on-samt flex h-full flex-col gap-3 overflow-y-auto px-3 py-3">
+  <a href="/admin" class="flex items-center gap-2">
+    <img src={logo.src} alt="" width="32" height="32" class="h-8 w-8 object-contain" />
+    <span><span class="wordmark block text-sm">Anatomicus</span><span class="block text-[0.8125rem] text-gold">Team</span></span>
+  </a>
+  <a href="/bookoptions" class="btn btn-gold w-full shrink-0 whitespace-nowrap !px-3"><Icon name="plus" size={18} />Neue Buchung</a>
+  <nav aria-label="Verwaltung" class="space-y-2">
+    {adminGroups.map((g) => (
+      <div>
+        <p class="mb-1 px-3 text-[0.8125rem] font-semibold text-gold">{g.label}</p>
+        <ul>
+          {g.items.map((n) => (
+            <li>
+              <a href={n.href} aria-current={n.href === current ? 'page' : undefined} class="side-link">
+                <Icon name={n.icon} size={18} />{n.label}
+                {n.count && <span class="ml-auto font-semibold text-gold">{n.count}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+  <div class="mt-auto space-y-1 border-t border-white/20 pt-3">
+    <a href="/activeRoles" aria-current={current === '/activeRoles' ? 'page' : undefined} class="side-link"><Icon name="users" size={18} />Rolle: Administrator</a>
+    <a href="/account" class="side-link"><span class="avatar !h-6 !w-6 !bg-gold !text-samt">AD</span>Team-Konto</a>
+    <a href="/" class="side-link"><Icon name="chevron" size={18} />Zur Website</a>
+  </div>
+</div>

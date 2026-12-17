@@ -1,0 +1,11 @@
+---
+// Panels go in the slot as <div data-panel="id">, all but the first with `hidden`.
+interface Props { tabs: [string, string, string?][] } // id, label, only for these views
+const { tabs } = Astro.props;
+---
+<div data-tabs>
+  <div class="tabs mb-6">
+    {tabs.map(([id, label, only], i) => <button type="button" class="tab" data-tab={id} data-for={only} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+  </div>
+  <slot />
+</div>

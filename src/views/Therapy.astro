@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import { content, bookUrl, path, prices, shy, type Lang } from '../i18n';
+import { therapyImage } from '../i18n/images';
+import HeroSlats from '../components/HeroSlats.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import RevealText from '../components/RevealText.astro';
+import TherapyCards from '../components/TherapyCards.astro';
+import PriceCounter from '../components/PriceCounter.astro';
+import Icon from '../components/Icon.astro';
+import hands from '../assets/photos/behandlung-klopfung.jpg';
+import couch from '../assets/photos/liege-tuecher.jpg';
+import room from '../assets/photos/praxis-behandlungsraum.jpg';
+
+interface Props { lang: Lang; id: number }
+const { lang, id } = Astro.props;
+const t = ui[lang];
+const c = content[lang];
+const all = c.therapies;
+const i = all.findIndex((s) => s.id === id);
+const s = all[i];
+// The first sentence carries the page; the rest reads underneath.
+const [, lead = s.body, rest = ''] = s.body.match(/^(.{40,}?[.!?])\s+(?=\p{Lu})(.+)$/su) ?? [];
+const others = [1, 2, 3].map((n) => all[(i + n) % all.length].id);
+---
+<section class="hero hero-fast on-samt lg:grid lg:min-h-[min(calc(100svh-5rem),30rem)] lg:grid-cols-[42%_58%]" data-idle>
+  <div class="hero-copy flex flex-col justify-center py-10 pl-[max(clamp(1.25rem,4vw,3rem),calc((100vw-92rem)/2+3rem))] pr-5 sm:py-14 lg:pr-12">
+    <h1 class="text-h1-long"><RevealText text={shy(s.title)} /></h1>
+    <p class="mt-6 max-w-[32rem] text-lead text-white/85" data-enter="2">{s.summary}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3" data-enter="3" data-hero-cta>
+      <a href={bookUrl(lang, id)} class="btn btn-gold book">{t.book}</a>
+      <a href={`tel:${site.phoneHref}`} class="inline-flex min-h-11 items-center gap-2 font-semibold"><Icon name="phone" size={18} /><span class="draw">{site.phone}</span></a>
+    </div>
+  </div>
+  <div class="relative aspect-[4/3] overflow-hidden lg:aspect-auto">
+    <div class={`hero-photo pin absolute inset-0 vt-t${id}`}>
+      <Image src={therapyImage[id]} alt={s.title} width={1200} height={960} widths={[600, 900, 1200, 1600, 2000]} sizes="(min-width: 1024px) 58vw, 100vw" quality={90}
+        loading="eager" fetchpriority="high" class="object-cover" />
+      <HeroSlats count={12} />
+    </div>
+  </div>
+</section>
+
+<section class="section !pt-10 lg:!pt-14">
+  <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-6">
+    <div class="order-2 lg:order-1 lg:col-span-4">
+      <ul class="index-list lg:sticky lg:top-24">
+        {prices.map((p) => (
+          <li class="flex justify-between gap-4 py-3"><span>{p.minutes} {t.minutes}</span><span class="num text-xl">CHF {p.chf}</span></li>
+        ))}
+        <li class="flex gap-3 py-4"><Icon name="pin" class="mt-1 shrink-0 text-accent" /><span>{site.address.street}<br />{site.address.zip} {site.address.city}</span></li>
+        <li class="py-4"><span class="block font-semibold">{c.about.languagesTitle}</span><span class="text-muted">{c.about.languages}</span></li>
+        <li class="py-4"><a href={path(lang, 'refund')} class="text-accent underline underline-offset-4">{t.refundLink}</a></li>
+      </ul>
+    </div>
+    <div class="order-1 lg:order-2 lg:col-span-7 lg:col-start-6">
+      <p class="max-w-[34ch] font-display text-[clamp(1.5rem,1.1rem+1.4vw,2.125rem)] leading-[1.3] text-samt" data-reveal="rise">{lead}</p>
+      {rest && <p class="mt-8 max-w-[62ch] text-[1.1875rem] leading-[1.75]" data-reveal="rise">{rest}</p>}
+    </div>
+  </div>
+</section>
+
+<PhotoBand src={hands} alt={t.alt.treatment} />
+
+<section class="section">
+  <div class="container-page grid gap-4 md:grid-cols-12 md:gap-6">
+    <div class="md:col-span-7" data-reveal="louvre">
+      <Image src={room} alt={t.alt.room} width={1200} height={900} widths={[480, 800, 1200]} sizes="(min-width: 768px) 58vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+    </div>
+    <div class="md:col-span-5 md:mt-24" data-reveal="louvre">
+      <Image src={couch} alt={t.alt.couch} width={900} height={1100} widths={[480, 900]} sizes="(min-width: 768px) 40vw, 100vw" class="aspect-[4/3] w-full object-cover md:aspect-[4/5]" />
+    </div>
+  </div>
+</section>
+
+<PriceCounter lang={lang} therapyId={id} />
+
+<section class="section">
+  <div class="container-page">
+    <h2 class="h2 mb-10" data-reveal="words"><RevealText text={t.other} /></h2>
+    <TherapyCards lang={lang} ids={others} />
+  </div>
+</section>

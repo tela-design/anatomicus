@@ -1,0 +1,153 @@
+/*
+  Motion «Druck und Lösen» (client/brand.md, «Zweite Runde», section 9).
+  Everything here is decoration: with reduced motion or without JS the page is simply complete.
+*/
+@property --open { syntax: '<length>'; initial-value: 24px; inherits: false; }
+
+/* Position among siblings, for slat heights and staggered delays (no inline styles: CSP). */
+:where(.slat, .rw, .stagger > *):nth-child(1) { --i: 1; }
+:where(.slat, .rw, .stagger > *):nth-child(2) { --i: 2; }
+:where(.slat, .rw, .stagger > *):nth-child(3) { --i: 3; }
+:where(.slat, .rw, .stagger > *):nth-child(4) { --i: 4; }
+:where(.slat, .rw, .stagger > *):nth-child(5) { --i: 5; }
+:where(.slat, .rw, .stagger > *):nth-child(6) { --i: 6; }
+:where(.slat, .rw, .stagger > *):nth-child(7) { --i: 7; }
+:where(.slat, .rw, .stagger > *):nth-child(8) { --i: 8; }
+:where(.slat, .rw, .stagger > *):nth-child(9) { --i: 9; }
+:where(.slat, .rw, .stagger > *):nth-child(10) { --i: 10; }
+:where(.slat, .rw, .stagger > *):nth-child(11) { --i: 11; }
+:where(.slat, .rw, .stagger > *):nth-child(12) { --i: 12; }
+:where(.slat, .rw, .stagger > *):nth-child(13) { --i: 13; }
+:where(.slat, .rw, .stagger > *):nth-child(14) { --i: 14; }
+:where(.slat, .rw, .stagger > *):nth-child(15) { --i: 15; }
+:where(.slat, .rw, .stagger > *):nth-child(16) { --i: 16; }
+:where(.slat, .rw, .stagger > *):nth-child(17) { --i: 17; }
+:where(.slat, .rw, .stagger > *):nth-child(18) { --i: 18; }
+:where(.slat, .rw, .stagger > *):nth-child(19) { --i: 19; }
+:where(.slat, .rw, .stagger > *):nth-child(20) { --i: 20; }
+:where(.slat, .rw, .stagger > *):nth-child(21) { --i: 21; }
+:where(.slat, .rw, .stagger > *):nth-child(22) { --i: 22; }
+:where(.slat, .rw, .stagger > *):nth-child(23) { --i: 23; }
+:where(.slat, .rw, .stagger > *):nth-child(24) { --i: 24; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ── Page transitions ── */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out var(--motion-fast) var(--ease-exit) both; }
+  ::view-transition-new(root) { animation: vt-in 320ms var(--ease-hand) both; }
+  ::view-transition-group(*) { animation-duration: 500ms; animation-timing-function: var(--ease-hand); }
+  html[data-view="admin"]::view-transition-old(root), html[data-view="admin"]::view-transition-new(root) { animation: none; }
+
+  /* ── Hero: the curtain opens from the first paint ── */
+  html.motion .hero-photo img { animation: settle 1600ms var(--ease-hand) backwards; }
+  html.motion .hero-slats .slat { animation: curtain var(--motion-reveal) var(--ease-hand) calc((var(--i) - 1) * 30ms) backwards; }
+  html.motion [data-idle] .slat > i { animation: wave var(--motion-wave) var(--ease-stroke) calc(2000ms + var(--i) * 70ms) infinite; }
+  html.motion [data-idle].is-paused .slat > i { animation-play-state: paused; }
+  html.motion :is(.hero, .page-head) .rw-i { animation: word 900ms var(--ease-hand) calc(200ms + min(var(--i, 1) - 1, 6) * var(--stagger)) backwards; }
+  html.motion .hero [data-enter] { animation: rise 800ms var(--ease-hand) backwards; }
+  html.motion .hero [data-enter="1"] { animation-delay: 120ms; }
+  html.motion .hero [data-enter="2"] { animation-delay: 600ms; }
+  html.motion .hero [data-enter="3"] { animation-delay: 720ms; }
+  html.motion .hero [data-enter="4"] { animation-delay: 800ms; }
+
+  @media (max-width: 63.99rem) {
+    html.motion.is-ready .hero-photo:not(.is-seen) .slat { animation-play-state: paused; }
+  }
+  html.motion .hero-fast .slat { animation-duration: 630ms; animation-delay: calc((var(--i) - 1) * 21ms); }
+  html.motion.arrived .hero-fast .slat, html.motion.arrived .hero-fast .hero-photo img { animation: none; }
+  html.motion body[data-tone="samt"] .header-row { animation: rise 500ms var(--ease-hand) 100ms backwards; }
+
+  /* Hairlines draw from the left. */
+  html.is-ready .index-list > li:not(.is-in)[data-reveal]::before { scale: 0 1; }
+  html.is-ready .index-list > li.is-in::before { transition: scale 1000ms var(--ease-hand); }
+
+  /* ── Scroll reveals ── */
+  html.is-ready [data-reveal="rise"]:not(.is-in) { opacity: 0; translate: 0 24px; }
+  html.is-ready [data-reveal="rise"].is-in { transition: opacity 800ms var(--ease-hand) calc(min(var(--i, 1) - 1, 7) * var(--stagger)), translate 800ms var(--ease-hand) calc(min(var(--i, 1) - 1, 7) * var(--stagger)); }
+  html.is-ready [data-reveal]:focus-within { opacity: 1; translate: none; }
+
+  html.is-ready [data-reveal="words"]:not(.is-in) .rw-i { translate: 0 110%; }
+  html.is-ready [data-reveal="words"].is-in .rw-i { transition: translate var(--motion-reveal) var(--ease-hand) calc(min(var(--i, 1) - 1, 7) * 40ms); }
+
+  html.is-ready [data-reveal="louvre"]:not(.is-in) { opacity: 0; }
+  html.is-ready [data-reveal="louvre"].is-in { -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 var(--open), transparent var(--open) 24px); mask-image: repeating-linear-gradient(90deg, #000 0 var(--open), transparent var(--open) 24px); animation: louvre var(--motion-reveal) var(--ease-hand); }
+  /* Above the fold the same reveal runs from the first paint, without waiting for the script. */
+  html.motion .louvre-load { -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 var(--open), transparent var(--open) 24px); mask-image: repeating-linear-gradient(90deg, #000 0 var(--open), transparent var(--open) 24px); animation: louvre var(--motion-reveal) var(--ease-hand) 120ms backwards; }
+  html.is-ready [data-reveal="louvre"]:not([data-parallax]).is-in img { animation: settle 1200ms var(--ease-hand); }
+
+  html.is-ready [data-reveal="slats"] .grow { scale: 1 0; }
+  html.is-ready [data-reveal="slats"].is-in .grow { scale: 1 1; transition: scale var(--motion-slow) var(--ease-hand) calc(var(--i, 1) * 30ms); }
+  html.is-ready [data-reveal="slats"] .after-grow { opacity: 0; translate: 0 16px; }
+  html.is-ready [data-reveal="slats"].is-in .after-grow { opacity: 1; translate: 0 0; transition: opacity 500ms var(--ease-hand), translate 500ms var(--ease-hand); }
+  html.is-ready [data-reveal="slats"].is-in .after-grow:nth-child(1) { transition-delay: 450ms; }
+  html.is-ready [data-reveal="slats"].is-in .after-grow:nth-child(2) { transition-delay: 640ms; }
+  html.is-ready [data-reveal="slats"].is-in .after-grow:nth-child(3) { transition-delay: 820ms; }
+
+  html.is-ready .timeline > li::after { transition: background-color var(--motion-base) var(--ease-hand) 200ms; }
+  html.is-ready .timeline > li:not(.is-in)::after { background-color: var(--color-bg); }
+
+  @supports (animation-timeline: view()) {
+    .hero-photo { animation: drift linear both; animation-timeline: view(); animation-range: exit; }
+    .hero-copy { animation: leave linear both; animation-timeline: view(); animation-range: exit; }
+    [data-parallax] img { scale: 1.09; animation: parallax linear both; animation-timeline: view(); }
+    .timeline::after { animation: grow linear both; animation-timeline: view(); animation-range: cover 15% cover 80%; }
+  }
+
+  /* ── Header, sticky bar ── */
+  [data-header] { transition: translate 500ms var(--ease-hand), background-color var(--motion-base), color var(--motion-base), border-color var(--motion-base); }
+  [data-header] .header-row { transition: height var(--motion-base) var(--ease-hand); }
+  [data-sticky] { transition: translate 420ms var(--ease-hand), visibility 420ms; }
+  .language-list { animation: drop var(--motion-fast) var(--ease-hand); }
+
+  /* ── Menu curtain ── */
+  dialog[data-curtain][open] .curtain-slats i { animation: unroll 480ms var(--ease-hand) calc((var(--i) - 1) * 40ms) backwards; }
+  dialog[data-curtain][open] .curtain-item { animation: rise 600ms var(--ease-hand) calc(200ms + min(var(--i, 1), 8) * var(--stagger)) backwards; }
+  dialog[data-curtain].is-closing .curtain-slats i { animation: roll 300ms var(--ease-exit) calc((6 - var(--i)) * 16ms) forwards; }
+  dialog[data-curtain].is-closing .curtain-body { opacity: 0; transition: opacity 150ms var(--ease-exit); }
+
+  /* ── Hover and press ── */
+  .book::after { transition: none; }
+  @media (hover: hover) {
+    .book:hover::after { translate: 700% 0; transition: translate 700ms var(--ease-stroke); }
+  }
+  .btn { transition: scale var(--motion-base) var(--ease-hand), background-color var(--motion-base), color var(--motion-fast); }
+  .btn:active { transition-duration: var(--motion-press); }
+  body:not(.is-app) .btn-secondary::before { transition: scale 420ms var(--ease-hand); }
+  .draw { transition: background-size 500ms var(--ease-hand); }
+  .index-row, .index-row .index-name, .index-row .index-arrow { transition: background-color var(--motion-base), translate var(--motion-base) var(--ease-hand), opacity var(--motion-base); }
+  .index-row img, .zoom img { transition: scale var(--motion-reveal) var(--ease-hand); }
+  .body-region { transition: scale 200ms var(--ease-exit), opacity 150ms; }
+  .body-region.is-on { transition: scale 420ms var(--ease-hand); }
+  .pain-panel:not([hidden]) > ul > li { animation: rise 360ms var(--ease-hand) calc(min(var(--i, 1) - 1, 6) * 50ms) backwards; }
+
+  /* ── App screens: motion only explains a change ── */
+  .choice, .seg > button, .day, .pick, .price-slat { transition: background-color 150ms, border-color 150ms, color 150ms; }
+  .price-slat .slat-bar-samt { transform-origin: bottom; transition: scale 240ms var(--ease-hand); }
+  .price-slat[aria-pressed="true"] .slat-bar-samt { scale: 1 1.08; }
+  dialog.modal[open] { animation: rise 200ms var(--ease-hand); }
+  dialog.modal[open]::backdrop, dialog.nav-drawer[open]::backdrop { animation: fade 200ms; }
+  @media (max-width: 39.99rem) { dialog.modal[open] { animation: sheet 320ms var(--ease-hand); } }
+  @media (min-width: 64rem) { dialog.modal-drawer[open] { animation: drawer 280ms var(--ease-hand); } }
+  dialog.nav-drawer[open] { animation: drawer 280ms var(--ease-hand); }
+  [data-panel]:not([hidden]), #therapy-chosen:not([hidden]) { animation: fade 220ms var(--ease-hand); }
+  [data-toast]:not([hidden]) { animation: rise 240ms var(--ease-hand); }
+}
+
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; translate: 0 8px; } }
+@keyframes settle { from { scale: 1.08; } }
+@keyframes curtain { from { scale: 1 1; } }
+@keyframes wave { 0% { scale: 1 1; } 7% { scale: 1 1.07; } 14%, 100% { scale: 1 1; } }
+@keyframes word { from { translate: 0 110%; } }
+@keyframes rise { from { opacity: 0; translate: 0 16px; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes drift { to { translate: 0 6%; } }
+@keyframes leave { to { opacity: 0.4; translate: 0 -32px; } }
+@keyframes parallax { from { translate: 0 -3.5%; } to { translate: 0 3.5%; } }
+@keyframes grow { from { scale: 1 0; } }
+@keyframes drop { from { opacity: 0; translate: 0 -6px; } }
+@keyframes unroll { from { scale: 1 0; } }
+@keyframes roll { to { scale: 1 0; } }
+@keyframes sheet { from { translate: 0 100%; } }
+@keyframes drawer { from { translate: 100% 0; } }
+@keyframes louvre { from { --open: 0px; } to { --open: 24px; } }

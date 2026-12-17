@@ -1,0 +1,10 @@
+---
+interface Props { head: string[]; label?: string }
+const { head, label = 'Tabelle' } = Astro.props;
+---
+<div data-table class="table-wrap" tabindex="0" role="region" aria-label={label}>
+  <table class="table">
+    <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody><slot /></tbody>
+  </table>
+</div>

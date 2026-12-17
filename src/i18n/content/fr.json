@@ -1,0 +1,293 @@
+{
+  "therapies": [
+    {
+      "id": 1,
+      "title": "Massage classique",
+      "summary": "Massage pour la relaxation et le traitement musculaire.",
+      "body": "Le massage classique agit sur la peau, les tissus et les muscles, favorise la circulation sanguine, soulage les tensions et aide en cas de troubles musculo-squelettiques. Il est utilisé pour prévenir et traiter les douleurs dorsales, les crampes musculaires et pour la relaxation générale."
+    },
+    {
+      "id": 2,
+      "title": "Massage sportif",
+      "summary": "Récupération pour les sportifs.",
+      "body": "Le massage sportif est spécialement adapté aux besoins des athlètes. Il favorise la récupération après l'activité physique, améliore la circulation sanguine, soulage les tensions musculaires et aide à prévenir les blessures. Recommandé pour les personnes actives et les sportifs après l'entraînement."
+    },
+    {
+      "id": 3,
+      "title": "Drainage lymphatique manuel",
+      "summary": "Favorise le flux lymphatique et réduit les gonflements.",
+      "body": "Le drainage lymphatique manuel améliore le flux lymphatique, réduit les gonflements et renforce le système immunitaire. Il est particulièrement efficace en cas de congestion lymphatique, de gonflements post-opératoires et soutient la détoxification."
+    },
+    {
+      "id": 4,
+      "title": "Massage réflexologique des pieds",
+      "summary": "Traitement par les zones réflexes des pieds.",
+      "body": "La réflexologie plantaire active les capacités d'auto-guérison du corps par des points de pression ciblés sur les pieds. Elle aide à soulager les troubles physiques et émotionnels et favorise le bien-être général."
+    },
+    {
+      "id": 5,
+      "title": "Thérapie contre les maux de tête",
+      "summary": "Soulagement des maux de tête et des migraines.",
+      "body": "La thérapie contre les maux de tête vise à soulager les tensions dans la région de la tête et du cou. Grâce à des techniques de massage, d'acupression et des exercices de relaxation, elle améliore la circulation sanguine et réduit le stress. Recommandée en cas de maux de tête chroniques et de migraines."
+    },
+    {
+      "id": 6,
+      "title": "Massage du tissu conjonctif",
+      "summary": "Régulation du système nerveux par les tissus.",
+      "body": "Le massage du tissu conjonctif améliore la régulation nerveuse et influence les organes internes par le traitement de la peau et des tissus profonds. Il libère les adhérences dans les tissus et améliore la mobilité, adapté aux patients souffrant de troubles neurologiques, orthopédiques et internes."
+    },
+    {
+      "id": 7,
+      "title": "Thérapie anti-stress",
+      "summary": "Réduction du stress et relaxation.",
+      "body": "La thérapie anti-stress combine diverses techniques de relaxation, des exercices de respiration et des techniques de massage pour réduire le stress. Elle améliore le bien-être mental et renforce le système immunitaire. Recommandée pour la prévention du stress et en cas de burn-out."
+    },
+    {
+      "id": 8,
+      "title": "Massage de grossesse",
+      "summary": "Soulagement pour les futures mamans.",
+      "body": "Le massage de grossesse soulage les douleurs dorsales, les gonflements des jambes et les tensions musculaires chez les femmes enceintes. Il favorise la relaxation, améliore la circulation sanguine et prépare le corps à l'accouchement. Recommandé tout au long de la grossesse."
+    },
+    {
+      "id": 9,
+      "title": "Électrothérapie",
+      "summary": "Soulagement de la douleur par impulsions électriques.",
+      "body": "L'électrothérapie avec des appareils TENS envoie des impulsions électriques aux terminaisons nerveuses et bloque les signaux de douleur. Elle aide à soulager les douleurs aiguës et chroniques, détend les muscles et améliore le bien-être général."
+    },
+    {
+      "id": 10,
+      "title": "Thérapie des fascias",
+      "summary": "Traitement des fascias pour améliorer la mobilité.",
+      "body": "La thérapie des fascias vise à libérer les adhérences et les tensions dans le tissu conjonctif. Elle améliore l'élasticité, soulage la douleur et favorise la mobilité de l'ensemble du système musculo-squelettique."
+    },
+    {
+      "id": 11,
+      "title": "Thérapie par ventouses",
+      "summary": "Détoxification et amélioration de la circulation sanguine.",
+      "body": "La thérapie par ventouses améliore la microcirculation, soulage les tensions musculaires, stimule le flux lymphatique et favorise la détoxification. Elle aide à soulager la douleur et accélère la régénération des tissus, soutient le système immunitaire."
+    },
+    {
+      "id": 12,
+      "title": "Kinésithérapie",
+      "summary": "Soutien des muscles et des articulations avec des bandes Kinesio.",
+      "body": "La kinésithérapie soutient les muscles et les articulations sans restreindre la liberté de mouvement. Elle améliore la microcirculation, réduit les gonflements et soutient la guérison après des blessures et des tensions musculaires."
+    },
+    {
+      "id": 13,
+      "title": "Thérapie des points gâchettes",
+      "summary": "Soulagement de la douleur par les points gâchettes.",
+      "body": "La thérapie des points gâchettes désactive les points douloureux dans les muscles et les tissus conjonctifs. Elle rétablit la fonction normale des muscles et des articulations, améliore la circulation sanguine et réduit les douleurs chroniques."
+    }
+  ],
+  "pains": {
+    "neckpain": "Douleurs au cou",
+    "backpain": "Douleurs dorsales",
+    "headache": "Maux de tête",
+    "shoulderpain": "Douleurs aux épaules",
+    "abdominalpain": "Douleurs abdominales",
+    "kneepain": "Douleurs aux genoux",
+    "calfpain": "Douleurs dans les mollets",
+    "footpain": "Douleurs aux pieds"
+  },
+  "slogans": [
+    "Durée de thérapie recommandée",
+    "Le plus réservé"
+  ],
+  "parkingTransit": "Transports en commun : Nous sommes juste à côté de la gare de Glattbrugg, à 1 minute à pied. Depuis BH Opfikon, à 10 minutes.",
+  "parkingCar": "Voiture : Pour nos clients, il y a un parking juste à côté de l'entrée, que vous pouvez utiliser pendant la durée du traitement.",
+  "about": {
+    "title": "Salut, je suis Albina !",
+    "subtitle": "Masseuse médicale professionnelle diplômée",
+    "text": "Au cours de plus de 12 ans de formation pratique et théorique intensive en Suisse, j'ai acquis des connaissances et une expérience étendues dans de nombreux domaines du massage médical et de bien-être. Ma fascination pour les processus du corps humain que le massage peut déclencher m'a poussée à élargir sans cesse mes compétences. Depuis le printemps 2024, je dirige mon propre cabinet, où je propose des massages médicaux professionnels. Ce nouveau défi est pour moi particulièrement passionnant et enrichissant.",
+    "languagesTitle": "Langues",
+    "languages": "Je parle couramment l'allemand, le russe et je comprends bien le suisse-allemand.",
+    "careerTitle": "Mon parcours",
+    "career": [
+      {
+        "title": "Carrière Professionnelle",
+        "date": "03.2024 - aujourd'hui",
+        "items": [
+          "Fondatrice et Directrice Générale de sa propre pratique (SARL)",
+          "Responsable de l'accueil client, de l'organisation et de la gestion",
+          "Réalisation de massages médicaux et thérapeutiques"
+        ]
+      },
+      {
+        "title": "Carrière Professionnelle",
+        "date": "01.2021 - 03.2024",
+        "items": [
+          "Directrice de clinique dans un centre de massages",
+          "Responsable des massages d'introduction, de l'organisation des réunions d'équipe et des formations",
+          "Assurer l'ordre et les processus dans la clinique et réaliser des massages médicaux et thérapeutiques"
+        ]
+      },
+      {
+        "title": "Carrière Professionnelle",
+        "date": "07.2020 - 01.2021",
+        "items": [
+          "RehaClinic Bad Zurzach",
+          "Stagiaire Masseuse Médicale"
+        ]
+      },
+      {
+        "title": "Formation / Formation Professionnelle",
+        "date": "05.2017 - 07.2020",
+        "items": [
+          "SPA Swiss Prävensana Akademie",
+          "Formation en tant que Masseuse Médicale",
+          "Physiologie, Pathologie et Anatomie",
+          "Massage classique, réflexologie plantaire, hydrothérapie, massage du tissu conjonctif, drainage lymphatique"
+        ]
+      },
+      {
+        "title": "Carrière Professionnelle",
+        "date": "12.2016 - 09.2019",
+        "items": [
+          "Panorama Resort & Spa Feusisberg",
+          "Masseuse Professionnelle avec EMR",
+          "Réalisation de cours internes de massage",
+          "Introduction et formation des nouveaux employés"
+        ]
+      },
+      {
+        "title": "Carrière Professionnelle",
+        "date": "11.2014 - 07.2016",
+        "items": [
+          "Asia-Spa, Zurich",
+          "Masseuse Bien-être"
+        ]
+      },
+      {
+        "title": "Carrière Professionnelle",
+        "date": "04.2012 - 07.2013",
+        "items": [
+          "Maison de Retraite et Établissement de Soins Haus-Bächli, Teufen AR",
+          "Aide-soignante, Garde de Nuit, Aide de Cuisine"
+        ]
+      },
+      {
+        "title": "Formation / Formation Professionnelle",
+        "date": "09.2013 - 05.2014",
+        "items": [
+          "École de Massage Bodycontact, Bad Zurzach",
+          "Masseuse Bien-être",
+          "Masseuse de Santé"
+        ]
+      },
+      {
+        "title": "Formation / Formation Professionnelle",
+        "date": "10.2011 - 03.2012",
+        "items": [
+          "Aide-soignante SRK",
+          "Blocs Théoriques",
+          "Stage à la Maison de Retraite et Établissement de Soins Haus-Bächli"
+        ]
+      }
+    ]
+  },
+  "agb": {
+    "title": "Conditions Générales (CG)",
+    "points": [
+      "L’annulation doit avoir lieu au moins 24 heures avant le rendez-vous. Sinon, nous vous facturerons la totalité, que vous soyez présent ou non.",
+      "Le temps de thérapie comprend le massage, l'accueil et l'au revoir.",
+      "Le paiement se fait directement après la thérapie. En cas de facturation exceptionnelle, des frais seront facturés à partir du 3e rappel. En cas de poursuite, tous les frais administratifs seront également facturés.",
+      "Si possible, nous vous fournirons une attestation pour votre assurance complémentaire. En cas de problème de remboursement, contactez-nous. Cependant, nous ne garantissons pas le remboursement et déclinons toute responsabilité.",
+      "Vous confirmez que la personne signataire sera présente lors de la thérapie et que l’état de santé reflète la réalité au moment de celle-ci. Veuillez nous informer verbalement de tout changement important.",
+      "Par votre signature, vous confirmez que les informations fournies sont exactes et complètes, au meilleur de votre connaissance et conviction.",
+      "En cas d’erreurs de traduction ou d’interprétations différentes, les CG en langue allemande font foi."
+    ]
+  },
+  "refund": {
+    "title": "Remboursement des frais de traitement",
+    "text": "En tant que massothérapeute médicale avec un diplôme fédéral, je suis certifiée EMR (Registre Médical d'Expérience) et je respecte tous les critères de qualité EMR en vigueur. Cela signifie que je peux vous fournir un reçu de remboursement pour que vous puissiez demander un remboursement partiel ou complet des frais à votre assurance maladie complémentaire. Si nécessaire, renseignez-vous au préalable sur les prestations de médecine complémentaire auprès de votre assureur."
+  },
+  "impressum": {
+    "responsible": "Instance Responsable",
+    "company": "L'Entreprise",
+    "legalForm": "Forme juridique : GmbH",
+    "register": "Numéro d'enregistrement commercial :",
+    "signatory": "Autorisé à signer :",
+    "disclaimerTitle": "Clause de Non-Responsabilité",
+    "disclaimer": [
+      "L'auteur décline toute responsabilité quant à l'exactitude, la fiabilité, l'actualité, l'exhaustivité et la précision des informations. Les réclamations pour des dommages matériels ou immatériels résultant de l'accès, de l'utilisation ou du non-usage des informations publiées, de l'abus de la connexion ou des pannes techniques sont exclues.",
+      "Toutes les offres sont sans engagement. L'auteur se réserve expressément le droit de modifier, compléter, supprimer ou suspendre temporairement ou définitivement des parties des pages ou de l'ensemble de l'offre sans préavis."
+    ],
+    "linksTitle": "Clause de non-responsabilité pour les contenus et les liens",
+    "links": "Les liens et références vers des sites Web tiers sont hors de notre champ de responsabilité. Toute responsabilité pour ces sites Web est exclue. L'accès et l'utilisation de ces sites Web se font aux risques et périls de l'utilisateur.",
+    "copyrightTitle": "Déclaration de droits d'auteur",
+    "copyright": "Les droits d'auteur et tous les autres droits sur le contenu, les images, les photos ou d'autres fichiers de ce site Web appartiennent exclusivement à Anatomicus Massage Médical GmbH ou aux titulaires de droits spécifiquement nommés. Toute reproduction de ces éléments nécessite l'autorisation écrite préalable du titulaire des droits d'auteur."
+  },
+  "partners": {
+    "title": "Partenaire",
+    "helsana": [
+      "Nous sommes partenaires de l’assurance Helsana. Moi, Albina, je suis assurée chez Helsana pour l’assurance de base et complémentaire – et particulièrement convaincue des prestations liées aux massages médicaux.",
+      "Vous n’avez pas encore d’assurance complémentaire ou souhaitez changer d’assurance de base ? Helsana propose des solutions flexibles avec une couverture attractive."
+    ],
+    "refer": "Je serai ravie de vous recommander :",
+    "here": "Ici",
+    "referEnd": "vous pouvez facilement fixer un entretien de conseil gratuit et sans engagement.",
+    "teladesign": "Pour la dernière refonte de notre site web, nous avons collaboré avec Teladesign. En particulier dans les domaines du design visuel et de l'identité de marque, nous avons bénéficié de leur créativité et de leur sens de l'esthétique web moderne. Le concept visuel ainsi que de nombreux éléments de design de notre site actuel sont issus de cette collaboration. Nous remercions Teladesign pour leurs précieuses contributions et cette collaboration agréable."
+  },
+  "jobs": {
+    "title": "Masseur médical / Masseuse médicale EFA (40–60%)",
+    "location": "Lieu de travail : Glattbrugg",
+    "start": "Entrée en fonction : par accord",
+    "intro": [
+      "Vous êtes masseuse médicale ou masseur médical avec brevet fédéral et souhaitez travailler dans un cabinet moderne et très bien équipé, où vous pouvez accompagner vos patientes et patients de manière personnelle et individualisée ?",
+      "Anatomicus est un cabinet moderne de massage médical à Glattbrugg. Les besoins individuels de nos patientes et patients sont au cœur de notre travail. Nous accordons une grande importance à des traitements professionnels, à une atmosphère chaleureuse et à un haut niveau de qualité, tant dans nos thérapies que dans notre infrastructure et nos processus de travail.",
+      "Afin de développer notre cabinet, nous recherchons une personne engagée et fiable, qui apprécie le travail autonome et souhaite contribuer avec nous au développement d’Anatomicus."
+    ],
+    "lists": [
+      {
+        "title": "Votre profil",
+        "items": [
+          "Brevet fédéral de masseuse médicale / masseur médical EFA – cette qualification est indispensable pour nous",
+          "Reconnaissance RME ou volonté de l’obtenir avant le début de l’activité thérapeutique et de la maintenir",
+          "Bonnes connaissances de l’allemand ; d’autres connaissances linguistiques sont les bienvenues, mais ne sont pas obligatoires",
+          "Plaisir à travailler avec les gens et grand sens de l’empathie",
+          "Une méthode de travail professionnelle, fiable et autonome",
+          "Sens des responsabilités et plaisir à accompagner chaque patiente et chaque patient de manière individualisée"
+        ]
+      },
+      {
+        "title": "Vos tâches",
+        "items": [
+          "Réalisation autonome de massages médicaux et de traitements thérapeutiques",
+          "Adaptation individuelle du traitement à la situation médicale, aux besoins et aux souhaits de chaque patiente et patient",
+          "Accompagnement personnalisé des patientes et patients avant, pendant et après le traitement",
+          "Documentation des traitements et réalisation des tâches administratives associées",
+          "Établissement et envoi des justificatifs de remboursement destinés aux assurances-maladie",
+          "Gestion des paiements et autres tâches liées au fonctionnement quotidien du cabinet",
+          "Planification des rendez-vous et gestion des demandes de rendez-vous",
+          "Prise en charge des demandes téléphoniques si nécessaire"
+        ]
+      },
+      {
+        "title": "Ce que nous vous offrons",
+        "items": [
+          "Un cabinet moderne, récemment aménagé et très bien équipé à Glattbrugg",
+          "Une situation centrale, directement à côté de la gare de Glattbrugg, avec d’excellentes connexions en transports publics",
+          "Des équipements de haute qualité et une infrastructure numérique moderne",
+          "Un environnement de travail personnel et valorisant avec des processus décisionnels courts",
+          "Une grande autonomie et un travail indépendant avec un contact direct avec les patientes et patients",
+          "Un taux d’activité de 40–60%, que nous définirons ensemble afin qu’il convienne aux deux parties",
+          "La possibilité de participer à la définition de vos jours et horaires de travail habituels en accord avec nous",
+          "Prise en charge des frais RME/ASCA applicables",
+          "Prise en charge des frais de cours pour jusqu’à 20 heures de formation continue professionnelle pertinente par année",
+          "5 semaines de vacances ainsi que la possibilité de bénéficier d’un bonus supplémentaire",
+          "Des possibilités d’échange professionnel et de développement personnel"
+        ]
+      }
+    ],
+    "valuesTitle": "Ce qui est important pour nous",
+    "values": [
+      "Nous ne recherchons pas simplement une personne qui effectue des traitements. Il est important pour nous que vous vous identifiiez à votre travail, que vous appréciiez le contact humain et que vous correspondiez à notre approche personnelle de l’accompagnement des patientes et patients.",
+      "Comme nous sommes un petit cabinet, vous assumerez des responsabilités et travaillerez de manière très autonome. En même temps, vous aurez la possibilité d’apporter vos idées et de participer activement au développement d’Anatomicus."
+    ],
+    "applyTitle": "Intéressé(e) ?",
+    "apply": [
+      "Nous nous réjouissons de faire votre connaissance.",
+      "Envoyez-nous volontiers votre dossier de candidature ou vos premières questions par e-mail à :"
+    ]
+  }
+}

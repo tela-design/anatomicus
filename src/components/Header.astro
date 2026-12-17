@@ -1,0 +1,118 @@
+---
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import { langs, langNames, path, bookUrl, voucherUrl, type Lang, type PageId } from '../i18n';
+import logo from '../assets/logo-mark.svg';
+import Icon from './Icon.astro';
+import { customerNav } from '../data/appNav';
+
+interface Props { lang: Lang; page?: PageId; therapyId?: number; appScreen?: boolean }
+const { lang, page, therapyId, appScreen } = Astro.props;
+const t = ui[lang];
+
+const nav = [
+  { id: 'therapies', label: t.therapies, href: path(lang, 'therapies') },
+  { id: 'prices', label: t.prices, href: path(lang, 'prices') },
+  { id: 'about', label: t.about, href: path(lang, 'about') },
+  { id: 'vouchers', label: t.vouchers, href: voucherUrl(lang) },
+  { id: 'contact', label: t.contact, href: path(lang, 'contact') },
+];
+---
+<header data-header data-for={appScreen ? 'visitor customer' : undefined} class="sticky top-0 z-40">
+  <div class="header-row container-page flex h-16 items-center justify-between gap-3 lg:h-20">
+    <a href={path(lang, 'home')} class="wordmark flex items-center gap-2 text-sm sm:text-base">
+      <img src={logo.src} alt="" width="40" height="40" class="h-10 w-10 object-contain" />
+      <span>Anatomicus<span class="hidden text-[0.6875rem] normal-case tracking-normal opacity-75 sm:block">Medizinische Massage</span></span>
+    </a>
+
+    <nav aria-label={t.menu} class="hidden xl:block">
+      <ul class="flex items-center gap-5 text-[0.95rem]">
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={n.id === page ? 'page' : undefined} class="nav-link whitespace-nowrap">{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      {site.prototype && (
+        <>
+          <a href="/bookings" data-for="customer" class="avatar ring-1 ring-gold xl:hidden" aria-label="Meine Termine">AM</a>
+          <a href="/admin" data-for="admin" class="avatar ring-1 ring-gold xl:hidden" aria-label="Team-Bereich">AD</a>
+        </>
+      )}
+      <details class="relative" data-popover>
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-sm px-2 text-sm font-semibold uppercase" aria-label={`${t.language}: ${langNames[lang]}`}>
+          {lang}<Icon name="chevron" size={14} class="rotate-90" />
+        </summary>
+        <ul class="language-list absolute right-0 mt-1 w-40 rounded-sm border border-border bg-bg py-2 text-fg shadow-lg">
+          {langs.map((l) => (
+            <li>
+              <a href={path(l, page ?? 'home', therapyId)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
+                class="block px-4 py-2 hover:bg-surface aria-[current=true]:font-semibold">{langNames[l]}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      {site.prototype && (
+        <>
+          <a href="/account" data-for="visitor" class="hidden min-h-11 items-center whitespace-nowrap px-2 text-[0.95rem] xl:inline-flex"><span class="draw">{t.login}</span></a>
+          <a href="/bookings" data-for="customer" class="hidden min-h-11 items-center gap-2 whitespace-nowrap px-2 text-[0.95rem] xl:inline-flex">
+            <span class="avatar ring-1 ring-gold" aria-hidden="true">AM</span>Meine Termine
+          </a>
+          <a href="/admin" data-for="admin" class="hidden min-h-11 items-center gap-2 whitespace-nowrap px-2 text-[0.95rem] xl:inline-flex">
+            <span class="avatar ring-1 ring-gold" aria-hidden="true">AD</span>Team-Bereich
+          </a>
+        </>
+      )}
+      <a href={bookUrl(lang)} data-for={site.prototype ? 'visitor customer' : undefined} class="btn btn-primary book hidden whitespace-nowrap lg:inline-flex">{t.book}</a>
+      <button type="button" class="-mr-2 cursor-pointer p-2 xl:hidden" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label={t.menu} hidden>
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-menu" data-curtain aria-label={t.menu}>
+  <div class="curtain-slats" aria-hidden="true">{Array.from({ length: 6 }, () => <i class="slat"></i>)}</div>
+  <div class="curtain-body container-page relative flex min-h-full flex-col gap-6 pb-10 pt-3">
+    <div class="flex items-center justify-between">
+      <img src={logo.src} alt="" width="40" height="40" class="h-10 w-10 object-contain" />
+      <button type="button" class="-mr-2 cursor-pointer p-2" data-menu-close aria-label={t.closeMenu}><Icon name="close" size={28} /></button>
+    </div>
+    <nav aria-label={t.menu}>
+      <ul class="stagger space-y-1">
+        {nav.map((n) => (
+          <li class="curtain-item"><a href={n.href} aria-current={n.id === page ? 'page' : undefined} class="curtain-link">{n.label}</a></li>
+        ))}
+        {site.prototype && (
+          <>
+            <li class="curtain-item" data-for="visitor"><a href="/account" class="curtain-link">{t.login}</a></li>
+            {customerNav.map((n) => <li class="curtain-item" data-for="customer"><a href={n.href} class="curtain-link">{n.label}</a></li>)}
+          </>
+        )}
+      </ul>
+    </nav>
+    <ul class="curtain-item flex flex-wrap gap-x-1 border-t border-white/20 pt-4">
+      {langs.map((l) => (
+        <li><a href={path(l, page ?? 'home', therapyId)} hreflang={l} lang={l} aria-label={langNames[l]} aria-current={l === lang ? 'true' : undefined}
+          class="inline-flex min-h-11 min-w-11 items-center justify-center uppercase aria-[current=true]:text-gold aria-[current=true]:underline">{l}</a></li>
+      ))}
+    </ul>
+    <p class="curtain-item flex flex-wrap gap-x-6 gap-y-2">
+      <a href={`tel:${site.phoneHref}`} class="inline-flex min-h-11 items-center gap-2"><Icon name="phone" size={18} />{site.phone}</a>
+      <a href="https://wa.me/41766254555" class="inline-flex min-h-11 items-center gap-2" rel="noopener"><Icon name="message" size={18} />WhatsApp</a>
+    </p>
+    <a href={bookUrl(lang)} class="curtain-item btn btn-gold book">{t.book}</a>
+  </div>
+</dialog>
+
+<script>
+  // Close the language list on outside click or Escape.
+  const popover = document.querySelector<HTMLDetailsElement>('[data-popover]');
+  document.addEventListener('click', (e) => {
+    if (popover && !popover.contains(e.target as Node)) popover.open = false;
+  });
+  popover?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { popover.open = false; popover.querySelector('summary')?.focus(); }
+  });
+</script>

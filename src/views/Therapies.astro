@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n';
+import PhotoBand from '../components/PhotoBand.astro';
+import RevealText from '../components/RevealText.astro';
+import BodyFinder from '../components/BodyFinder.astro';
+import TherapyIndex from '../components/TherapyIndex.astro';
+import PriceCounter from '../components/PriceCounter.astro';
+import hands from '../assets/photos/behandlung-klopfung.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<div class="page-head container-page pb-2 pt-4">
+  <h1 class="max-w-4xl text-h1"><RevealText text={t.therapiesTitle} /></h1>
+</div>
+<PhotoBand src={hands} alt={t.alt.treatment} eager short />
+<BodyFinder lang={lang} tight />
+<section class="section bg-surface">
+  <div class="container-page"><TherapyIndex lang={lang} level="h2" /></div>
+</section>
+<PriceCounter lang={lang} />

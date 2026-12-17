@@ -1,0 +1,61 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import RowMenu from '../../components/app/RowMenu.astro';
+import StaffDialogs from '../../components/app/StaffDialogs.astro';
+import Icon from '../../components/Icon.astro';
+const facts = [['Blutdruck', 'normal'], ['Medikamente', 'keine'], ['Operationen', 'keine'], ['Allergien', 'Nüsse (Beispiel)'], ['Beschwerden', 'Verspannung im Nacken (Beispiel)']];
+const fields = ['Spontananamnese', 'Therapie / Behandlung', 'Persönliche Notizen', 'Diagnose'];
+const past = [['12.11.2026', 'Sportmassage, 85 Min', 'Beispielnotiz zur Behandlung der Waden.'], ['15.10.2026', 'Kopfschmerztherapie, 25 Min', 'Beispielnotiz zur Behandlung im Nacken.']];
+---
+<AppPage title="Journal: Anna Muster" hideTitle>
+  <div class="mb-6 flex flex-wrap items-center gap-4">
+    <span class="avatar !h-12 !w-12 !text-base" aria-hidden="true">AM</span>
+    <div class="flex-1">
+      <p class="num text-2xl sm:text-[1.75rem]">Anna Muster</p>
+      <p class="text-sm text-muted">34 · DE · seit 12.03.2025 · <a href="tel:0790000001" class="underline">079 000 00 01</a> · <a href="mailto:anna.muster@example.com" class="underline">E-Mail</a></p>
+    </div>
+    <div class="flex gap-2">
+      <a href="/drawingBoard" class="btn btn-secondary btn-sm">Zeichnung</a>
+      <button type="button" class="btn btn-secondary btn-sm" data-open="files">Dateien (2)</button>
+      <RowMenu><a href="/account" class="menu-item"><Icon name="users" size={18} />Bearbeiten</a></RowMenu>
+    </div>
+  </div>
+
+  <div class="grid items-start gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
+    <aside class="panel lg:sticky lg:top-6">
+      <h2 class="h-app mb-3">Gesundheit</h2>
+      <dl class="divide-y divide-border">
+        {facts.map(([k, v]) => {
+          const flag = v !== 'keine' && v !== 'normal';
+          return (
+            <div class="py-2">
+              <dt class="text-sm text-muted">{k}</dt>
+              <dd class:list={['flex gap-2', flag && 'font-semibold']}>{flag && <Icon name="alert" size={18} class="mt-1 shrink-0 text-error" />}{v}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </aside>
+
+    <ol class="space-y-4 border-l border-border pl-5">
+      <li class="relative">
+        <span class="absolute -left-[1.5rem] top-6 h-2 w-2 rounded-full bg-samt" aria-hidden="true"></span>
+        <form class="panel" data-say="Entwurf: Eintrag würde gespeichert.">
+          <h2 class="h-app mb-3">Heute · Klassische Massage, 55 Min</h2>
+          <div class="grid gap-3 2xl:grid-cols-2">{fields.map((f) => <label class="field">{f}<textarea rows="4"></textarea></label>)}</div>
+          <p class="mt-3 flex items-center gap-4"><button class="btn btn-primary btn-sm">Speichern</button><span class="text-sm text-muted">Gespeichert 12:04</span></p>
+        </form>
+      </li>
+      {past.map(([date, what, first]) => (
+        <li class="relative">
+          <span class="absolute -left-[1.5rem] top-5 h-2 w-2 rounded-full bg-samt" aria-hidden="true"></span>
+          <details class="panel">
+            <summary class="cursor-pointer"><span class="num">{date}</span> · <span class="font-semibold">{what}</span><br /><span class="text-sm text-muted">{first}</span></summary>
+            <dl class="mt-3 space-y-2 border-t border-border pt-3">{fields.map((f) => <div><dt class="text-sm text-muted">{f}</dt><dd>{f === 'Therapie / Behandlung' ? first : '–'}</dd></div>)}</dl>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <StaffDialogs />
+</AppPage>

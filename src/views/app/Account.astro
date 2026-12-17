@@ -1,0 +1,78 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Choices from '../../components/app/Choices.astro';
+import Tabs from '../../components/app/Tabs.astro';
+import Icon from '../../components/Icon.astro';
+import LoginBlock from '../../components/app/LoginBlock.astro';
+import logo from '../../assets/logo-mark.svg';
+const health = ['Ist Ihr Blutdruck normal?', 'Medikamente', 'Operationen (letzte 2 Jahre)', 'Krankheiten', 'Allergien', 'Metalle und Implantate', 'Sonstige Beschwerden', 'Anmerkungen und Wünsche'];
+const roles = ['Kunde', 'Planer', 'Therapeut', 'Buchhalter', 'Teamleiter', 'Geschäftsführer', 'Administrator'];
+const h2 = 'mb-4 mt-10 border-t border-border pt-8 text-xl';
+---
+<AppPage title="Mein Konto" kind="patient" width="sm" konto="account" onBehalf>
+  <div data-for="visitor" class="mx-auto max-w-[26rem]">
+    <img src={logo.src} alt="" width="40" height="40" class="mb-4 h-10 w-10 object-contain" />
+    <Tabs tabs={[['login', 'Anmelden'], ['register', 'Neu hier']]}>
+      <div data-panel="login"><LoginBlock heading="Anmelden" text="Willkommen bei Anatomicus." /></div>
+      <div data-panel="register" hidden><LoginBlock heading="Neu hier?" text="Wir freuen uns, Sie kennenzulernen. Sie erhalten einen Login-Link per E-Mail." /></div>
+    </Tabs>
+  </div>
+
+  <div data-for="customer admin">
+    <Tabs tabs={[['data', 'Persönliche Angaben'], ['health', 'Gesundheit'], ['password', 'Passwort'], ['agb', 'AGB'], ['roles', 'Rollen', 'admin']]}>
+      <form data-panel="data" class="max-w-xl">
+        <p class="mb-5 flex items-center gap-2 text-sm text-muted"><Icon name="check" size={18} class="text-success" />Die nötigen Angaben sind vollständig.</p>
+        <div class="space-y-4">
+          <Choices label="Anrede" items={['Frau', 'Herr', 'Divers', 'Keine Angabe']} />
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="field">Vorname<input value="Anna" /></label>
+            <label class="field">Nachname<input value="Muster" /></label>
+          </div>
+          <label class="field">Telefon-Nr.<input type="tel" value="079 000 00 01" /></label>
+          <label class="field">Sprache<select><option>Deutsch</option><option>English</option><option>Русский</option><option>Français</option><option>Italiano</option><option>Español</option></select></label>
+        </div>
+        <h2 class={h2}>Adresse</h2>
+        <div class="space-y-4">
+          <label class="field">Strasse mit Nr.<input /></label>
+          <div class="grid grid-cols-[6rem_1fr] gap-4"><label class="field">PLZ<input inputmode="numeric" /></label><label class="field">Wohnort<input /></label></div>
+          <label class="field">Land<select><option>Schweiz</option><option>Liechtenstein</option><option>Deutschland</option></select></label>
+        </div>
+        <h2 class={h2}>Für die Rückvergütung</h2>
+        <div class="space-y-4">
+          <label class="field">Geburtsdatum<input type="date" /></label>
+          <label class="field">Krankenkasse (Zusatzversicherung)<select><option>Bitte wählen</option></select></label>
+          <p class="text-sm"><a href="/rueckverguetung" class="text-accent underline">So funktioniert die Rückvergütung</a></p>
+        </div>
+        <details class="mt-10 border-t border-border pt-4">
+          <summary class="min-h-11 cursor-pointer font-semibold">Weitere Angaben (optional)</summary>
+          <div class="mt-2 space-y-4">
+            {['Autokennzeichen', 'Zweites Kennzeichen', 'Beruf', 'Hobby', 'Wie sind Sie auf uns aufmerksam geworden?'].map((l) => <label class="field">{l}<input /></label>)}
+          </div>
+        </details>
+        <button class="btn btn-primary mt-6">Speichern</button>
+      </form>
+
+      <form data-panel="health" hidden class="max-w-xl space-y-4">
+        <p class="text-muted">Ihre Angaben helfen bei der Vorbereitung der Behandlung.</p>
+        {health.map((h) => <label class="field">{h}<textarea rows="3"></textarea></label>)}
+        <div class="flex flex-wrap gap-2"><button class="btn btn-primary">Speichern</button><button type="button" class="btn btn-secondary" data-demo="Entwurf: PDF würde erstellt.">Neukunde-Formular als PDF</button></div>
+      </form>
+
+      <form data-panel="password" hidden class="max-w-sm space-y-4">
+        <p class="text-muted">Optional, mindestens 7 Zeichen.</p>
+        <label class="field">Neues Passwort<input type="password" autocomplete="off" /></label>
+        <label class="field">Passwort wiederholen<input type="password" autocomplete="off" /></label>
+        <button class="btn btn-primary">Speichern</button>
+      </form>
+
+      <div data-panel="agb" hidden class="max-w-xl">
+        <p class="mb-4">Es gelten die Allgemeinen Geschäftsbedingungen.</p>
+        <a href="/agb" class="btn btn-secondary">AGB lesen</a>
+      </div>
+
+      <div data-panel="roles" hidden class="max-w-sm">
+        <Choices label="Rollen" hideLabel multi vertical items={roles} />
+      </div>
+    </Tabs>
+  </div>
+</AppPage>

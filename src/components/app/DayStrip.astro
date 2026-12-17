@@ -1,0 +1,36 @@
+---
+// The practice day 09:30–19:30 as 20 slats, one per half hour.
+import { slot } from '../../data/demo';
+interface Props {
+  bookings?: { from: string; to: string; name?: string }[];
+  open?: [string, string]; // working hours; outside is closed
+  now?: string;
+  size?: 'lg' | 'sm' | 'xs';
+  names?: boolean;
+  hours?: boolean;
+}
+const { bookings = [], open = ['09:30', '19:30'], now, size = 'lg', names, hours } = Astro.props;
+const cols = ['col-start-1', 'col-start-2', 'col-start-3', 'col-start-4', 'col-start-5', 'col-start-6', 'col-start-7', 'col-start-8', 'col-start-9', 'col-start-10', 'col-start-11', 'col-start-12', 'col-start-13', 'col-start-14', 'col-start-15', 'col-start-16', 'col-start-17', 'col-start-18', 'col-start-19', 'col-start-20'];
+const spans = ['col-span-1', 'col-span-2', 'col-span-3', 'col-span-4', 'col-span-5'];
+const range = (from: string, to: string) => [slot(from), Math.max(slot(from) + 1, Math.ceil(slot(to)))] as const;
+const booked = bookings.map((b) => range(b.from, b.to));
+const [first, end] = [slot(open[0]), slot(open[1])];
+const state = Array.from({ length: 20 }, (_, i) =>
+  booked.some(([a, b]) => i >= a && i < b) ? 'slat-booked' : i < first || i >= end ? 'slat-closed' : '');
+const nowSlot = now ? Math.floor(slot(now)) : -1;
+---
+<div aria-hidden="true">
+  {names && (
+    <div class="day-grid mb-1 text-xs font-semibold">
+      {bookings.map((b) => <span class:list={['row-start-1 truncate', cols[booked[bookings.indexOf(b)][0]], spans[Math.min(4, booked[bookings.indexOf(b)][1] - booked[bookings.indexOf(b)][0]) - 1]]}>{b.name}</span>)}
+    </div>
+  )}
+  <div class="day-grid">
+    {state.map((s, i) => <span class:list={['slat-day', size === 'sm' && '!h-4', size === 'xs' && '!h-2', s, i === nowSlot && 'slat-now']}></span>)}
+  </div>
+  {hours && (
+    <div class="day-grid mt-1 text-xs text-muted">
+      {[10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map((h, i) => <span class:list={['col-span-2', i === 0 && 'col-start-2']}>{h < 19 ? h : ''}</span>)}
+    </div>
+  )}
+</div>

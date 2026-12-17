@@ -1,0 +1,53 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Modal from '../../components/app/Modal.astro';
+import RowMenu from '../../components/app/RowMenu.astro';
+import StaffDialogs from '../../components/app/StaffDialogs.astro';
+import Icon from '../../components/Icon.astro';
+import { customers } from '../../data/demo';
+const initials = (n: string) => n.split(' ').map((p) => p[0]).join('');
+---
+<AppPage title="Kundenliste" intro={`${customers.length} Kunden (Beispiel)`}>
+  <button slot="actions" type="button" class="btn btn-primary btn-sm" data-open="new"><Icon name="plus" size={18} />Neuer Kunde</button>
+  <RowMenu slot="actions">
+    <button type="button" class="menu-item" data-demo="Entwurf: Adressen würden kopiert."><Icon name="mail" size={18} />E-Mail-Adressen kopieren ({customers.length})</button>
+    <p class="border-t border-border px-4 pt-2 text-xs text-muted">Leeres Neukunde-Formular</p>
+    <div class="grid grid-cols-3">{['DE', 'EN', 'RU', 'FR', 'IT', 'ES'].map((l) => <button type="button" class="menu-item !justify-center" data-demo={`Entwurf: Formular ${l} als PDF.`}>{l}</button>)}</div>
+  </RowMenu>
+
+  <div class="mb-4 flex flex-wrap items-end gap-3">
+    <label class="field min-w-60 flex-1"><span class="sr-only">Kunden suchen</span><input type="search" placeholder="Name, E-Mail oder Telefon" class="!mt-0" /></label>
+    <div class="seg" role="group" aria-label="Besucher" data-choices>
+      {['Alle', 'Nur Besucher', 'Keine Besucher'].map((l, i) => <button type="button" data-choice aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+    </div>
+    <label class="field"><span class="sr-only">Sortierung</span><select class="!mt-0"><option>Nächste Buchung</option><option>Zuletzt registriert</option><option>Am meisten verrechnet</option></select></label>
+  </div>
+
+  <ul class="rows panel !p-0">
+    {customers.map((c) => (
+      <li class="row !gap-y-1">
+        <span class="avatar" aria-hidden="true">{initials(c.name)}</span>
+        <p class="w-52 min-w-0 flex-1 xl:flex-none"><a href="/journal" class="font-semibold hover:underline">{c.name}</a> <span class="text-muted">({c.age})</span><br /><span class="text-sm text-muted">{c.lang} · {c.town} · seit {c.since}</span></p>
+        <p class="order-last w-full text-sm [overflow-wrap:anywhere] md:order-none md:w-56"><a href={`tel:${c.phone.replace(/ /g, '')}`} class="inline-flex min-h-8 items-center underline">{c.phone}</a><br /><a href={`mailto:${c.mail}`} class="text-muted hover:underline">{c.mail}</a></p>
+        <p class="hidden flex-1 text-sm text-muted xl:block"><strong class="text-fg">{c.future}</strong> künftig · <strong class="text-fg">{c.past}</strong> vergangen · <strong class="text-fg">{c.cancelled}</strong> storniert</p>
+        <p class="text-sm md:w-36"><span class="text-muted">Nächster Termin</span><br class="hidden md:inline" /> <span class="num text-base">{c.next}</span></p>
+        <div class="ml-auto flex items-center gap-2">
+          <a href="/journal" class="btn btn-secondary btn-sm">Journal</a>
+          <RowMenu>
+            <button type="button" class="menu-item" data-open="files"><Icon name="clip" size={18} />Dateien</button>
+            <a href="/drawingBoard" class="menu-item"><Icon name="pen" size={18} />Zeichnung</a>
+            <a href="/account" class="menu-item"><Icon name="users" size={18} />Bearbeiten</a>
+          </RowMenu>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <Modal id="new" title="Neuer Kunde">
+    <form class="space-y-4" data-say="Entwurf: Kunde würde angelegt.">
+      <label class="field">E-Mail Neukunde<input type="email" /></label>
+      <button class="btn btn-primary w-full">Neukunde hinzufügen</button>
+    </form>
+  </Modal>
+  <StaffDialogs />
+</AppPage>

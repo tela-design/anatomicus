@@ -1,0 +1,8 @@
+---
+// Design preview only: switches between new visitor, logged-in customer and staff.
+const views = [['visitor', 'Neu', 'er Besuch'], ['customer', 'Kunde', ' (eingeloggt)'], ['admin', 'Admin', '']];
+---
+<div role="group" aria-label="Ansicht wechseln (Entwurf)" class="view-strip flex min-h-10 items-center justify-center gap-1 bg-fg px-2 py-1 text-[0.8125rem] text-accent-fg">
+  <span class="mr-2 max-sm:sr-only">Entwurf</span>
+  {views.map(([id, label, more]) => <button type="button" data-view-set={id} aria-pressed="false">{label}<span class="max-sm:hidden">{more}</span></button>)}
+</div>

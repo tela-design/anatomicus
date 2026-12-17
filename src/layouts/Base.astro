@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import { localBusiness, website, breadcrumbs as crumbSchema, type Crumb } from '../lib/schema';
+import { ui } from '../i18n/ui';
+import { langs, locales, path, type Lang, type PageId } from '../i18n';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FooterSeam from '../components/FooterSeam.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ToTop from '../components/ToTop.astro';
+import StickyCta from '../components/StickyCta.astro';
+import Analytics from '../components/Analytics.astro';
+import ViewSwitch from '../components/app/ViewSwitch.astro';
+import StaffShell from '../components/app/StaffShell.astro';
+import CompactFooter from '../components/app/CompactFooter.astro';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  page?: PageId; // omit for pages without translations (404)
+  therapyId?: number;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  schema?: object[];
+  breadcrumbs?: Crumb[]; // without the home entry
+  need?: string; // preview: views that may see this page
+  appPath?: string; // preview: marks the active menu entry
+}
+const { lang, page, therapyId, title, description, noindex, schema = [], breadcrumbs, need, appPath } = Astro.props;
+const t = ui[lang];
+
+const url = page ? path(lang, page, therapyId) : undefined;
+const alternates = page ? langs.map((l) => ({ lang: l, href: path(l, page, therapyId) })) : [];
+const crumbs = breadcrumbs ? [{ label: t.home, href: path(lang, 'home') }, ...breadcrumbs] : undefined;
+// Home, therapy pages and prices open on green, header included.
+const tone = !appPath && (page === 'home' || page === 'prices' || therapyId) ? 'samt' : undefined;
+const allSchema = [
+  localBusiness(t.lead),
+  website(locales[lang]),
+  ...(crumbs ? [crumbSchema(crumbs)] : []),
+  ...schema,
+];
+---
+<!doctype html>
+<html lang={locales[lang]} data-need={need} data-view={site.prototype ? 'visitor' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    {site.prototype && <script is:inline src="/view.js"></script>}
+    {!appPath && <script is:inline src="/motion-init.js"></script>}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo lang={lang} title={title} description={description} url={url} alternates={alternates} noindex={noindex} schema={allSchema} />
+  </head>
+  <body data-tone={tone} class:list={['flex min-h-dvh flex-col', appPath ? 'is-app' : 'pb-16 lg:pb-0']}>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-bg focus:px-4 focus:py-2">{t.skip}</a>
+    {site.prototype && <ViewSwitch />}
+    <Header lang={lang} page={page} therapyId={therapyId} appScreen={!!appPath} />
+    <div class:list={['flex flex-1 flex-col', appPath && 'app-frame']}>
+      {appPath && <StaffShell current={appPath} />}
+      <div class="flex min-w-0 flex-1 flex-col">
+        <main id="main" class="flex flex-1 flex-col">
+          {crumbs && (tone ? <div class="on-samt"><Breadcrumbs items={crumbs} onDark /></div> : <Breadcrumbs items={crumbs} />)}
+          <slot />
+        </main>
+      </div>
+    </div>
+    {appPath
+      ? <div data-for="visitor customer"><CompactFooter /></div>
+      : <><FooterSeam /><Footer lang={lang} /></>}
+    <ToTop lang={lang} />
+    {!appPath && <StickyCta lang={lang} />}
+    {!appPath && <Analytics lang={lang} />}
+    <script>import '../scripts/motion';</script>
+  </body>
+</html>

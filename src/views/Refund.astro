@@ -1,0 +1,13 @@
+---
+import { ui } from '../i18n/ui';
+import { content, bookUrl, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const r = content[lang].refund;
+---
+<section class="section container-page prose-page !pt-6 lg:!pt-8">
+  <h1 class="h1 mb-4">{r.title}</h1>
+  <p>{r.text}</p>
+  <p><a href={bookUrl(lang)}>{ui[lang].book}</a></p>
+</section>

@@ -1,0 +1,17 @@
+---
+import logo from '../../assets/logo-mark.svg';
+interface Props { to?: string; from?: string; value?: string; occasion?: string; small?: boolean }
+const { to = 'Lea', from = 'Anna', value = '140', occasion = 'Weihnachten', small } = Astro.props;
+---
+<div class="on-samt overflow-hidden rounded-md">
+  <div class:list={['flex flex-col gap-3', small ? 'p-4' : 'min-h-56 p-6']}>
+    <p class="flex items-center gap-2"><img src={logo.src} alt="" width="40" height="40" class:list={['object-contain', small ? 'h-6 w-6' : 'h-10 w-10']} /><span class="wordmark text-xs text-gold">Anatomicus</span></p>
+    <p class:list={['font-display', small ? 'text-xl' : 'text-[2rem] leading-tight']}>Gutschein</p>
+    <p>für <span data-out="to">{to}</span> · von <span data-out="from">{from}</span></p>
+    <p class="mt-auto flex flex-wrap items-baseline justify-between gap-2">
+      <span class:list={['font-display tabular-nums text-gold', small ? 'text-2xl' : 'text-[2.5rem] leading-none']}>CHF <span data-out="value">{value}</span></span>
+      <span data-out="occasion">{occasion}</span>
+    </p>
+  </div>
+  <div class:list={['slat-bar [clip-path:polygon(0_80%,100%_0,100%_100%,0_100%)]', small ? 'h-6' : 'h-10']} aria-hidden="true"></div>
+</div>

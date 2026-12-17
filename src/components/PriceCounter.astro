@@ -1,0 +1,38 @@
+---
+// One counter of 17 slats, one slat = 5 minutes. The gold ones mark 25, 55 and 85 minutes.
+import { ui } from '../i18n/ui';
+import { prices, bookUrl, path, type Lang } from '../i18n';
+import RevealText from './RevealText.astro';
+
+interface Props { lang: Lang; therapyId?: number; heading?: 'h1' | 'h2' }
+const { lang, therapyId, heading = 'h2' } = Astro.props;
+const t = ui[lang];
+const Heading = heading;
+const marks: Record<number, number> = { 5: 25, 11: 55, 17: 85 };
+const spans = ['sm:col-span-5', 'sm:col-span-6', 'sm:col-span-6'];
+---
+<section class:list={['on-samt section', heading === 'h1' && 'page-head counter-lg !pt-4 lg:!pt-6']}>
+  <div class="container-page">
+    <Heading class:list={[heading === 'h1' ? 'text-h1 hero-title' : 'h2']} data-reveal={heading === 'h2' ? 'words' : undefined}><RevealText text={t.prices} /></Heading>
+
+    <div class:list={[heading === 'h1' ? 'mt-5' : 'mt-10', 'flex flex-col']} data-reveal="slats">
+      <ul class="order-2 mt-6 sm:order-1 sm:mt-0 sm:grid sm:grid-cols-17 sm:items-end sm:gap-1 lg:gap-1.5">
+        {prices.map((p, i) => (
+          <li class:list={['after-grow flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/20 py-3 sm:block sm:border-0 sm:pb-4 sm:text-right', spans[i]]}>
+            {i === 1 && <p class="w-full text-sm text-gold">{t.recommended}</p>}
+            <p class="num order-2 whitespace-nowrap text-price">CHF {p.chf}</p>
+            <p class="text-white/80">{p.minutes} {t.minutes}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="counter order-1 sm:order-2" aria-hidden="true">
+        {Array.from({ length: 17 }, (_, i) => <span class:list={['slat grow', marks[i + 1] && 'is-mark']}></span>)}
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <p class="max-w-xl text-white/85">{t.insurance} <a href={path(lang, 'refund')} class="underline underline-offset-4">{t.refundLink}</a></p>
+      <a href={bookUrl(lang, therapyId)} class="btn btn-gold book shrink-0">{t.book}</a>
+    </div>
+  </div>
+</section>

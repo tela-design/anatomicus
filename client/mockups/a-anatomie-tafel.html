@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entwurf A: Anatomie-Tafel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--w:#fff;--salbei:#eff4f0;--g:#13693f;--tief:#0c3d26;--gold:#d3c083;--ink:#18231d;--muted:#4f5d55;--line:#d6dfd9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:18px/1.6 'Source Sans 3',sans-serif;color:var(--ink);background:var(--w)}
+h1,h2,h3{font-family:Literata,serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,48px)}h2{font-size:clamp(28px,3.2vw,36px);margin-bottom:24px}h3{font-size:22px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:var(--g)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}.alt{background:var(--salbei)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;gap:10px;align-items:center;font:600 19px/1.15 Literata,serif}
+.brand img{width:44px;height:44px;object-fit:contain}
+.brand small{display:block;font:400 14px 'Source Sans 3';color:var(--muted)}
+nav{margin-left:auto;display:flex;gap:22px;font-size:16px}nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;background:var(--g);color:#fff;padding:11px 20px;border-radius:4px;font-weight:600;text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero p{margin:18px 0 26px;max-width:46ch}
+.hero .meta{font-size:15px;color:var(--muted);margin:18px 0 0}
+.frame{position:relative;aspect-ratio:4/3}
+.frame::after{content:'';position:absolute;inset:10px;border:1px solid var(--gold)}
+.chart{display:grid;grid-template-columns:1fr 220px 1fr;gap:0;align-items:stretch}
+.chart ul{list-style:none;display:flex;flex-direction:column;justify-content:space-around}
+.chart li a{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 16px 'Source Sans 3';font-variant:small-caps;letter-spacing:.04em}
+.chart li a::after{content:'';flex:1;height:1px;background:var(--g)}
+.chart ul.r li a{flex-direction:row-reverse}
+.chart svg{width:100%;height:420px;fill:none;stroke:var(--gold);stroke-width:2}
+.index{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.index a{display:flex;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.index i{width:84px;height:64px;flex:none}.index span{font-size:15px;color:var(--muted);display:block}
+.index strong{font:500 20px Literata,serif}
+table{width:100%;border-collapse:collapse;margin-bottom:18px}
+td{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:22px 8px;font-family:Literata,serif;font-size:clamp(20px,3vw,28px)}
+td small{display:block;font:400 15px 'Source Sans 3';color:var(--muted)}
+.about{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center}
+.about .frame{aspect-ratio:3/4}
+.rooms{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;height:300px}
+footer{background:var(--tief);color:#fff;padding:48px 0}
+footer .btn{background:#fff;color:var(--tief);margin-top:18px}
+@media(max-width:800px){nav{display:none}header .btn{margin-left:auto;padding:8px 12px;font-size:15px}.hero,.about,.index{grid-template-columns:1fr;gap:28px}.index{gap:0}
+.chart{grid-template-columns:1fr 1fr}.chart svg,.chart .fig{display:none}.chart li a{padding:10px 0;border-bottom:1px solid var(--line)}.chart li a::after{display:none}.chart ul.r li a{flex-direction:row}
+.rooms{grid-template-columns:1fr 1fr;height:auto}.rooms img{aspect-ratio:4/3}.rooms img:first-child{grid-column:1/-1}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="img/logo-mark.svg" alt=""><div>Anatomicus<small>Medizinische Massage</small></div></div>
+  <nav><a href="#t">Therapien</a><a href="#p">Preise</a><a href="#u">Über mich</a><a href="#">Gutscheine</a><a href="tel:+41445937337">044 593 73 37</a></nav>
+  <a class="btn" href="#">Termin online buchen</a>
+</div></header>
+
+<section><div class="wrap hero">
+  <div>
+    <h1>Medizinische Massage in Glattbrugg</h1>
+    <p>Gezielte Behandlungen bei Nacken-, Rücken- und Kopfschmerzen, direkt beim Bahnhof. Von der EMR anerkannt.</p>
+    <a class="btn" href="#">Termin online buchen</a>
+    <p class="meta">Mo–Sa 09:30–19:30 · 044 593 73 37</p>
+  </div>
+  <div class="frame"><img src="img/behandlung-ruecken.jpg" alt="Hände massieren einen Rücken"></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Wo tut es weh?</h2>
+  <div class="chart">
+    <ul><li><a href="#t">Kopfschmerzen</a></li><li><a href="#t">Schultern</a></li><li><a href="#t">Bauch</a></li><li><a href="#t">Waden</a></li></ul>
+    <svg class="fig" viewBox="0 0 120 300" aria-hidden="true"><circle cx="60" cy="28" r="18"/><path d="M52 45v10q-30 3-32 20L8 150l10 4 18-58 4 45-8 25 6 122h16l6-105 6 105h16l6-122-8-25 4-45 18 58 10-4-12-75q-2-17-32-20V45"/></svg>
+    <ul class="r"><li><a href="#t">Nacken</a></li><li><a href="#t">Rücken</a></li><li><a href="#t">Knie</a></li><li><a href="#t">Füsse</a></li></ul>
+  </div>
+</div></section>
+
+<section id="t"><div class="wrap">
+  <h2>Massagen und Therapien</h2>
+  <div class="index">
+    <a href="#"><i><img src="img/klassische-massage.jpg" alt=""></i><div><strong>Klassische Massage</strong><span>Entspannung und Muskelbehandlung</span></div></a>
+    <a href="#"><i><img src="img/sportmassage.jpg" alt=""></i><div><strong>Sportmassage</strong><span>Regeneration für Sportler</span></div></a>
+    <a href="#"><i><img src="img/manuelle-lymphdrainage.jpg" alt=""></i><div><strong>Manuelle Lymphdrainage</strong><span>Fördert den Lymphfluss</span></div></a>
+    <a href="#"><i><img src="img/fussreflexzonenmassage.jpg" alt=""></i><div><strong>Fussreflexzonenmassage</strong><span>Behandlung über die Füsse</span></div></a>
+    <a href="#"><i><img src="img/schwangerschaftsmassage.jpg" alt=""></i><div><strong>Schwangerschaftsmassage</strong><span>Für werdende Mütter</span></div></a>
+    <a href="#"><i><img src="img/triggerpunkttherapie.jpg" alt=""></i><div><strong>Triggerpunkttherapie</strong><span>Schmerzpunkte in den Muskeln</span></div></a>
+  </div>
+  <p style="margin-top:20px"><a href="#">Alle 13 Therapien</a></p>
+</div></section>
+
+<section class="alt" id="p"><div class="wrap">
+  <h2>Preise</h2>
+  <table><tr><td>25 Minuten<small>CHF 75</small></td><td>55 Minuten<small>CHF 140 · empfohlen</small></td><td>85 Minuten<small>CHF 215</small></td></tr></table>
+  <p>Eine Rückvergütung über die Zusatzversicherung ist je nach Police möglich.</p>
+</div></section>
+
+<section id="u"><div class="wrap about">
+  <div class="frame"><img src="img/albina.jpg" alt="Albina Schiltknecht in der Praxis"></div>
+  <div><h2>Albina Schiltknecht</h2><p>Medizinische Masseurin mit eidgenössischem Fachausweis. Über 12 Jahre Ausbildung in der Schweiz, seit 2024 mit eigener Praxis.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Die Praxis</h2>
+  <div class="rooms"><img src="img/praxis-empfang-theke.jpg" alt="Empfang"><img src="img/praxis-behandlungsraum.jpg" alt="Behandlungsraum"><img src="img/liege-tuecher.jpg" alt="Liege mit Tüchern"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Anatomicus Medizinische Massage GmbH<br>Europa-Strasse 3, 8152 Glattbrugg</p>
+  <a class="btn" href="#">Termin online buchen</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import { content, path, bookUrl, accountUrl, voucherUrl, type Lang } from '../i18n';
+import logo from '../assets/logo-mark.svg';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const more = [
+  { label: t.prices, href: path(lang, 'prices') },
+  { label: t.about, href: path(lang, 'about') },
+  { label: t.vouchers, href: voucherUrl(lang) },
+  { label: t.refund, href: path(lang, 'refund') },
+  { label: t.partners, href: path(lang, 'partners') },
+  { label: t.jobs, href: path(lang, 'jobs') },
+  { label: t.login, href: accountUrl(lang) },
+];
+const legal = [
+  { label: t.impressum, href: path(lang, 'impressum') },
+  { label: t.privacy, href: path(lang, 'privacy') },
+  { label: t.agb, href: path(lang, 'agb') },
+];
+---
+<footer class="on-samt mt-auto">
+  <div class="container-page flex flex-wrap items-center justify-between gap-6 border-b border-white/20 py-12">
+    <p class="wordmark flex items-center gap-3 text-[clamp(1.25rem,1rem+1.2vw,2rem)]">
+      <img src={logo.src} alt="" width="48" height="48" class="h-12 w-12 object-contain" />Anatomicus
+    </p>
+    <p class="flex flex-wrap items-center gap-x-8 gap-y-3">
+      <a href={`tel:${site.phoneHref}`} class="draw font-display text-index">{site.phone}</a>
+      <a href={bookUrl(lang)} class="btn btn-gold book">{t.book}</a>
+    </p>
+  </div>
+  <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <address class="not-italic">
+      <h2 class="mb-3 text-lg">{t.contact}</h2>
+      <ul class="space-y-2">
+        <li>
+          <a href={site.googleMapsUrl} class="flex gap-2 draw" rel="noopener">
+            <Icon name="pin" class="mt-1 shrink-0" />
+            <span>{site.address.street}<br />{site.address.zip} {site.address.city}</span>
+          </a>
+        </li>
+        <li><a href={`tel:${site.phoneHref}`} class="flex items-center gap-2 draw"><Icon name="phone" />{site.phone}</a></li>
+        <li><a href="https://wa.me/41766254555" class="flex items-center gap-2 draw" rel="noopener"><Icon name="phone" />WhatsApp 076 625 45 55</a></li>
+        <li><a href={`mailto:${site.email}`} class="flex items-center gap-2 draw"><Icon name="mail" />{site.email}</a></li>
+      </ul>
+      <p class="mt-4">{t.hours}<br />{t.days} <time>09:30</time>–<time>19:30</time></p>
+    </address>
+
+    <nav aria-label={t.therapies} class="sm:col-span-2">
+      <h2 class="mb-3 text-lg">{t.therapies}</h2>
+      <ul class="gap-x-6 sm:columns-2">
+        {content[lang].therapies.map((s) => <li class="mb-2"><a href={path(lang, 'therapies', s.id)} class="draw">{s.title}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Anatomicus">
+      <h2 class="mb-3 text-lg">Anatomicus</h2>
+      <ul class="space-y-2">
+        {more.map((l) => <li><a href={l.href} class="draw">{l.label}</a></li>)}
+        {site.social.map((s) => <li><a href={s.url} class="draw" rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-white/25">
+    <div class="container-page flex flex-col gap-3 py-6 text-sm sm:flex-row sm:justify-between">
+      <p>© {new Date().getFullYear()} {site.legalName}</p>
+      <nav aria-label={t.impressum}>
+        <ul class="flex flex-wrap gap-4">
+          {legal.map((l) => <li><a href={l.href} class="draw">{l.label}</a></li>)}
+          {site.analytics.provider === 'ga4' && <li><button type="button" data-consent-open class="cursor-pointer draw">{t.cookieSettings}</button></li>}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>

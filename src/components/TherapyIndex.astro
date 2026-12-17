@@ -1,0 +1,39 @@
+---
+// All therapies as a list with thumbnails that morph into the therapy page.
+// «overview» shows thumbnails and durations; its thumbnails morph into the therapy page.
+import { Image } from 'astro:assets';
+import { ui } from '../i18n/ui';
+import { content, path, shy, prices, type Lang } from '../i18n';
+import { therapyImage } from '../i18n/images';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; ids?: number[]; level?: 'h2' | 'h3' }
+const { lang, ids, level = 'h3' } = Astro.props;
+const list = content[lang].therapies;
+const items = ids ? ids.map((id) => list.find((t) => t.id === id)!) : list;
+const Name = level;
+const overview = true;
+---
+<div>
+  <ul class="stagger index-list">
+    {items.map((s) => (
+      <li data-reveal="rise">
+        <a href={path(lang, 'therapies', s.id)} data-show={s.id}
+          class:list={['index-row flex items-center gap-3 min-[400px]:gap-4 md:gap-8', overview ? 'py-4 md:px-4' : 'py-5 lg:py-6']}>
+          <span class:list={['zoom block shrink-0 overflow-hidden', overview ? 'w-20 min-[400px]:w-24 md:w-48' : 'w-24']}>
+            <Image src={therapyImage[s.id]} alt="" width={384} height={288} widths={[192, 384]} sizes="(min-width: 768px) 192px, 96px"
+              class:list={['aspect-[4/3] w-full object-cover', overview && `vt-t${s.id}`]} />
+          </span>
+          <span class="min-w-0 flex-1">
+            <Name class="index-name text-[1.25rem] leading-tight [overflow-wrap:anywhere] hyphens-auto sm:text-index">{shy(s.title)}</Name>
+            <span class="mt-1 block text-[0.9375rem] text-muted [overflow-wrap:anywhere] sm:text-base">{s.summary}</span>
+          </span>
+          {overview && <span class="num hidden shrink-0 text-muted lg:block">{prices.map((p) => p.minutes).join(' · ')} {ui[lang].minutes}</span>}
+          <Icon name="chevron" size={24} class="index-arrow shrink-0 text-accent" />
+        </a>
+      </li>
+    ))}
+  </ul>
+
+</div>
+

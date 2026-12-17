@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import AppPage from '../../components/app/AppPage.astro';
+import LoginBlock from '../../components/app/LoginBlock.astro';
+import Tabs from '../../components/app/Tabs.astro';
+import Modal from '../../components/app/Modal.astro';
+import { therapyImage } from '../../i18n/images';
+const sets = [
+  { id: 'next', action: 'Stornieren', rows: [['Do 17.12.2026', '13:30', 'Klassische Massage', '55 Min'], ['Do 07.01.2027', '10:00', 'Faszientherapie', '55 Min']] },
+  { id: 'past', action: 'Wieder buchen', rows: [['Do 12.11.2026', '09:30', 'Sportmassage', '85 Min'], ['Do 15.10.2026', '16:00', 'Kopfschmerztherapie', '25 Min']] },
+  { id: 'cancelled', action: 'Reaktivieren', rows: [['Do 03.09.2026', '11:00', 'Klassische Massage', '55 Min']] },
+];
+---
+<AppPage title="Meine Termine" kind="patient" width="sm" konto="bookings" onBehalf>
+  <div data-for="visitor" class="max-w-md"><LoginBlock heading="Bitte anmelden" text="Ihre Termine sehen Sie nach der Anmeldung." /></div>
+
+  <div data-for="customer admin">
+    <section aria-label="Nächster Termin" data-ctx="when=Do 17.12.2026, 13:30|what=Klassische Massage" class="on-samt grid overflow-hidden rounded-md md:grid-cols-[2fr_3fr]">
+      <Image src={therapyImage[1]} alt="" width={640} height={480} class="aspect-video h-full w-full object-cover md:aspect-auto" />
+      <div class="p-6">
+        <p class="text-sm text-gold">Ihr nächster Termin</p>
+        <p class="num mt-1 text-[1.75rem] leading-tight">Donnerstag, 17. Dezember</p>
+        <p class="num text-xl">13:30–14:25</p>
+        <p class="mt-3 font-semibold">Klassische Massage</p>
+        <p>Albina · CHF 140</p>
+        <p class="mt-2 text-sm">Europa-Strasse 3, 8152 Glattbrugg · <a href="/kontakt" class="underline">Anfahrt</a></p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button type="button" class="btn btn-outline-light btn-sm" data-demo="Entwurf: Kalender-Datei (Vorschlag, gibt es heute nicht).">In Kalender eintragen</button>
+          <button type="button" class="min-h-11 cursor-pointer underline" data-open="confirm-cancel">Termin stornieren</button>
+        </div>
+        <p class="text-sm text-white/80">bis 24 Stunden vor dem Termin möglich</p>
+      </div>
+    </section>
+
+    <div class="mt-8">
+      <Tabs tabs={[['next', 'Kommende (2)'], ['past', 'Vergangene (2)'], ['cancelled', 'Storniert (1)']]}>
+        {sets.map((s, i) => (
+          <ul data-panel={s.id} hidden={i > 0} class="rows -mt-6">
+            {s.rows.map(([date, time, therapy, min]) => (
+              <li class="row !px-0" data-ctx={`when=${date}, ${time}|what=${therapy}`}>
+                <p class="num w-40 text-lg">{date}</p>
+                <p class="flex-1"><span class="font-semibold">{time}</span> · {therapy} · {min}</p>
+                {s.action === 'Wieder buchen'
+                  ? <a href="/bookoptions" class="btn btn-secondary btn-sm">{s.action}</a>
+                  : s.action === 'Stornieren'
+                    ? <button type="button" class="btn btn-danger btn-sm" data-open="confirm-cancel">Stornieren</button>
+                    : <button type="button" class="btn btn-secondary btn-sm" data-demo={`Entwurf: «${s.action}» ausgeführt.`}>{s.action}</button>}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </Tabs>
+    </div>
+
+    <div class="on-samt mt-10 flex flex-wrap items-center justify-between gap-4 rounded-md p-6">
+      <p class="num text-xl">Neuen Termin finden</p>
+      <a href="/bookoptions" class="btn btn-gold">Termin online buchen</a>
+    </div>
+  </div>
+  <Modal id="confirm-cancel" title="Termin stornieren?">
+    <p class="mb-4"><span data-ctx-out="what">Klassische Massage</span>, <span data-ctx-out="when">Do 17.12.2026, 13:30</span></p>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="btn btn-danger" data-close data-demo="Entwurf: Termin würde storniert.">Ja, stornieren</button>
+      <button type="button" class="btn btn-secondary" data-close>Termin behalten</button>
+    </div>
+  </Modal>
+</AppPage>

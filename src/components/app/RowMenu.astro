@@ -1,0 +1,10 @@
+---
+// «⋯» menu. Items go in the slot as .menu-item buttons or links.
+import Icon from '../Icon.astro';
+interface Props { label?: string }
+const { label = 'Weitere Aktionen' } = Astro.props;
+---
+<details class="relative inline-block" data-menu-pop>
+  <summary class="icon-btn list-none" aria-label={label}><Icon name="ellipsis" size={18} /></summary>
+  <div class="menu-pop"><slot /></div>
+</details>

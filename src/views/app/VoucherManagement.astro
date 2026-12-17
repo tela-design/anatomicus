@@ -1,0 +1,52 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Modal from '../../components/app/Modal.astro';
+import RowMenu from '../../components/app/RowMenu.astro';
+import Status from '../../components/app/Status.astro';
+import Tabs from '../../components/app/Tabs.astro';
+import VoucherCard from '../../components/app/VoucherCard.astro';
+const active = [['V000124', '14.12.2026', 'Anna Muster', 'Anna → Lea', 'Weihnachten', '140', '140', 'w-full', 'open'], ['V000123', '02.12.2026', 'Jonas Beispiel', 'Jonas → Nina', 'Geburtstag', '215', '75', 'w-1/3', 'good']] as const;
+const archive = [['V000122', '18.11.2026', 'Marco Probe', 'Marco → Tim', 'Geschenk', '75', '0', 'w-0', 'good']] as const;
+---
+<AppPage title="Gutscheine">
+  <a slot="actions" href="/vouchers" class="btn btn-primary btn-sm">Gutschein erfassen</a>
+  <button slot="actions" type="button" class="btn btn-secondary btn-sm" data-demo="Entwurf: PDF-Formular.">Anfrage-Formular (PDF)</button>
+
+  <Tabs tabs={[['active', 'Aktiv'], ['archive', 'Archiv']]}>
+    {[['active', active], ['archive', archive]].map(([id, list], i) => (
+      <ul data-panel={id as string} hidden={i > 0} class="rows panel !p-0">
+        {(list as typeof active).map(([nr, date, buyer, gift, occasion, value, rest, width, state]) => (
+          <li class="row">
+            <p class="w-28"><span class="num text-lg">{nr}</span><br /><span class="text-sm text-muted">{date}</span></p>
+            <p class="w-44 flex-1"><span class="font-semibold">{buyer}</span><br /><span class="text-sm text-muted">{gift} · {occasion}</span></p>
+            <p class="w-40 text-sm">CHF {value} · Rest {rest}<span class="mt-1 block h-1 bg-surface" aria-hidden="true"><span class:list={['block h-full bg-samt', width]}></span></span></p>
+            <p class="w-32">{state === 'open' ? <Status kind="open">Zahlung offen</Status> : <Status kind="good">Bezahlt</Status>}</p>
+            <button type="button" class="btn btn-secondary btn-sm ml-auto" data-open="voucher">Öffnen</button>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </Tabs>
+
+  <h2 class="h-app mb-3 mt-8">Muster-Gutscheine</h2>
+  <div class="grid gap-4 sm:grid-cols-3">
+    {['Geburtstag', 'Weihnachten', 'Geschenk'].map((s) => <VoucherCard occasion={s} small />)}
+  </div>
+
+  <Modal id="voucher" title="Gutschein V000124" drawer>
+    <VoucherCard small />
+    <form class="mt-4 space-y-4" data-say="Entwurf: Gutschein würde gespeichert.">
+      <Status kind="open">Zahlung offen</Status>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="field">Von<input value="Anna" data-bind="from" /></label>
+        <label class="field">Für<input value="Lea" data-bind="to" /></label>
+        <label class="field">Wert CHF<input type="number" value="140" data-bind="value" /></label>
+        <label class="field">Sujet<select><option>Weihnachten</option><option>Geburtstag</option><option>Geschenk</option></select></label>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button class="btn btn-primary">Speichern</button>
+        <RowMenu>{['Rechnung öffnen', 'Rechnung per E-Mail', 'Gutschein senden', 'Archivieren'].map((b) => <button type="button" class="menu-item" data-demo={`Entwurf: ${b}.`}>{b}</button>)}</RowMenu>
+      </div>
+    </form>
+  </Modal>
+</AppPage>

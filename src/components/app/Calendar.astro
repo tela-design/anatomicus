@@ -1,0 +1,26 @@
+---
+// Month grid with calendar weeks. December 2026 starts on a Tuesday.
+interface Props { marked?: number[]; pick?: boolean }
+const { marked = [], pick } = Astro.props;
+const today = 16;
+const weeks = [49, 50, 51, 52, 53];
+---
+<div class="card !p-3" data-choices data-multi={pick ? undefined : ''}>
+  <p class="mb-2 text-center font-semibold">Dezember 2026</p>
+  <div class="grid grid-cols-8 gap-1 text-center text-sm">
+    <span class="text-muted">KW</span>
+    {['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d) => <span class="font-semibold text-muted">{d}</span>)}
+    {weeks.map((kw, w) => (
+      <>
+        <span class="self-center text-muted">{kw}</span>
+        {Array.from({ length: 7 }, (_, d) => {
+          const n = w * 7 + d; // Monday of week 49 is 30 November
+          return n < 1 || n > 31 ? <span /> : (
+            <button type="button" data-choice data-pick-date={pick ? `${n}.` : undefined} data-close={pick ? '' : undefined} aria-pressed={marked.includes(n) ? 'true' : 'false'} disabled={n < today || d === 6}
+              class:list={['choice !min-h-9 !px-0', n === today && 'font-bold']}>{n}</button>
+          );
+        })}
+      </>
+    ))}
+  </div>
+</div>

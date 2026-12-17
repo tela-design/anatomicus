@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entwurf B: Samt und Lamellen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--w:#fff;--wand:#f6f3ee;--samt:#0f4d30;--g:#13693f;--gold:#d3c083;--ink:#1f1d1a;--muted:#5c5750;--line:#e2ddd4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.6 'Golos Text',sans-serif;color:var(--ink);background:var(--w)}
+h1,h2,h3{font-family:Jost,sans-serif;font-weight:500;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);text-align:center;margin-bottom:32px}h3{font-size:19px;margin-top:10px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:var(--g)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}.alt{background:var(--wand)}.samt{background:var(--samt);color:#fff}
+header .wrap{display:flex;align-items:center;gap:24px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;gap:10px;align-items:center;font:400 17px Jost,sans-serif;text-transform:uppercase;letter-spacing:.18em}
+.brand img{width:44px;height:44px;object-fit:contain}
+nav{margin-left:auto;display:flex;gap:22px;font-size:15px}nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;background:var(--gold);color:var(--samt);padding:13px 26px;border-radius:99px;font-weight:600;text-decoration:none}
+.hero{position:relative;height:560px}
+.hero>img{object-position:center}
+.panel{position:absolute;left:max(20px,calc(50% - 540px));bottom:40px;width:min(440px,calc(100% - 40px));background:var(--samt);color:#fff;padding:32px;border-radius:16px}
+.panel p{margin:14px 0 22px}.panel .meta{font-size:14px;margin:16px 0 0}
+.slats{height:56px;background:repeating-linear-gradient(90deg,var(--g) 0 12px,#fff 12px 22px);clip-path:polygon(0 0,100% 0,100% 20%,0 100%)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chips a{color:#fff;border:1px solid #fff;border-radius:99px;padding:9px 20px;text-decoration:none}
+.chips a:hover,.chips a:first-child{background:var(--gold);border-color:var(--gold);color:var(--samt)}
+.chips+p{text-align:center;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.grid a{color:var(--ink);text-decoration:none}.grid i{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
+.grid p{font-size:14px;color:var(--muted)}
+.more{text-align:center;margin-top:32px}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:end;max-width:720px;margin:0 auto 36px;text-align:center}
+.bars b{display:block;white-space:nowrap;font:400 clamp(22px,4vw,46px)/1.2 Jost,sans-serif;font-variant-numeric:tabular-nums}
+.bars i{display:block;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px);margin-top:12px}
+.center{text-align:center}.center p{margin-bottom:20px}
+.about{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:center}
+.about .pic{aspect-ratio:3/4;border-radius:16px;overflow:hidden}.about h2{text-align:left;margin-bottom:16px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rooms img{aspect-ratio:4/3;border-radius:16px}
+footer{padding:48px 0;text-align:center}footer .btn{margin-top:18px}
+@media(max-width:800px){nav{display:none}.brand{font-size:14px}.hero{height:auto}.hero>img{aspect-ratio:16/9;height:auto}.panel{position:static;width:100%;border-radius:0;padding:28px 20px}
+.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:28px}.rooms{grid-template-columns:1fr}.bars{gap:12px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="img/logo-mark.svg" alt="">Anatomicus</div>
+  <nav><a href="#t">Therapien</a><a href="#p">Preise</a><a href="#u">Über mich</a><a href="#">Gutscheine</a><a href="tel:+41445937337">044 593 73 37</a></nav>
+</div></header>
+
+<div class="hero">
+  <img src="img/behandlung-klopfung.jpg" alt="Klopfmassage am Rücken">
+  <div class="panel">
+    <h1>Medizinische Massage in Glattbrugg</h1>
+    <p>Gezielte Behandlungen bei Nacken-, Rücken- und Kopfschmerzen, direkt beim Bahnhof.</p>
+    <a class="btn" href="#">Termin online buchen</a>
+    <p class="meta">Mo–Sa 09:30–19:30 · 044 593 73 37</p>
+  </div>
+</div>
+<div class="slats" aria-hidden="true"></div>
+
+<section><div class="wrap"></div></section>
+<section class="samt" style="margin-top:-144px"><div class="wrap">
+  <h2>Wo tut es weh?</h2>
+  <div class="chips"><a href="#t">Nacken</a><a href="#t">Rücken</a><a href="#t">Kopfschmerzen</a><a href="#t">Schultern</a><a href="#t">Bauch</a><a href="#t">Knie</a><a href="#t">Waden</a><a href="#t">Füsse</a></div>
+  <p>Bei Nackenschmerzen: Klassische Massage, Triggerpunkttherapie, Kopfschmerztherapie.</p>
+</div></section>
+
+<section id="t"><div class="wrap">
+  <h2>Massagen und Therapien</h2>
+  <div class="grid">
+    <a href="#"><i><img src="img/klassische-massage.jpg" alt=""></i><h3>Klassische Massage</h3><p>Entspannung und Muskeln</p></a>
+    <a href="#"><i><img src="img/sportmassage.jpg" alt=""></i><h3>Sportmassage</h3><p>Regeneration für Sportler</p></a>
+    <a href="#"><i><img src="img/manuelle-lymphdrainage.jpg" alt=""></i><h3>Lymphdrainage</h3><p>Fördert den Lymphfluss</p></a>
+    <a href="#"><i><img src="img/fussreflexzonenmassage.jpg" alt=""></i><h3>Fussreflexzonen</h3><p>Behandlung über die Füsse</p></a>
+  </div>
+  <p class="more"><a href="#">Alle 13 Therapien</a></p>
+</div></section>
+
+<section class="samt" id="p"><div class="wrap center">
+  <h2>Preise</h2>
+  <div class="bars">
+    <div><b>CHF 75</b>25 Minuten<i style="height:40px"></i></div>
+    <div><b>CHF 140</b>55 Minuten<i style="height:88px"></i></div>
+    <div><b>CHF 215</b>85 Minuten<i style="height:136px"></i></div>
+  </div>
+  <p>Eine Rückvergütung über die Zusatzversicherung ist je nach Police möglich.</p>
+  <a class="btn" href="#">Termin online buchen</a>
+</div></section>
+
+<section class="alt" id="u"><div class="wrap about">
+  <div class="pic"><img src="img/albina.jpg" alt="Albina Schiltknecht in der Praxis"></div>
+  <div><h2>Albina Schiltknecht</h2><p>Medizinische Masseurin mit eidgenössischem Fachausweis. Über 12 Jahre Ausbildung in der Schweiz, seit 2024 mit eigener Praxis.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Die Praxis</h2>
+  <div class="rooms"><img src="img/praxis-empfang-theke.jpg" alt="Empfang"><img src="img/praxis-kaffee.jpg" alt="Kaffee-Ecke"><img src="img/liege-tuecher.jpg" alt="Liege mit Tüchern"></div>
+</div></section>
+
+<footer class="samt"><div class="wrap">
+  <p>Anatomicus Medizinische Massage GmbH<br>Europa-Strasse 3, 8152 Glattbrugg</p>
+  <a class="btn" href="#">Termin online buchen</a>
+</div></footer>
+</body>
+</html>

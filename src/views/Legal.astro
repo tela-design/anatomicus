@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import { content, type Lang } from '../i18n';
+
+interface Props { lang: Lang; page: 'impressum' | 'agb' | 'privacy' }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const { impressum: i, agb } = content[lang];
+---
+<section class="section container-page prose-page !pt-6 lg:!pt-8">
+  {page === 'impressum' && (<>
+    <h1 class="h1 mb-4">{t.impressum}</h1>
+    <h2>{i.responsible}</h2>
+    <p>{site.legalName}<br />{site.address.street}<br />CH-{site.address.zip} {site.address.city}</p>
+    <p>Albina Schiltknecht<br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+    <h2>{i.company}</h2>
+    <p>{i.legalForm}<br />{i.register} <a href="https://zh.chregister.ch/cr-portal/auszug/auszug.xhtml?uid=CHE-303.755.510" rel="noopener">CHE-303.755.510</a><br />{i.signatory} Albina Schiltknecht</p>
+    <h2>{i.disclaimerTitle}</h2>
+    {i.disclaimer.map((x) => <p>{x}</p>)}
+    <h2>{i.linksTitle}</h2>
+    <p>{i.links}</p>
+    <h2>{i.copyrightTitle}</h2>
+    <p>{i.copyright}</p>
+  </>)}
+  {page === 'agb' && (<>
+    <h1 class="h1 mb-4">{agb.title}</h1>
+    <ol class="list-decimal space-y-3 pl-5">{agb.points.map((x) => <li>{x}</li>)}</ol>
+  </>)}
+  {page === 'privacy' && (<>
+    <h1 class="h1 mb-4">{t.meta.privacy[0]}</h1>
+    {t.privacySections.map(([h, p]) => (<><h2>{h}</h2><p>{p}</p></>))}
+    <p class="text-sm text-muted">12/2026</p>
+  </>)}
+</section>

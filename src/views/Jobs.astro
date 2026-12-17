@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+import { content, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const j = content[Astro.props.lang].jobs;
+---
+<section class="section container-page prose-page !pt-6 lg:!pt-8">
+  <h1 class="h1 mb-4">{j.title}</h1>
+  <p class="text-muted">{j.location} · {j.start}</p>
+  {j.intro.map((x) => <p>{x}</p>)}
+  {j.lists.map((l) => (<><h2>{l.title}</h2><ul>{l.items.map((x) => <li>{x}</li>)}</ul></>))}
+  <h2>{j.valuesTitle}</h2>
+  {j.values.map((x) => <p>{x}</p>)}
+  <h2>{j.applyTitle}</h2>
+  {j.apply.map((x) => <p>{x}</p>)}
+  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+</section>

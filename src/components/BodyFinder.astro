@@ -1,0 +1,116 @@
+---
+// «Wo tut es weh?»: a figure built from slats. Without JS every complaint is listed.
+import { Image } from 'astro:assets';
+import { ui } from '../i18n/ui';
+import { content, path, painTherapies, shy, type Lang } from '../i18n';
+import { therapyImage } from '../i18n/images';
+import RevealText from './RevealText.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; tight?: boolean }
+const { lang, tight = false } = Astro.props;
+const t = ui[lang];
+const c = content[lang];
+const pains = Object.keys(painTherapies) as (keyof typeof painTherapies)[];
+const first = 'neckpain';
+
+// [x, y, width, height] of each region, clipped to the figure.
+const regions: Record<keyof typeof painTherapies, number[][]> = {
+  headache: [[50, 6, 60, 52]],
+  neckpain: [[58, 52, 44, 30]],
+  shoulderpain: [[22, 70, 42, 40], [96, 70, 42, 40]],
+  backpain: [[48, 80, 64, 126]],
+  abdominalpain: [[46, 142, 68, 66]],
+  kneepain: [[42, 278, 76, 40]],
+  calfpain: [[42, 316, 76, 54]],
+  footpain: [[38, 370, 84, 24]],
+};
+// One half of the outline, mirrored, gives a symmetrical figure.
+const half = 'M80 56H89V66C92 74 108 74 120 80C130 86 133 96 134 108L141 166C143 184 147 204 147 216C147 230 136 231 134 220L123 170L113 116C111 132 107 148 107 162C107 176 115 190 115 208C115 236 112 262 109 286C108 300 113 314 111 332L103 372C108 376 117 380 116 386Q115 391 108 391H92L91 372C93 350 87 320 90 296C88 268 84 240 81 214H80Z';
+---
+<section class:list={['section', tight && '!pt-8 lg:!pt-10']} aria-labelledby="pain-title" data-finder>
+  <div class="container-page">
+    <h2 id="pain-title" class="h2 max-w-3xl" data-reveal="words"><RevealText text={t.pain} /></h2>
+    <p class="mt-4 max-w-lg text-lead text-muted" data-reveal="rise">{t.painText}</p>
+
+    <div class="mt-8 grid gap-x-6 gap-y-6 lg:mt-12 lg:grid-cols-12" data-reveal="slats">
+      <div class="pain-buttons grid grid-cols-2 gap-x-2 self-start lg:col-span-4 lg:block">
+        {pains.map((key) => (
+          <button type="button" class="pain-button" data-pain={key} aria-pressed={key === first ? 'true' : 'false'} aria-controls={`pain-${key}`} hidden>{c.pains[key]}</button>
+        ))}
+      </div>
+
+      <div class="flex gap-4 lg:contents">
+        <svg class="body-figure h-56 w-[5.6rem] shrink-0 self-start lg:col-span-3 lg:h-[28rem] xl:h-[34rem] lg:w-full" viewBox="0 0 160 400" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="slat-full" width="6" height="400" patternUnits="userSpaceOnUse"><rect width="4.5" height="400" class="fill-samt" /></pattern>
+            <pattern id="slat-soft" width="6" height="400" patternUnits="userSpaceOnUse"><rect width="4.5" height="400" class="fill-soft" /></pattern>
+            <clipPath id="figure">
+              <ellipse cx="80" cy="32" rx="21" ry="25" />
+              <path d={half} />
+              <path d={half} transform="matrix(-1 0 0 1 160 0)" />
+            </clipPath>
+          </defs>
+          <g class="grow">
+            <rect width="160" height="400" fill="url(#slat-soft)" clip-path="url(#figure)" />
+          </g>
+          <g clip-path="url(#figure)">
+            {pains.map((key) => (
+              <g class:list={['body-region', key === first && 'is-on']} data-region={key}>
+                {regions[key].map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} fill="url(#slat-full)" />)}
+              </g>
+            ))}
+          </g>
+        </svg>
+
+      <div class="min-w-0 flex-1 lg:col-span-5" aria-live="polite">
+        {pains.map((key) => (
+          <div id={`pain-${key}`} class="pain-panel mb-8" data-panel-for={key}>
+            <h3 class="pain-name mb-3">{c.pains[key]}</h3>
+            <ul class="stagger index-list">
+              {painTherapies[key].map((id) => {
+                const s = c.therapies.find((x) => x.id === id)!;
+                return (
+                  <li>
+                    <a href={path(lang, 'therapies', id)} class="index-row flex items-center gap-4 py-4">
+                      <Image src={therapyImage[id]} alt="" width={144} height={108} widths={[144, 288]} sizes="72px" class="hidden h-[54px] w-[72px] shrink-0 object-cover sm:block" />
+                      <span class="min-w-0 flex-1">
+                        <span class="index-name block font-semibold">{shy(s.title)}</span>
+                        <span class="block text-sm text-muted">{s.summary}</span>
+                      </span>
+                      <Icon name="chevron" class="shrink-0 text-accent" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((finder) => {
+    const buttons = [...finder.querySelectorAll<HTMLButtonElement>('[data-pain]')];
+    const select = (key: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pain === key)));
+      finder.querySelectorAll<HTMLElement>('[data-panel-for]').forEach((p) => (p.hidden = p.dataset.panelFor !== key));
+      finder.querySelectorAll('[data-region]').forEach((r) => r.classList.toggle('is-on', r.getAttribute('data-region') === key));
+    };
+    buttons.forEach((b) => {
+      b.hidden = false;
+      b.addEventListener('click', () => select(b.dataset.pain!));
+      b.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') finder.querySelector(`[data-region="${b.dataset.pain}"]`)?.classList.add('is-hint');
+      });
+      b.addEventListener('pointerleave', () => finder.querySelectorAll('.is-hint').forEach((r) => r.classList.remove('is-hint')));
+    });
+    finder.querySelectorAll('[data-region]').forEach((r) =>
+      r.addEventListener('click', () => select(r.getAttribute('data-region')!)));
+    finder.classList.add('is-interactive');
+    select('neckpain');
+  });
+</script>

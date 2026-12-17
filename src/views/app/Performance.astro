@@ -1,0 +1,37 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Table from '../../components/app/Table.astro';
+const months = [['J', 'h-20'], ['F', 'h-22'], ['M', 'h-28'], ['A', 'h-24'], ['M', 'h-26'], ['J', 'h-22'], ['J', 'h-16'], ['A', 'h-18'], ['S', 'h-28'], ['O', 'h-32'], ['N', 'h-30'], ['D', 'h-20']];
+const head = ['Therapeutin / Monat', 'Therapie-Dauer', 'Buchungs-Zeit', 'Listen-Preis', 'Bezahlt', 'Karten', 'Kunden'];
+const rows = [
+  ['Albina', '610 h', '655 h', "93'100", "88'700", "47'300", '184'],
+  ['Therapeutin 2', '232 h', '255 h', "35'300", "33'250", "16'900", '71'],
+];
+const monthly = [['Dezember 2026', '41 h', '44 h', "6'200", "5'700", "3'100", '38'], ['November 2026', '56 h', '61 h', "8'500", "8'500", "4'400", '46']];
+const notes = [['Therapie-Dauer', 'Reine Behandlungszeit'], ['Buchungs-Zeit', 'Behandlung inklusive Vor- und Nachbereitung'], ['Listen-Preis', 'Preis in CHF ohne Rabatte'], ['Bezahlt', 'Erfasste Zahlungen in CHF']];
+---
+<AppPage title="Leistungsbericht" intro="Die letzten 12 Monate (Beispielzahlen)">
+  <div class="[&_th:not(:first-child)]:text-right!">
+  <section class="panel mb-5">
+    <h2 class="h-app mb-4">Therapie-Dauer pro Monat</h2>
+    <div class="grid grid-cols-12 items-end gap-[2px]" aria-hidden="true">
+      {months.map(([m, h]) => <div class="text-center"><div class:list={['bg-samt', h]}></div><p class="mt-1 text-xs text-muted">{m}</p></div>)}
+    </div>
+  </section>
+
+  <Table head={head} label="Leistung je Therapeutin">
+    {rows.map((r) => <tr class="font-semibold">{r.map((c, i) => <td class:list={[i > 0 && 'num text-right']}>{c}</td>)}</tr>)}
+    <tr class="font-semibold"><td>Total</td>{['842 h', '910 h', "128'400", "121'950", "64'200", '255'].map((c) => <td class="num text-right">{c}</td>)}</tr>
+  </Table>
+
+  <details class="mt-4">
+    <summary class="min-h-11 cursor-pointer font-semibold">Albina nach Monaten</summary>
+    <Table head={head} label="Albina nach Monaten">
+      {monthly.map((r) => <tr>{r.map((c, i) => <td class:list={[i > 0 && 'num text-right']}>{c}</td>)}</tr>)}
+    </Table>
+  </details>
+
+  </div>
+
+  <dl class="mt-8 grid gap-x-8 gap-y-2 text-sm text-muted sm:grid-cols-2">{notes.map(([k, v]) => <div><dt class="inline font-semibold text-fg">{k}: </dt><dd class="inline">{v}</dd></div>)}</dl>
+</AppPage>

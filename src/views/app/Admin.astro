@@ -1,0 +1,72 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import BookingRow from '../../components/app/BookingRow.astro';
+import DayStrip from '../../components/app/DayStrip.astro';
+import StaffDialogs from '../../components/app/StaffDialogs.astro';
+import Status from '../../components/app/Status.astro';
+import Icon from '../../components/Icon.astro';
+import { appointments } from '../../data/demo';
+const today = appointments.filter((a) => a.day.includes('16.12.'));
+const strip = today.map((a) => ({ from: a.from, to: a.to, name: a.who.split(' ').map((w) => w[0]).join('') }));
+const todos = [['urgent', 'Dringend', 'Marco Probe', '03.12.', 140], ['open', 'Bald', 'Jonas Beispiel', '10.12.', 215], ['open', 'Offen', 'Lea Vorlage', '15.12.', 75]] as const;
+const week = [['Mo', 3], ['Di', 4], ['Mi', 2], ['Do', 2], ['Fr', 1], ['Sa', 0]] as const;
+const sample = [{ from: '10:00', to: '11:00' }, { from: '13:30', to: '15:00' }, { from: '16:00', to: '17:00' }, { from: '18:00', to: '19:00' }];
+---
+<AppPage title="Heute" intro="Mittwoch, 16. Dezember 2026">
+  <div class="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <section class="panel order-2 lg:order-none lg:col-span-2" aria-label="Tagesleiste">
+      <p class="mb-2 flex flex-wrap justify-between gap-2 text-sm"><span class="font-semibold">Tagesleiste</span><span class="text-muted">Jetzt 12:10 · 09:30–19:30</span></p>
+      <DayStrip bookings={strip} now="12:10" names hours />
+    </section>
+
+    <section class="on-samt order-1 rounded-md p-6 lg:order-none" aria-label="Als Nächstes">
+      <p class="text-sm text-gold">Als Nächstes</p>
+      <p class="num mt-1 text-[2rem] leading-tight">14:30–15:55</p>
+      <h2 class="text-[1.375rem]">Jonas Beispiel (47)</h2>
+      <p>Triggerpunkttherapie · 85 Min · CHF 215</p>
+      <ul class="mt-4 space-y-1">
+        <li class="flex gap-2"><Icon name="alert" class="mt-1 shrink-0 text-gold" />Verspannung im Nacken (Beispiel)</li>
+        <li class="flex gap-2"><Icon name="alert" class="mt-1 shrink-0 text-gold" />Allergie: Nüsse (Beispiel)</li>
+      </ul>
+      <p class="mt-3 text-sm">Letzter Termin 12.11.2026 · Sportmassage, 85 Min</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <a href="/journal" class="btn btn-gold">Journal öffnen</a>
+        <a href="/drawingBoard" class="btn btn-outline-light btn-sm !min-h-11">Zeichnung</a>
+        <button type="button" class="btn btn-outline-light btn-sm !min-h-11" data-open="files">Dateien (2)</button>
+      </div>
+    </section>
+
+    <div class="order-4 space-y-5 lg:order-none lg:row-span-2">
+      <section class="panel !p-0">
+        <h2 class="h-app px-4 pt-4">Zu erledigen ({todos.length})</h2>
+        <ul class="rows mt-2">
+          {todos.map(([kind, label, who, date, chf]) => (
+            <li class="row" data-ctx={`who=${who}|chf=${chf}`}>
+              <p class="flex-1"><Status kind={kind}>{label}</Status><br /><span class="font-semibold">{who}</span> <span class="text-sm text-muted">{date} · CHF {chf}</span></p>
+              <button type="button" class="btn btn-secondary btn-sm" data-open="pay">Erfassen</button>
+            </li>
+          ))}
+        </ul>
+        <p class="border-t border-border px-4"><a href="/todo" class="inline-flex min-h-11 items-center text-accent underline">Alle Aufgaben</a></p>
+      </section>
+      <section class="panel">
+        <h2 class="h-app mb-3">Diese Woche</h2>
+        <ul class="space-y-2">
+          {week.map(([d, n]) => (
+            <li class="grid grid-cols-[2rem_1fr_1.5rem] items-center gap-2 text-sm">
+              <span class="font-semibold">{d}</span>
+              <DayStrip bookings={sample.slice(0, n)} size="xs" />
+              <span class="num text-right">{n}<span class="sr-only"> Termine</span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel order-3 !p-0 lg:order-none">
+      <h2 class="h-app px-4 pt-4">Termine heute ({today.length})</h2>
+      <ul class="rows mt-2">{today.map((a) => <BookingRow a={a} />)}</ul>
+    </section>
+  </div>
+  <StaffDialogs />
+</AppPage>

@@ -1,0 +1,14 @@
+---
+// The patient's green appointment card. Values with data-out follow the choices.
+import logo from '../../assets/logo-mark.svg';
+interface Props { title?: string }
+const { title = 'Ihr Termin' } = Astro.props;
+---
+<div class="on-samt overflow-hidden rounded-md">
+  <slot name="photo" />
+  <div class="p-4 lg:p-6">
+    <p class="mb-4 hidden items-center gap-2 lg:flex"><img src={logo.src} alt="" width="32" height="32" class="h-8 w-8 object-contain" /><span class="wordmark text-xs text-gold">Anatomicus</span></p>
+    <h2 class="mb-3 text-2xl">{title}</h2>
+    <slot />
+  </div>
+</div>

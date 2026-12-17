@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import { content, bookUrl, type Lang } from '../i18n';
+import RevealText from '../components/RevealText.astro';
+import TherapyCards from '../components/TherapyCards.astro';
+import Map from '../components/Map.astro';
+import Icon from '../components/Icon.astro';
+import entrance from '../assets/photos/eingang-europa-strasse-3.jpg';
+import station from '../assets/photos/bahnhof-glattbrugg.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = content[lang];
+const rows = [
+  { icon: 'phone', label: t.phone, value: site.phone, href: `tel:${site.phoneHref}` },
+  { icon: 'message', label: 'WhatsApp', value: '076 625 45 55', href: 'https://wa.me/41766254555' },
+  { icon: 'mail', label: t.email, value: site.email, href: `mailto:${site.email}` },
+] as const;
+---
+<section class="page-head section !pt-4 lg:!pt-6">
+  <div class="container-page">
+    <h1 class="text-h1"><RevealText text={t.contact} /></h1>
+    <div class="mt-5 grid gap-10 lg:grid-cols-12 lg:gap-6">
+      <ul class="stagger index-list lg:col-span-7">
+        {rows.map((r) => (
+          <li data-reveal="rise">
+            <a href={r.href} class="index-row flex items-center gap-4 py-6" rel="noopener">
+              <Icon name={r.icon} size={24} class="shrink-0 text-accent" />
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm text-muted">{r.label}</span>
+                <span class="index-name block font-display text-[1.25rem] [overflow-wrap:anywhere] sm:text-index">{r.value.includes('@') ? <>{r.value.split('@')[0]}@<wbr />{r.value.split('@')[1]}</> : r.value}</span>
+              </span>
+              <Icon name="chevron" size={24} class="index-arrow shrink-0 text-accent" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="lg:col-span-4 lg:col-start-9">
+        <address class="text-lg not-italic">{site.legalName}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</address>
+        <p class="mt-4 max-w-prose text-muted">{t.area}</p>
+        <h2 class="mt-8 text-h3">{t.hours}</h2>
+        <p class="mt-2">{t.days} <time>09:30</time>–<time>19:30</time></p>
+        <a href={bookUrl(lang)} class="btn btn-primary book mt-8">{t.book}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-surface">
+  <div class="container-page">
+    <h2 class="h2 mb-12" data-reveal="words"><RevealText text={t.visit} /></h2>
+    <ol class="grid gap-8 sm:grid-cols-2 lg:gap-6">
+      {[[station, t.alt.station, c.parkingTransit], [entrance, t.alt.entrance, c.parkingCar]].map(([img, alt, text], i) => (
+        <li>
+          <p class="num mb-3 text-index">{i + 1}</p>
+          <div data-reveal="louvre">
+            <Image src={img as ImageMetadata} alt={alt as string} width={1000} height={750} widths={[480, 800, 1000, 1400]} sizes="(min-width: 640px) 48vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+          </div>
+          <p class="mt-4" data-reveal="rise">{text as string}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-page" data-reveal="rise"><Map lang={lang} /></div>
+</section>
+
+<section class="section bg-surface">
+  <div class="container-page">
+    <h2 class="h2 mb-12" data-reveal="words"><RevealText text={t.therapies} /></h2>
+    <TherapyCards lang={lang} ids={[1, 2, 5]} />
+  </div>
+</section>

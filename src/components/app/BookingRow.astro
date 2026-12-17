@@ -1,0 +1,29 @@
+---
+// One appointment as a row with exactly one primary action and a «⋯» menu.
+import Icon from '../Icon.astro';
+import RowMenu from './RowMenu.astro';
+import Status from './Status.astro';
+import type { appointments } from '../../data/demo';
+interface Props { a: (typeof appointments)[number] }
+const { a } = Astro.props;
+const cancelled = a.status === 'Storniert';
+const unpaid = a.status === 'Zahlung offen';
+---
+<li class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 px-4 py-3 md:flex" data-ctx={`who=${a.who}|chf=${a.chf}|when=${a.day.slice(4)}, ${a.from}|what=${a.min} Min · ${a.therapy}`}>
+  <p class:list={['num whitespace-nowrap text-lg md:w-28', cancelled && 'line-through']}>{a.from}–{a.to}</p>
+  <p class="justify-self-end md:order-3 md:w-32">{a.status === 'Bezahlt' && <Status kind="good">Bezahlt</Status>}{unpaid && <Status kind="open">Zahlung offen</Status>}{cancelled && <Status kind="cancelled">Storniert</Status>}</p>
+  <p class="col-span-2 min-w-0 md:order-2 md:flex-1"><a href="/journal" class="font-semibold hover:underline">{a.who}</a><br /><span class="text-sm text-muted">{a.therapy} · <span class="whitespace-nowrap">{a.min} Min</span> · <span class="whitespace-nowrap">CHF {a.chf}</span></span></p>
+  <div class="col-span-2 flex items-center justify-end gap-2 md:order-4">
+    {unpaid
+      ? <button type="button" class="btn btn-primary btn-sm" data-open="pay">Zahlung erfassen</button>
+      : <a href="/journal" class="btn btn-secondary btn-sm">Journal</a>}
+    <RowMenu>
+      <p class="px-4 py-1 text-xs text-muted">Gebucht vor 6 Tagen</p>
+      <button type="button" class="menu-item" data-open="pay"><Icon name="banknote" size={18} />Bezahlung</button>
+      <button type="button" class="menu-item" data-open="move"><Icon name="calendar" size={18} />Verschieben</button>
+      <button type="button" class="menu-item" data-open="files"><Icon name="clip" size={18} />Dateien (2)</button>
+      <a href="/drawingBoard" class="menu-item"><Icon name="pen" size={18} />Zeichnung</a>
+      <button type="button" class="menu-item border-t border-border text-error" data-open="cancel"><Icon name="close" size={18} />Stornieren</button>
+    </RowMenu>
+  </div>
+</li>

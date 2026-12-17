@@ -1,0 +1,13 @@
+---
+import { site } from '../../data/site';
+---
+<footer class="mt-auto bg-surface py-6 text-sm text-muted">
+  <p class="container-page flex flex-wrap gap-x-3 gap-y-1">
+    <span>{site.name} · {site.address.street}, {site.address.zip} {site.address.city}</span>
+    <a href={`tel:${site.phoneHref}`} class="underline">{site.phone}</a>
+    <a href="https://wa.me/41766254555" class="underline" rel="noopener">WhatsApp 076 625 45 55</a>
+    <a href="/impressum" class="underline">Impressum</a>
+    <a href="/datenschutz" class="underline">Datenschutz</a>
+    <a href="/agb" class="underline">AGB</a>
+  </p>
+</footer>

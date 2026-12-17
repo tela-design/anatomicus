@@ -1,0 +1,38 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Choices from '../../components/app/Choices.astro';
+import VoucherCard from '../../components/app/VoucherCard.astro';
+const amounts = [['CHF 75 · 25 Min', '75'], ['CHF 140 · 55 Min', '140'], ['CHF 215 · 85 Min', '215']];
+const occasions = ['Geburtstag', 'Weihnachten', 'Geschenk'];
+---
+<AppPage title="Gutschein schenken" intro="Schenken Sie Ihren Liebsten eine Behandlung." kind="patient" width="md">
+  <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+    <div class="lg:order-2 lg:sticky lg:top-24"><VoucherCard to="…" from="…" /></div>
+    <form class="max-w-xl space-y-6 lg:order-1" data-say="Entwurf: Anfrage würde gesendet.">
+      <label class="field" data-for="admin">Käufer suchen<input type="search" placeholder="Name oder E-Mail" /></label>
+      <div role="group" aria-label="Wert">
+        <p class="mb-1.5 text-[0.9375rem] font-semibold">Wert</p>
+        <div class="flex flex-wrap gap-2" data-choices>
+          {amounts.map(([l, v], i) => <button type="button" class="choice" data-choice data-fill={`value:${v}`} aria-pressed={i === 1 ? 'true' : 'false'}>{l}</button>)}
+          <button type="button" class="choice" data-choice data-toggle="other" aria-pressed="false">Anderer Betrag</button>
+        </div>
+        <label class="field mt-3 max-w-40" id="other" hidden>Betrag in CHF<input type="number" min="1" data-bind="value" /></label>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="field">Von (Name)<input data-bind="from" /></label>
+        <label class="field">Für (Name)<input data-bind="to" /></label>
+      </div>
+      <div role="group" aria-label="Sujet">
+        <p class="mb-1.5 text-[0.9375rem] font-semibold">Sujet</p>
+        <div class="flex flex-wrap gap-2" data-choices>
+          {occasions.map((o) => <button type="button" class="choice" data-choice data-fill={`occasion:${o}`} aria-pressed={o === 'Weihnachten' ? 'true' : 'false'}>{o}</button>)}
+        </div>
+      </div>
+      <Choices label="Bezahlung" vertical items={['Persönlich vor Ort', 'Rechnung (im Voraus)', 'Telefonische Vereinbarung']} />
+      <Choices label="Versand" vertical items={['Käufer E-Mail', 'Empfänger E-Mail', 'Käufer Post', 'Empfänger Post']} />
+      <p class="text-sm text-muted">Vor Ort: Twint, Mastercard, Google Pay, Apple Pay. Fragen: 044 593 73 37 oder WhatsApp 076 625 45 55.</p>
+      <p data-for="visitor" class="text-sm">Im nächsten Schritt melden Sie sich an.</p>
+      <button class="btn btn-primary w-full sm:w-auto">Gutschein anfragen</button>
+    </form>
+  </div>
+</AppPage>

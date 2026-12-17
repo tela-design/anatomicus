@@ -1,0 +1,11 @@
+---
+// Row (or column) of toggle buttons. `multi` allows several.
+interface Props { label: string; items: string[]; multi?: boolean; active?: number; hideLabel?: boolean; vertical?: boolean }
+const { label, items, multi, active = 0, hideLabel, vertical } = Astro.props;
+---
+<div role="group" aria-label={label}>
+  {!hideLabel && <p class="mb-1.5 text-[0.9375rem] font-semibold">{label}</p>}
+  <div class:list={['flex gap-2', vertical ? 'flex-col items-stretch' : 'flex-wrap']} data-choices data-multi={multi ? '' : undefined}>
+    {items.map((x, i) => <button type="button" class:list={['choice', vertical && '!justify-start']} data-choice aria-pressed={i === active ? 'true' : 'false'}>{x}</button>)}
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{
+  "model": "sonnet",
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Bash(git push --force:*)",
+      "Bash(netlify deploy --prod:*)",
+      "Bash(wrangler pages deploy:*)"
+    ]
+  }
+}

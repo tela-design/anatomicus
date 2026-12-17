@@ -1,0 +1,30 @@
+---
+// Staff navigation: sidebar on desktop, top and bottom bar below.
+import Icon from '../Icon.astro';
+import SideNav from './SideNav.astro';
+import logo from '../../assets/logo-mark.svg';
+interface Props { current: string }
+const { current } = Astro.props;
+const tabs = [['/admin', 'Heute', 'sun'], ['/bookingList', 'Buchungen', 'calendar'], ['/clientList', 'Kunden', 'users'], ['/todo', 'Aufgaben', 'list']] as const;
+---
+<div data-for="admin" class="hidden lg:block"><div class="sticky top-0 h-[calc(100dvh-2.5rem)]"><SideNav current={current} /></div></div>
+
+<div data-for="admin" class="on-samt sticky top-0 z-30 flex h-14 items-center justify-between gap-3 px-4 lg:hidden">
+  <a href="/admin" class="flex items-center gap-2"><img src={logo.src} alt="" width="28" height="28" class="h-7 w-7 object-contain" /><span class="wordmark text-sm">Team</span></a>
+  <div class="flex items-center gap-1">
+    <a href="/bookoptions" class="grid h-11 w-11 place-items-center rounded-full bg-gold text-samt" aria-label="Neue Buchung"><Icon name="plus" size={22} /></a>
+    <button type="button" data-open="staff-menu" class="grid h-11 w-11 cursor-pointer place-items-center" aria-label="Menü"><Icon name="menu" size={24} /></button>
+  </div>
+</div>
+
+<nav data-for="admin" aria-label="Schnellzugriff" class="fixed inset-x-0 bottom-0 z-30 grid h-16 grid-cols-5 border-t border-border bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden">
+  {tabs.map(([href, label, icon]) => (
+    <a href={href} aria-current={href === current ? 'page' : undefined} class="tabbar-item"><Icon name={icon} size={22} />{label}</a>
+  ))}
+  <button type="button" data-open="staff-menu" class="tabbar-item"><Icon name="ellipsis" size={22} />Mehr</button>
+</nav>
+
+<dialog id="staff-menu" class="nav-drawer" aria-label="Menü">
+  <button type="button" data-close class="absolute right-2 top-2 grid h-11 w-11 cursor-pointer place-items-center text-accent-fg" aria-label="Schliessen"><Icon name="close" size={22} /></button>
+  <SideNav current={current} />
+</dialog>

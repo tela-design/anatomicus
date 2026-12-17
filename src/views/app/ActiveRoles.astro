@@ -1,0 +1,15 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Choices from '../../components/app/Choices.astro';
+---
+<AppPage title="Aktive Rolle" intro="Wählen Sie, mit welchen Rechten Sie arbeiten." width="sm">
+  <div class="panel max-w-sm">
+    <Choices label="Rolle" hideLabel vertical active={6} items={['Kunde', 'Planer', 'Therapeut', 'Buchhalter', 'Teamleiter', 'Geschäftsführer', 'Administrator']} />
+  </div>
+  <h2 class="h-app mb-2 mt-8">System (nur Administrator)</h2>
+  <div class="panel space-y-3">
+    <p class="flex flex-wrap items-center gap-2"><span class="w-48">Scheduler Test</span><button type="button" class="btn btn-secondary btn-sm" data-demo>Ausführen</button></p>
+    <p class="flex flex-wrap items-center gap-2"><span class="w-48">Test-E-Mail</span>{['DE', 'EN', 'RU', 'FR', 'IT', 'ES'].map((l) => <button type="button" class="btn btn-secondary btn-sm" data-demo>{l}</button>)}</p>
+    <p class="flex flex-wrap items-center gap-2"><span class="w-48">Datenbankaktualisierung</span><button type="button" class="btn btn-secondary btn-sm" data-demo>Schritt 1</button></p>
+  </div>
+</AppPage>

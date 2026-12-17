@@ -1,0 +1,7 @@
+---
+// Words in their own masks, so a heading can rise word by word. Split at build time,
+// which keeps the text readable and works in all six languages.
+interface Props { text: string }
+const words = Astro.props.text.split(' ');
+---
+{words.map((w, i) => (<><span class="rw"><span class="rw-i">{w}</span></span>{i < words.length - 1 ? ' ' : ''}</>))}

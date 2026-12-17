@@ -1,0 +1,59 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import Calendar from '../../components/app/Calendar.astro';
+import Modal from '../../components/app/Modal.astro';
+import RowMenu from '../../components/app/RowMenu.astro';
+import Tabs from '../../components/app/Tabs.astro';
+import Icon from '../../components/Icon.astro';
+const sets = [
+  ['next', [['24.12.2026', 'Ferien', 'Ganzer Tag', 'Generell', 'Weihnachten'], ['31.12.2026', 'Feiertag', '12:00–19:30', 'Generell', ''], ['08.01.2027', 'Flexible Pause', '12:00–13:00', 'Albina', '']]],
+  ['past', [['02.11.2026', 'Krankheit', 'Ganzer Tag', 'Therapeutin 2', '']]],
+] as const;
+---
+<AppPage title="Abwesenheiten">
+  <button slot="actions" type="button" class="btn btn-primary btn-sm" data-open="absence"><Icon name="plus" size={18} />Abwesenheit eintragen</button>
+
+  <form class="panel mb-5 flex flex-wrap items-center gap-3" data-say="Entwurf: Online-Buchung würde gesperrt.">
+    <h2 class="h-app w-full">Online-Buchung kurz sperren</h2>
+    <p class="flex flex-wrap items-center gap-2">Die nächsten
+      <span class="flex items-center gap-1">
+        <button type="button" class="icon-btn" data-step="-1" aria-label="Eine Stunde weniger"><Icon name="minus" size={16} /></button>
+        <input type="number" min="0" value="3" aria-label="Stunden" class="h-11 w-16 rounded-sm border border-input text-center" />
+        <button type="button" class="icon-btn" data-step="1" aria-label="Eine Stunde mehr"><Icon name="plus" size={16} /></button>
+      </span>
+      Stunden keine Online-Buchung</p>
+    <button class="btn btn-secondary btn-sm ml-auto">Sperren</button>
+  </form>
+
+  <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]">
+    <Tabs tabs={[['next', 'Künftig (3)'], ['past', 'Vergangen (1)']]}>
+      {sets.map(([id, rows], i) => (
+        <ul data-panel={id} hidden={i > 0} class="rows panel !p-0">
+          {rows.map(([date, type, time, who, note]) => (
+            <li class="row">
+              <p class="num w-28 text-lg">{date}</p>
+              <p class="flex-1"><span class="font-semibold">{type}</span> · {time}<br /><span class="text-sm text-muted">{who}{note && ` · ${note}`}</span></p>
+              <RowMenu><button type="button" class="menu-item text-error" data-demo="Entwurf: würde gelöscht."><Icon name="close" size={18} />Löschen</button></RowMenu>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </Tabs>
+    <Calendar marked={[24, 31]} />
+  </div>
+
+  <Modal id="absence" title="Abwesenheit eintragen">
+    <form class="space-y-3" data-say="Entwurf: Abwesenheit würde eingetragen.">
+      <div class="grid grid-cols-2 gap-3">
+        <label class="field">Datum<input type="date" value="2026-12-24" /></label>
+        <label class="field">Typ<select><option>Feiertag</option><option>Krankheit</option><option>Ferien</option><option>Unfall</option><option>Flexible Pause</option></select></label>
+        <label class="field" data-group="times">Von<input type="time" step="1800" /></label>
+        <label class="field" data-group="times">Bis<input type="time" step="1800" /></label>
+      </div>
+      <label class="check"><input type="checkbox" data-hides="times" />Ganzer Tag</label>
+      <label class="field">Therapeutin<select><option>Generell</option><option>Albina</option><option>Therapeutin 2</option></select></label>
+      <label class="field">Ihre Bemerkung<input /></label>
+      <button class="btn btn-primary w-full">Hinzufügen</button>
+    </form>
+  </Modal>
+</AppPage>

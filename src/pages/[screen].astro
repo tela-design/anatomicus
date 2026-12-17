@@ -1,0 +1,19 @@
+---
+// Design preview of the booking, account and staff screens (see site.prototype).
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { screens, type Screen } from '../data/appNav';
+
+export const getStaticPaths = (() =>
+  site.prototype ? Object.keys(screens).map((screen) => ({ params: { screen } })) : []) satisfies GetStaticPaths;
+
+const views = import.meta.glob<{ default: any }>('../views/app/*.astro', { eager: true });
+const screen = Astro.params.screen as Screen;
+const { title, need } = screens[screen];
+const file = screen.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
+const View = views[`../views/app/${file}.astro`].default;
+---
+<Base lang="de" title={title} description={`Entwurf der Seite «${title}» von Anatomicus, ohne Daten und ohne Funktion.`} noindex need={need} appPath={`/${screen}`}>
+  <View />
+</Base>

@@ -1,0 +1,293 @@
+{
+  "therapies": [
+    {
+      "id": 1,
+      "title": "Masaje clásico",
+      "summary": "Masaje para la relajación y tratamiento muscular.",
+      "body": "El masaje clásico influye en la piel, tejidos y músculos, fomenta la circulación sanguínea, alivia tensiones y ayuda con problemas del aparato locomotor. Se utiliza para prevenir y tratar dolores de espalda, calambres musculares y para la relajación general."
+    },
+    {
+      "id": 2,
+      "title": "Masaje deportivo",
+      "summary": "Recuperación para deportistas.",
+      "body": "El masaje deportivo está especialmente adaptado a las necesidades de los deportistas. Fomenta la recuperación tras la actividad física, mejora la circulación, alivia tensiones musculares y ayuda a prevenir lesiones. Recomendado para personas activas y deportistas después del entrenamiento."
+    },
+    {
+      "id": 3,
+      "title": "Drenaje linfático manual",
+      "summary": "Fomenta el flujo linfático y reduce la hinchazón.",
+      "body": "El drenaje linfático manual mejora el flujo linfático, reduce la hinchazón y fortalece el sistema inmunológico. Es especialmente eficaz en casos de linfedema, hinchazón postoperatoria y apoya la desintoxicación."
+    },
+    {
+      "id": 4,
+      "title": "Masaje de reflexología podal",
+      "summary": "Tratamiento a través de zonas reflejas en los pies.",
+      "body": "La terapia de reflexología podal activa las capacidades de autocuración del cuerpo mediante puntos de presión específicos en los pies. Ayuda a aliviar molestias físicas y emocionales y promueve el bienestar general."
+    },
+    {
+      "id": 5,
+      "title": "Terapia para el dolor de cabeza",
+      "summary": "Alivio para dolores de cabeza y migrañas.",
+      "body": "La terapia para el dolor de cabeza se enfoca en aliviar tensiones en la cabeza y el cuello. Mediante técnicas de masaje, acupresión y ejercicios de relajación, mejora la circulación y reduce el estrés. Recomendado para dolores de cabeza crónicos y migrañas."
+    },
+    {
+      "id": 6,
+      "title": "Masaje del tejido conectivo",
+      "summary": "Regulación del sistema nervioso a través del tejido.",
+      "body": "El masaje del tejido conectivo mejora la regulación nerviosa e influye en los órganos internos mediante el tratamiento de la piel y los tejidos profundos. Alivia adherencias en el tejido y mejora la movilidad, adecuado para pacientes con enfermedades neurológicas, ortopédicas e internas."
+    },
+    {
+      "id": 7,
+      "title": "Terapia antiestrés",
+      "summary": "Reducción del estrés y relajación.",
+      "body": "La terapia antiestrés combina diversas técnicas de relajación, ejercicios de respiración y técnicas de masaje para reducir el estrés. Mejora el bienestar emocional y fortalece el sistema inmunológico. Recomendado para la prevención del estrés y en casos de agotamiento."
+    },
+    {
+      "id": 8,
+      "title": "Masaje durante el embarazo",
+      "summary": "Alivio para futuras madres.",
+      "body": "El masaje durante el embarazo alivia dolores de espalda, hinchazón en las piernas y tensiones musculares en mujeres embarazadas. Promueve la relajación, mejora la circulación y prepara el cuerpo para el parto. Recomendado durante todo el embarazo."
+    },
+    {
+      "id": 9,
+      "title": "Electroterapia",
+      "summary": "Alivio del dolor mediante impulsos eléctricos.",
+      "body": "La electroterapia con dispositivos TENS envía impulsos eléctricos a las terminaciones nerviosas y bloquea las señales de dolor. Ayuda a aliviar dolores agudos y crónicos, relaja los músculos y mejora el bienestar general."
+    },
+    {
+      "id": 10,
+      "title": "Terapia de fascia",
+      "summary": "Tratamiento de la fascia para mejorar la movilidad.",
+      "body": "La terapia de fascia se enfoca en aliviar adherencias y tensiones en el tejido conectivo. Mejora la elasticidad, alivia el dolor y promueve la movilidad del aparato locomotor."
+    },
+    {
+      "id": 11,
+      "title": "Terapia de ventosas",
+      "summary": "Desintoxicación y mejora de la circulación.",
+      "body": "La terapia de ventosas mejora la microcirculación, alivia tensiones musculares, estimula el flujo linfático y promueve la desintoxicación. Ayuda a aliviar el dolor y acelera la regeneración de los tejidos, apoyando el sistema inmunológico."
+    },
+    {
+      "id": 12,
+      "title": "Kinesioterapia",
+      "summary": "Apoyo a músculos y articulaciones con cintas kinesiológicas.",
+      "body": "La kinesioterapia apoya músculos y articulaciones sin restringir la libertad de movimiento. Mejora la microcirculación, reduce la hinchazón y apoya la curación tras lesiones y tensiones musculares."
+    },
+    {
+      "id": 13,
+      "title": "Terapia de puntos gatillo",
+      "summary": "Alivio del dolor mediante puntos gatillo.",
+      "body": "La terapia de puntos gatillo desactiva puntos de dolor en los músculos y tejidos conectivos. Restaura la función normal de músculos y articulaciones, mejora la circulación y reduce dolores crónicos."
+    }
+  ],
+  "pains": {
+    "neckpain": "Dolor de cuello",
+    "backpain": "Dolor de espalda",
+    "headache": "Dolor de cabeza",
+    "shoulderpain": "Dolor en los hombros",
+    "abdominalpain": "Dolor abdominal",
+    "kneepain": "Dolor en las rodillas",
+    "calfpain": "Dolor en las pantorrillas",
+    "footpain": "Dolor en los pies"
+  },
+  "slogans": [
+    "Duración de terapia recomendada",
+    "Más reservado"
+  ],
+  "parkingTransit": "Transporte público: Estamos justo al lado de la estación de Glattbrugg, a 1 minuto a pie. Desde BH Opfikon, 10 minutos.",
+  "parkingCar": "Coche: Para nuestros clientes, hay un estacionamiento directamente al lado de la entrada, que puedes usar durante el tratamiento.",
+  "about": {
+    "title": "¡Hola, soy Albina!",
+    "subtitle": "Masajista médica profesional y diplomada",
+    "text": "Durante más de 12 años de intensa formación práctica y teórica en Suiza he adquirido amplios conocimientos y experiencia en numerosos ámbitos del masaje médico y de bienestar. Mi fascinación por los procesos del cuerpo humano que el masaje puede activar me ha motivado a ampliar continuamente mis conocimientos. Desde la primavera de 2024 dirijo mi propia consulta, donde ofrezco masajes médicos profesionales. Este nuevo reto me resulta especialmente apasionante y enriquecedor.",
+    "languagesTitle": "Idiomas",
+    "languages": "Hablo alemán, ruso con fluidez y entiendo bien el suizo-alemán.",
+    "careerTitle": "Mi trayectoria",
+    "career": [
+      {
+        "title": "Carrera Profesional",
+        "date": "03.2024 - hoy",
+        "items": [
+          "Fundadora y Directora General de su propia práctica (S.L.)",
+          "Responsable de atención al cliente, organización y gestión",
+          "Realización de masajes médicos y terapéuticos"
+        ]
+      },
+      {
+        "title": "Carrera Profesional",
+        "date": "01.2021 - 03.2024",
+        "items": [
+          "Gerente de clínica en un centro de masajes",
+          "Responsable de masajes introductorios, organización de reuniones de equipo y formaciones",
+          "Garantizar el orden y los procesos en la clínica y realizar masajes médicos y terapéuticos"
+        ]
+      },
+      {
+        "title": "Carrera Profesional",
+        "date": "07.2020 - 01.2021",
+        "items": [
+          "RehaClinic Bad Zurzach",
+          "Practicante de Masajista Médico"
+        ]
+      },
+      {
+        "title": "Formación / Formación Profesional",
+        "date": "05.2017 - 07.2020",
+        "items": [
+          "SPA Swiss Prävensana Akademie",
+          "Formación como Masajista Médico",
+          "Fisiología, Patología y Anatomía",
+          "Masaje clásico, reflexología podal, hidroterapia, masaje de tejido conectivo, drenaje linfático"
+        ]
+      },
+      {
+        "title": "Carrera Profesional",
+        "date": "12.2016 - 09.2019",
+        "items": [
+          "Panorama Resort & Spa Feusisberg",
+          "Masajista Profesional con EMR",
+          "Realización de cursos internos de masaje",
+          "Introducción y capacitación de nuevos empleados"
+        ]
+      },
+      {
+        "title": "Carrera Profesional",
+        "date": "11.2014 - 07.2016",
+        "items": [
+          "Asia-Spa, Zúrich",
+          "Masajista de Bienestar"
+        ]
+      },
+      {
+        "title": "Carrera Profesional",
+        "date": "04.2012 - 07.2013",
+        "items": [
+          "Casa de Retiro y Residencia de Ancianos Haus-Bächli, Teufen AR",
+          "Auxiliar de Enfermería, Guardia Nocturna, Ayuda de Cocina"
+        ]
+      },
+      {
+        "title": "Formación / Formación Profesional",
+        "date": "09.2013 - 05.2014",
+        "items": [
+          "Escuela de Masaje Bodycontact, Bad Zurzach",
+          "Masajista de Bienestar",
+          "Masajista de Salud"
+        ]
+      },
+      {
+        "title": "Formación / Formación Profesional",
+        "date": "10.2011 - 03.2012",
+        "items": [
+          "Auxiliar de Enfermería SRK",
+          "Bloques Teóricos",
+          "Prácticas en la Casa de Retiro y Residencia de Ancianos Haus-Bächli"
+        ]
+      }
+    ]
+  },
+  "agb": {
+    "title": "Condiciones Generales (CG)",
+    "points": [
+      "Debe cancelar su cita al menos 24 horas antes. De lo contrario, se le cobrará el monto total, esté presente o no.",
+      "El tiempo de la terapia incluye masaje, bienvenida y despedida.",
+      "El pago se realiza directamente después de la terapia. Si excepcionalmente emitimos una factura, a partir del tercer recordatorio cobraremos tarifas administrativas. En caso de cobranza, se facturará también todo el esfuerzo administrativo.",
+      "Si es posible, le proporcionaremos un comprobante para que pueda reclamar con su seguro complementario. Si tiene problemas con el reembolso, puede contactarnos. Sin embargo, no garantizamos el reembolso y no asumimos ninguna responsabilidad al respecto.",
+      "Usted confirma que la persona firmante asistirá a la terapia y que su estado de salud al momento de la terapia está representado fielmente. Si hay cambios relevantes, debe informarlo verbalmente.",
+      "Con su firma, usted confirma que la información proporcionada es correcta y completa según su leal saber y entender.",
+      "En caso de errores de traducción o interpretaciones diferentes, las condiciones generales en alemán serán las válidas."
+    ]
+  },
+  "refund": {
+    "title": "Reembolso de costos de tratamiento",
+    "text": "Como masajista médica con diploma federal, estoy certificada por EMR (Registro Médico de Experiencia) y cumplo con todos los criterios de calidad aplicables de EMR. Esto significa que puedo emitir un recibo de reembolso para que pueda solicitar un reembolso parcial o completo de los costos a su seguro de salud complementario. Si es necesario, consulte previamente los servicios de medicina complementaria de su aseguradora."
+  },
+  "impressum": {
+    "responsible": "Instancia Responsable",
+    "company": "La Empresa",
+    "legalForm": "Forma jurídica: GmbH",
+    "register": "Número de registro mercantil:",
+    "signatory": "Autorizado para firmar:",
+    "disclaimerTitle": "Exención de Responsabilidad",
+    "disclaimer": [
+      "El autor no asume ninguna responsabilidad por la exactitud, fiabilidad, actualidad, exactitud y completitud de la información. Se excluyen las reclamaciones por daños materiales o inmateriales derivados del acceso, uso o no uso de la información publicada, por el abuso de la conexión o por fallos técnicos.",
+      "Todas las ofertas son libres. El autor se reserva el derecho expreso de cambiar, completar, eliminar o suspender temporalmente o definitivamente partes de las páginas o la oferta completa sin previo aviso."
+    ],
+    "linksTitle": "Exención de responsabilidad por contenidos y enlaces",
+    "links": "Los enlaces y referencias a sitios web de terceros están fuera de nuestra área de responsabilidad. Se rechaza cualquier responsabilidad por dichos sitios web. El acceso y uso de dichos sitios web es bajo el propio riesgo del usuario.",
+    "copyrightTitle": "Declaración de derechos de autor",
+    "copyright": "Los derechos de autor y todos los demás derechos sobre el contenido, imágenes, fotos u otros archivos de este sitio web pertenecen exclusivamente a Anatomicus Medicina Massage GmbH o a los titulares de derechos específicamente nombrados. Para reproducir cualquiera de estos elementos, se debe obtener el permiso por escrito del titular de los derechos de autor."
+  },
+  "partners": {
+    "title": "Socio",
+    "helsana": [
+      "Somos socios de la aseguradora Helsana. Yo, Albina, estoy asegurada con Helsana tanto con el seguro básico como con el complementario – y estoy especialmente convencida de sus prestaciones en masajes médicos.",
+      "¿Aún no tiene un seguro complementario o desea cambiar su seguro básico? Helsana ofrece soluciones flexibles con una cobertura atractiva."
+    ],
+    "refer": "Con gusto le recomendaré:",
+    "here": "Aquí",
+    "referEnd": "puede concertar fácilmente una consulta gratuita y sin compromiso.",
+    "teladesign": "Para el último rediseño de nuestro sitio web, colaboramos con Teladesign. Especialmente en el área del diseño visual y la identidad de marca, nos beneficiamos de su creatividad y su sentido de la estética web moderna. El concepto visual y numerosos elementos de diseño del sitio actual surgieron de esta colaboración. Agradecemos a Teladesign por sus valiosas aportaciones y la agradable cooperación."
+  },
+  "jobs": {
+    "title": "Masajista médico/a EFA (40–60%)",
+    "location": "Lugar de trabajo: Glattbrugg",
+    "start": "Incorporación: por acuerdo",
+    "intro": [
+      "¿Eres masajista médico/a con título federal suizo y te gustaría trabajar en una consulta moderna y muy bien equipada, donde puedas atender a tus pacientes de forma personal e individualizada?",
+      "Anatomicus es una moderna consulta de masaje médico en Glattbrugg. Las necesidades individuales de nuestros pacientes son el centro de nuestro trabajo. Valoramos un tratamiento profesional, un ambiente cercano y un alto nivel de calidad, tanto en la terapia como en nuestra infraestructura y nuestros procesos de trabajo.",
+      "Para ampliar nuestra consulta, buscamos una persona comprometida y responsable, a quien le guste trabajar de forma autónoma y contribuir junto con nosotros al desarrollo de Anatomicus."
+    ],
+    "lists": [
+      {
+        "title": "Lo que esperamos de ti",
+        "items": [
+          "Título federal suizo como masajista médico/a EFA; esta cualificación es un requisito indispensable para nosotros",
+          "Reconocimiento EMR o disposición para obtenerlo antes de comenzar la actividad terapéutica y mantenerlo posteriormente",
+          "Buen nivel de alemán; se valoran otros idiomas, pero no son un requisito",
+          "Disfrutar del trato con las personas y tener un alto grado de empatía",
+          "Una forma de trabajar profesional, responsable y autónoma",
+          "Sentido de la responsabilidad y motivación para atender a cada paciente de forma individualizada"
+        ]
+      },
+      {
+        "title": "Tus responsabilidades",
+        "items": [
+          "Realización autónoma de masajes médicos y tratamientos terapéuticos",
+          "Adaptación individual del tratamiento a la situación médica, las necesidades y las preferencias de cada paciente",
+          "Atención personal a los pacientes antes, durante y después del tratamiento",
+          "Documentación de los tratamientos y realización de las tareas administrativas relacionadas",
+          "Preparación y envío de los documentos de reembolso para los seguros de salud",
+          "Gestión de pagos y otras tareas relacionadas con el funcionamiento diario de la consulta",
+          "Planificación de citas y gestión de solicitudes de cita",
+          "Atención de consultas telefónicas cuando sea necesario"
+        ]
+      },
+      {
+        "title": "Lo que te ofrecemos",
+        "items": [
+          "Una consulta moderna, recientemente renovada y muy bien equipada en Glattbrugg",
+          "Una ubicación céntrica, justo al lado de la estación de Glattbrugg, con excelentes conexiones de transporte público",
+          "Equipamiento de alta calidad y una infraestructura digital moderna",
+          "Un entorno de trabajo cercano y respetuoso, con procesos de decisión ágiles",
+          "Un alto grado de responsabilidad y trabajo autónomo con contacto directo con los pacientes",
+          "Una jornada laboral del 40–60%, que acordaremos conjuntamente para que se adapte a ambas partes",
+          "La posibilidad de participar en la elección de tus días y horarios habituales de trabajo de común acuerdo con nosotros",
+          "Cobertura de las tasas correspondientes de EMR/ASCA",
+          "Cobertura de los costes de los cursos de hasta 20 horas de formación continua profesional relevante al año",
+          "5 semanas de vacaciones, así como la posibilidad de recibir un bonus adicional",
+          "Oportunidades para el intercambio profesional y el desarrollo personal"
+        ]
+      }
+    ],
+    "valuesTitle": "Lo que es importante para nosotros",
+    "values": [
+      "No buscamos simplemente a alguien que realice tratamientos. Para nosotros es importante que te identifiques con tu trabajo, disfrutes del trato con las personas y encajes con nuestra forma cercana y personal de atender a los pacientes.",
+      "Como somos una consulta pequeña, asumirás responsabilidades y trabajarás con un alto grado de autonomía. Al mismo tiempo, tendrás la oportunidad de aportar tus ideas y participar activamente en el desarrollo de Anatomicus."
+    ],
+    "applyTitle": "¿Te interesa?",
+    "apply": [
+      "Estaremos encantados de conocerte.",
+      "Envíanos tu documentación de candidatura o tus primeras preguntas por correo electrónico a:"
+    ]
+  }
+}

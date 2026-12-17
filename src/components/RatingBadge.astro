@@ -1,0 +1,20 @@
+---
+// Review rating from site.rating, e.g. «27 Bewertungen mit 5 Sternen». Real numbers only (site.ts).
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; onDark?: boolean }
+const { lang, onDark = false } = Astro.props;
+const { count, source, url } = site.rating;
+const text = ui[lang].ratingLine.replace('{n}', String(count));
+---
+<p data-rating class:list={['inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm', onDark ? 'text-white/90' : 'text-muted']}>
+  <span class:list={['flex gap-0.5', onDark ? 'text-gold' : 'text-accent']} aria-hidden="true">
+    {Array.from({ length: 5 }, () => <Icon name="star" size={16} class="fill-current" />)}
+  </span>
+  <strong class:list={['font-semibold', onDark ? 'text-white' : 'text-fg']}>{text}</strong>
+  {source && <span aria-hidden="true">·</span>}
+  {source && (url ? <a href={url} rel="noopener" class="underline underline-offset-4">{source}</a> : <span>{source}</span>)}
+</p>

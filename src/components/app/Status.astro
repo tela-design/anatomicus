@@ -1,0 +1,5 @@
+---
+interface Props { kind: 'good' | 'open' | 'urgent' | 'cancelled' }
+const { kind } = Astro.props;
+---
+<span class:list={['status', kind !== 'open' && `status-${kind}`]}><slot /></span>

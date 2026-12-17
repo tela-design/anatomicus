@@ -1,0 +1,69 @@
+---
+// One file for every page in every language.
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import Home from '../views/Home.astro';
+import Therapies from '../views/Therapies.astro';
+import Therapy from '../views/Therapy.astro';
+import Prices from '../views/Prices.astro';
+import About from '../views/About.astro';
+import Contact from '../views/Contact.astro';
+import Partners from '../views/Partners.astro';
+import Refund from '../views/Refund.astro';
+import Jobs from '../views/Jobs.astro';
+import Legal from '../views/Legal.astro';
+import { ui } from '../i18n/ui';
+import { content, langs, pageIds, path, type Lang, type PageId } from '../i18n';
+import { service } from '../lib/schema';
+
+export const getStaticPaths = (() =>
+  langs.flatMap((lang) => [
+    ...pageIds.map((page) => ({
+      params: { path: path(lang, page).slice(1) || undefined },
+      props: { lang, page },
+    })),
+    ...content[lang].therapies.map((t) => ({
+      params: { path: path(lang, 'therapies', t.id).slice(1) },
+      props: { lang, page: 'therapies' as PageId, therapyId: t.id },
+    })),
+  ])) satisfies GetStaticPaths;
+
+interface Props { lang: Lang; page: PageId; therapyId?: number }
+const { lang, page, therapyId } = Astro.props;
+const t = ui[lang];
+const therapy = content[lang].therapies.find((x) => x.id === therapyId);
+
+const label: Record<PageId, string> = {
+  home: t.home, therapies: t.therapies, prices: t.prices, about: t.about, contact: t.contact,
+  partners: t.partners, refund: t.refund, jobs: t.jobs, impressum: t.impressum, agb: t.agb, privacy: t.privacy,
+};
+
+let title: string;
+let description: string;
+if (therapy) {
+  // Keep within search-result limits: add the place only if it fits.
+  title = t.meta.in(therapy.title).length <= 46 ? t.meta.in(therapy.title) : therapy.title;
+  description = t.meta.therapy(therapy.title);
+  if (description.length > 158) description = description.slice(0, description.lastIndexOf('. ', 158) + 1);
+} else {
+  [title, description] = t.meta[page as Exclude<PageId, never>] as string[];
+}
+
+const breadcrumbs = page === 'home' ? undefined : [
+  { label: label[page], href: path(lang, page) },
+  ...(therapy ? [{ label: therapy.title, href: path(lang, page, therapy.id) }] : []),
+];
+const schema = therapy ? [service(therapy.title, therapy.summary, path(lang, 'therapies', therapy.id))] : [];
+---
+<Base lang={lang} page={page} therapyId={therapyId} title={title} description={description} breadcrumbs={breadcrumbs} schema={schema}>
+  {therapy ? <Therapy lang={lang} id={therapy.id} />
+    : page === 'home' ? <Home lang={lang} />
+    : page === 'therapies' ? <Therapies lang={lang} />
+    : page === 'prices' ? <Prices lang={lang} />
+    : page === 'about' ? <About lang={lang} />
+    : page === 'contact' ? <Contact lang={lang} />
+    : page === 'partners' ? <Partners lang={lang} />
+    : page === 'refund' ? <Refund lang={lang} />
+    : page === 'jobs' ? <Jobs lang={lang} />
+    : <Legal lang={lang} page={page} />}
+</Base>

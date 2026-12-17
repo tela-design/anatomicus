@@ -1,0 +1,19 @@
+---
+import AppPage from '../../components/app/AppPage.astro';
+import StaffDialogs from '../../components/app/StaffDialogs.astro';
+import Status from '../../components/app/Status.astro';
+const todos = [['urgent', 'Dringend', 'Marco Probe', 'Sportmassage · 03.12.2026', '140'], ['open', 'Bald', 'Jonas Beispiel', 'Triggerpunkttherapie · 10.12.2026', '215'], ['open', 'Offen', 'Lea Vorlage', 'Kopfschmerztherapie · 15.12.2026', '75']] as const;
+---
+<AppPage title="Aufgaben" intro={`${todos.length} offen`} width="md">
+  <ul class="rows panel !p-0">
+    {todos.map(([kind, label, who, info, chf]) => (
+      <li class="row" data-ctx={`who=${who}|chf=${chf}`}>
+        <p class="w-28"><Status kind={kind}>{label}</Status></p>
+        <p class="min-w-48 flex-1"><span class="font-semibold">Zahlung fehlt</span><br /><span class="text-sm text-muted"><a href="/journal" class="underline">{who}</a> · {info}</span></p>
+        <p class="num text-lg">CHF {chf}</p>
+        <button type="button" class="btn btn-secondary btn-sm ml-auto" data-open="pay">Zahlung erfassen</button>
+      </li>
+    ))}
+  </ul>
+  <StaffDialogs />
+</AppPage>

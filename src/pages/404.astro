@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+import { path } from '../i18n';
+const t = ui.de;
+---
+<Base lang="de" title="Seite nicht gefunden" description="Diese Seite gibt es nicht (mehr)." noindex>
+  <section class="section container-page max-w-2xl !pt-6 lg:!pt-8">
+    <h1 class="h1">{t.notFound}</h1>
+    <ul class="mt-8 flex flex-wrap gap-3">
+      <li><a href="/" class="btn btn-primary">{t.home}</a></li>
+      <li><a href={path('de', 'therapies')} class="btn btn-secondary">{t.therapies}</a></li>
+      <li><a href={path('de', 'contact')} class="btn btn-secondary">{t.contact}</a></li>
+    </ul>
+  </section>
+</Base>
