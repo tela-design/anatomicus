@@ -15,11 +15,14 @@ Missing or weak titles, descriptions or alt texts found here → hand them to th
 - [ ] `/review` done, criticals fixed
 - [ ] Legal: Impressum (UID, Handelsregister), Datenschutz (hosting, form service, analytics match what's used, date), AGB if they sell services. Client confirmed in writing; recommend a legal check.
 - [ ] Form: real endpoint in `site.ts`, test submission arrives, lands on `/danke`, spam test (honeypot)
+- [ ] Home page shows 3–5 real customer reviews with text (client approved publishing); otherwise on the client's open list
+- [ ] Rating in `site.rating` matches the live Google profile today (count, average, link)
 - [ ] Analytics set up, `/danke` defined as goal; GA4 → consent banner tested
 - [ ] All content approved by client (`client/decisions.md`)
 
 ## Go live
-- [ ] Hosting: Netlify or Cloudflare Pages (both read `dist/_headers`). Vercel: move headers into `vercel.json`.
+- [ ] Hosting: Netlify or Cloudflare Pages read `dist/_headers`; Apache/LiteSpeed (Hostinger) reads `dist/.htaccess` (upload it, it's a dotfile); Vercel reads `vercel.json` (clean URLs; headers go there too). Don't accept Vercel's multi-service import.
+- [ ] On the live host, `/kontakt`, a service page and a language page return 200 without `.html` (a folder with the same name as a page gives 403 on Apache without the generated `.htaccess`)
 - [ ] Domain + HTTPS, `www` → apex (or reverse) redirect, one canonical host matching `site.url`
 - [ ] Old site? 301 redirects for every old URL (`public/_redirects`)
 - [ ] Email deliverability for the form notifications (SPF/DKIM on the domain)

@@ -17,7 +17,7 @@ This skill runs inside the `researcher` subagent (Sonnet), so the heavy reading 
 - Current conventions: what the best sites in this industry show (prices? online booking? before/after?), recent regulation (e.g. medical advertising rules), seasonal demand.
 
 ## 2. Target area
-- Where the business is, where its customers come from, how far people travel for this service. Primary town + only the surrounding towns they genuinely serve.
+- Where the business is, where its customers come from, how far people travel for this service. Primary town + only the surrounding towns they genuinely serve, plus the big city or region people search for («bei Zürich», «Zürich Nord», «Winterthur»). Use it in title and description, not only the town.
 - Local pages for other towns only if the business really serves them **and** each page has unique, useful content (local projects, travel info, local FAQs). Thin copies are doorway pages and get penalised.
 
 ## 3. Keywords (open data only)

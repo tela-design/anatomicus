@@ -29,11 +29,13 @@ Then **review the plan against the brief:** if any part is what you'd produce fo
 - identical rounded cards with the same soft shadow for every section; glassmorphism; mesh-gradient heroes
 - ALL-CAPS eyebrow labels above every heading; one word in a headline coloured or italic; numbered 01/02/03 when it isn't a sequence; «→» on every link; monospace as decoration; emoji as icons
 - big-number + small-label stat heroes as a substitute for real substance
+- tacky or busy effects: louvre/slat sliders, hectic slide-ins, horizontal scroll-jacking, inner shadows on photos. The user rejected all of them as «way too tacky»; calm and smooth wins
 
 ## 3. Build
+- Inner pages: the content starts in the first screen (short headline block, strip photo ≤ 15rem, tight gap) and the page is never empty: real photos, wide container. Photos at original width, focal point set so the subject is whole.
 - Put the tokens into `@theme` in `src/styles/global.css`; components use only tokens.
 - Reuse kit components; restyle them rather than writing parallel ones.
-- The hero opens with the most characteristic thing in the subject's world. H1 + primary CTA + phone visible without scrolling on mobile.
+- The hero opens with the most characteristic thing in the subject's world. H1 + primary CTA + phone + review rating (`RatingBadge`) visible without scrolling on mobile.
 - Once images are placed, let `seo-bulk` write all alt texts in one pass.
 - Images: real photos beat stock beat illustrations. Illustrations (unDraw, Open Peeps) and 3D icons (3dicons) only when they fit the brand, recoloured to the palette and used sparingly. UI icons from one set (Lucide paths, already in `Icon.astro`).
 - Copy: plain, specific, the customer's words. Buttons say what happens («Termin anfragen», not «Absenden»). Same label for the same action everywhere. Errors say what went wrong and how to fix it.

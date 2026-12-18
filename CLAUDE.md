@@ -19,7 +19,7 @@ Keep it simple: only build what the brief needs. Reuse before you write.
 - Components: Header, Footer, Breadcrumbs, StickyCta, ToTop, CtaBanner, ContactForm, Map, Faq, Reviews, Team, OpeningHours, Toast, CookieBanner, Analytics, Icon, Seo.
 
 ## Skills (in order of a project)
-`/new-client` → `/reviews` → `/research` → `/design` → build pages → `/review` → `/launch`. After the project: `/retro`.
+`/new-client` → `/reviews` → `/research` → `/design` → build pages → `/review` → `/launch`. After the project: `/retro`. Any time: `/ideas` (what is still missing; proposes only).
 Animations: `/motion`.
 
 ## Models (automatic)
@@ -35,12 +35,23 @@ The main session runs on Sonnet (`.claude/settings.json`) and builds. Judgment a
 ## Rules
 **Content**
 - Never invent facts, reviews, numbers, clients, awards, team members. Missing → `[PLATZHALTER]` + note in `client/decisions.md`.
+- Name the region, not only the town: title, description, hero lead, one visible paragraph and `areaServed` say e.g. «Glattbrugg bei Zürich», «Zürich Nord», because people search for the nearby city. Only areas the client confirmed; a far region (e.g. Oberland) only if clients really come from there.
+- Never promise results (rankings, reimbursement, timelines). Say why it can't be guaranteed and give an honest range. Explain for laypeople: what it is, why it matters.
+- The street address is public only if the client says so (home office → Impressum only, use the town elsewhere).
 - Swiss German spelling: «ss», never «ß». Guillemets «…» for quotes. CHF, 1'000.
 - Every page: one H1 with the main keyword, unique title (≤ 60) and description (120–155), breadcrumbs (except home).
 - Every image: Astro `<Image>`/`<Picture>`, meaningful German alt text describing the image (decorative: `alt=""`), explicit width/height. Hero image `loading="eager" fetchpriority="high"`; everything else lazy (default).
 - Link internally: every service page links to other services and contact; footer lists all services.
 
+**Layout and feel** (all of this was corrected by the user more than once)
+- The page content must start inside the first screen at 1440×900 and 375×812: a short headline block, tight gap to the content, inner-page photo strips ≤ 15rem. A big hero that pushes the content below the fold is a finding.
+- Inner pages are never bare text: real photos (the client's own or the old site's first), container ≥ 90rem, no empty-looking pages.
+- Premium means calm and smooth, not busy. Rejected: gimmicks (louvre or slat sliders, hectic slide-ins), horizontal scroll-jacking, inner shadows or vignettes on photos, hard-to-read headline fonts. Wanted: smooth scroll and button animation that makes visitors want to see more. A first version that looks «too simple» gets rejected: run `art-director` before building and `reviewer` before showing.
+- Photos: use the original width (≥ 2× the displayed size), never upscale or force a crop. Set the focal point so the subject is whole (both hands, the face), check at 1440 and 375.
+- Two-column sections with a long right column: the heading column stays put (`lg:sticky lg:top-28 lg:self-start`) until the section ends. Floating buttons (back-to-top, anchor CTA) share size, radius and edge offset. Pinned (floating) photo bands only on mouse devices (`(hover:hover) and (pointer:fine)`, ≥ 48rem): iOS Safari breaks fixed images inside `clip-path`.
+
 **Code**
+- Hosting works out of the box: `npm run build` writes `dist/_headers` (Netlify, Cloudflare), `dist/.htaccess` (Apache, LiteSpeed, e.g. Hostinger; clean URLs and 404) and `vercel.json` sets clean URLs for Vercel (anatomicus: `public/.htaccess` is hand-written, keep it). Never accept Vercel's multi-service import suggestion; it breaks `/kontakt`-style addresses.
 - Tailwind utilities with the tokens (`bg-accent`, `text-muted`, `rounded-md` …). No hard-coded colours outside `global.css`.
 - No inline `style=""` and no inline `<script>` (CSP blocks them). Scripts go in `<script>` blocks that Astro bundles.
 - Escape user content: never `set:html` with anything a visitor typed. Use `textContent` in scripts.

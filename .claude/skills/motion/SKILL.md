@@ -22,7 +22,7 @@ All are CSS-first, need no library, are skipped for `prefers-reduced-motion`, an
 - Animate only `transform`/`translate`/`scale`/`opacity` (and `clip-path` sparingly). Never width, height, top, margin.
 - Durations: press feedback 100–150 ms; hovers ≤ 200 ms; entrances 200–400 ms; strong ease-out `cubic-bezier(0.23, 1, 0.32, 1)`. Exits faster than entrances. Never ease-in on an entrance.
 - Hover effects: subtle (`-translate-y-1`, colour shift, underline growth). Never on touch-only interactions as the only signal.
-- Never animate text people are reading, never hide content until JS runs, no scroll-jacking.
+- Never animate text people are reading, never hide content until JS runs, no scroll-jacking (horizontal pinned scrolling was tried and removed again). One thing moves at a time; sliding galleries and fast slides read as hectic.
 - `will-change` only during an animation.
 - New effects go into `src/styles/motion.css` behind `html[data-motion~="name"]` and the reduced-motion media query, plus a switch in `site.ts`.
 - Need GSAP-level sequencing (pinning, horizontal scroll, timelines)? Ask first: it adds a dependency and weight.
